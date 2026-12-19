@@ -360,7 +360,7 @@ const T = await import('./vendor/three.module.js');
 const q = new URLSearchParams(location.search);
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches && q.get('motion') !== 'on'; // lab override only: remove on integration
 function makePose(hero, touch) {
-  let tx = 0, ty = 0, cx = 0, cy = 0, last = -1e9, t0 = performance.now();
+  let tx = 0, ty = 0, cx = 0, cy = 0, t0 = performance.now(), last = t0 - 3000;
   const set = (x, y) => { tx = Math.max(-1, Math.min(1, x)); ty = Math.max(-1, Math.min(1, y)); last = performance.now(); };
   hero.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || touch) { const r = hero.getBoundingClientRect(); set(((e.clientX - r.left) / r.width - .5) * 2, ((e.clientY - r.top) / r.height - .5) * 2); } });
   hero.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { tx = ty = 0; } });
@@ -368,16 +368,17 @@ function makePose(hero, touch) {
   return () => {
     const now = performance.now();
     const swaying = touch && now - last > 2500 && now - last < 12500;
-    if (swaying) { const s = (now - t0) / 1000; tx = .6 * Math.sin(s * .7); ty = .3 * Math.sin(s * .5 + 1); }
+    if (swaying) { const s = (now - t0) / 1000; tx = .95 * Math.sin(s * .9); ty = .5 * Math.sin(s * .6 + 1); }
     cx += (tx - cx) * .08; cy += (ty - cy) * .08;
     return [cx, cy, Math.abs(tx - cx) + Math.abs(ty - cy) > .002 || swaying];
   };
 }
+const badge = m => { let b = document.getElementById('labbadge'); if (!b) { b = document.createElement('div'); b.id = 'labbadge'; b.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:99;font:600 13px system-ui;background:#000c;color:#fff;padding:6px 10px;border-radius:6px;pointer-events:none'; document.body.appendChild(b); } b.textContent = m; };
 function watch(el, cb) { const io = new IntersectionObserver(([e]) => cb(e.isIntersecting)); io.observe(el); }
 
 const hero = document.querySelector('.hero'), fig = hero && hero.querySelector('figure'), photo = fig && fig.querySelector('img');
-if (!fig || calm) return;
-let r; try { r = new T.WebGLRenderer({ antialias: true }); } catch (e) { return; }
+if (!fig) return; if (calm) { badge('LAB: effect OFF (reduced motion)'); return; }
+let r; try { r = new T.WebGLRenderer({ antialias: true }); } catch (e) { badge('LAB: effect OFF (this device cannot run WebGL)'); return; }
 const cv = r.domElement; cv.setAttribute('aria-hidden', 'true'); cv.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .7s;pointer-events:none';
 const scene = new T.Scene(), cam = new T.PerspectiveCamera(20, 1, .1, 20); cam.position.z = 5;
 const L = new T.TextureLoader(); const map = L.load(photo.currentSrc || photo.src), dep = L.load('img/p09-depth.png');
@@ -389,11 +390,11 @@ const mesh = new T.Mesh(new T.PlaneGeometry(2, 2, 160, 160), mat); scene.add(mes
 const pose = makePose(hero, true); let visible = true, running = false;
 const size = () => { const b = fig.getBoundingClientRect(); r.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); r.setSize(b.width, b.height, false); cam.aspect = b.width / b.height; cam.updateProjectionMatrix();
   const H = 2 * 5 * Math.tan(10 * Math.PI / 180), W = H * cam.aspect; mesh.scale.setScalar(Math.max(W, H) / 2 * 1.12); };
-const frame = () => { running = false; const [x, y, more] = pose(); cam.position.x = x * .3; cam.position.y = -y * .2; cam.lookAt(0, 0, 0); r.render(scene, cam); if (more && visible && !document.hidden) go(); };
+const frame = () => { running = false; const [x, y, more] = pose(); cam.position.x = x * .6; cam.position.y = -y * .4; cam.lookAt(0, 0, 0); r.render(scene, cam); if (more && visible && !document.hidden) go(); };
 const go = () => { if (!running) { running = true; requestAnimationFrame(frame); } };
 fig.appendChild(cv); size(); new ResizeObserver(() => { size(); go(); }).observe(fig);
 ['pointermove', 'deviceorientation'].forEach(n => addEventListener(n, go)); watch(fig, v => { visible = v; go(); }); document.addEventListener('visibilitychange', go);
-map.image ? go() : (map.onUpdate = go); setTimeout(go, 600); requestAnimationFrame(() => cv.style.opacity = 1);
+map.image ? go() : (map.onUpdate = go); setTimeout(go, 600); requestAnimationFrame(() => cv.style.opacity = 1); badge('LAB: Three.js 3D ON - move the mouse / tilt / wait');
 })();
 </script>
 </body></html>
