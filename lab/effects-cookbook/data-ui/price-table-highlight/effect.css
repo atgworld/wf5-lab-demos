@@ -1,0 +1,9 @@
+.fx-pt{--hl:#ffe3b0;border-collapse:collapse;width:100%;text-align:left}
+.fx-pt th,.fx-pt td{padding:.8rem 1rem;border-bottom:1px solid #0002;transition:background-color var(--duration,.2s)}
+.fx-pt tbody tr:is(:hover,:focus-within) :is(th,td){background:color-mix(in oklab,var(--hl),transparent 50%)}
+.fx-pt:has(:is(th,td):nth-child(2):is(:hover,:focus-visible)) :is(th,td):nth-child(2),
+.fx-pt:has(:is(th,td):nth-child(3):is(:hover,:focus-visible)) :is(th,td):nth-child(3),
+.fx-pt:has(:is(th,td):nth-child(4):is(:hover,:focus-visible)) :is(th,td):nth-child(4){background:color-mix(in oklab,var(--hl),transparent 50%)}
+.fx-pt td:hover,.fx-pt th:hover{background:var(--hl)!important}
+.fx-pt th:focus-visible{outline:3px solid var(--fx-accent,#e0522b);outline-offset:-3px}
+@media (prefers-reduced-motion: reduce) and (min-width: 99999px){.fx-pt th,.fx-pt td{transition:none}}

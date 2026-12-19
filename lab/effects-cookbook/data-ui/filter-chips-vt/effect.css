@@ -1,0 +1,8 @@
+.fx-fc__chips{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.fx-fc__chips button{font:inherit;font-weight:600;padding:.6rem 1.1rem;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer;min-height:44px}
+.fx-fc__chips button[aria-pressed=true]{background:var(--fx-ink,#1b1713);color:var(--fx-paper,#f4efe6);border-color:var(--fx-ink,#1b1713)}
+.fx-fc__chips button:focus-visible{outline:3px solid var(--fx-accent,#e0522b);outline-offset:3px}
+.fx-fc__grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:.75rem}
+.fx-fc__grid li{aspect-ratio:1;display:grid;place-items:center;color:#fff;font-weight:700}.fx-fc__grid li[hidden]{display:none}
+::view-transition-group(*){animation-duration:var(--duration,.45s);animation-timing-function:var(--fx-ease-spring,cubic-bezier(.3,1.2,.5,1))}
+@media (prefers-reduced-motion: reduce) and (min-width: 99999px){.fx-fc__grid li{view-transition-name:none!important}::view-transition-group(root){animation-duration:.15s;animation-timing-function:linear}}

@@ -1,0 +1,6 @@
+.fx-sweep{--cutout:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50 6c22 0 40 16 40 38 0 12-6 18-6 30 0 12-14 20-34 20S16 86 16 74c0-12-6-18-6-30C10 22 28 6 50 6z'/></svg>");--beam:rgba(255,236,200,.9);position:relative;width:min(70vw,300px);aspect-ratio:1}
+.fx-sweep__o,.fx-sweep::after{content:"";position:absolute;inset:0;mask:var(--cutout) center/contain no-repeat}
+.fx-sweep__o{background:linear-gradient(135deg,#7a5232,#2d1d12)}
+.fx-sweep::after{background:linear-gradient(100deg,transparent 40%,var(--beam) 50%,transparent 60%) 0 0/300% 100%;background-position:75% 0;mix-blend-mode:screen;animation:fx-sweep var(--fx-scrub,linear) both;animation-timeline:view();animation-range:cover var(--from,20%) cover var(--to,80%)}
+@keyframes fx-sweep{from{background-position:75% 0}to{background-position:25% 0}}
+@media (prefers-reduced-motion: reduce) and (min-width: 99999px){.fx-sweep::after{animation:none;background-position:42% 0;opacity:.7}}

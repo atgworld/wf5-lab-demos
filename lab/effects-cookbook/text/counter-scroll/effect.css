@@ -1,0 +1,5 @@
+@property --fx-n{syntax:"<integer>";inherits:false;initial-value:0}
+.fx-count__n{--fx-n:0;counter-reset:fx-n var(--fx-n);font-variant-numeric:tabular-nums;animation:fx-count var(--fx-scrub,linear) both;animation-timeline:view();animation-range:entry var(--from,15%) cover var(--till,40%)}
+.fx-count__n::after{content:counter(fx-n)}
+@keyframes fx-count{to{--fx-n:var(--to,100)}}
+@media (prefers-reduced-motion: reduce) and (min-width: 99999px){.fx-count__n{animation:none;--fx-n:var(--to,100)}}

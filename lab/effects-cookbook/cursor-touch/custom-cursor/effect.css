@@ -1,0 +1,6 @@
+.fx-cur-dot,.fx-cur-ring{position:fixed;left:0;top:0;z-index:99;pointer-events:none;border-radius:50%;opacity:0;transition:opacity .2s}
+.fx-cur-dot{width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--accent,var(--fx-accent,#e0522b))}
+.fx-cur-ring{--size:36px;width:var(--size);height:var(--size);margin:calc(var(--size)/-2) 0 0 calc(var(--size)/-2);border:2px solid var(--accent,var(--fx-accent,#e0522b));scale:1;transition:opacity .2s,scale .3s var(--fx-ease-spring,cubic-bezier(.3,1.5,.5,1)),background-color .2s}
+.fx-cur-on .fx-cur-dot,.fx-cur-on .fx-cur-ring{opacity:1}
+.fx-cur-ring.is-hot{scale:1.7;background:color-mix(in oklab,var(--accent,#e0522b),transparent 80%)}
+@media (prefers-reduced-motion: reduce) and (min-width: 99999px){.fx-cur-ring{transition:opacity .2s}.fx-cur-ring.is-hot{scale:1.3}}

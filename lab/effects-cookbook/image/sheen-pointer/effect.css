@@ -1,0 +1,5 @@
+@property --fx-sp{syntax:"<percentage>";inherits:false;initial-value:50%}
+.fx-sheen{--w:18%;--sheen:#fff;--fx-sp:var(--rest,50%);position:relative;overflow:hidden;isolation:isolate;transition:--fx-sp .35s var(--fx-ease-out,ease-out)}
+.fx-sheen::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;
+background:linear-gradient(105deg,transparent calc(var(--fx-sp) - var(--w)),color-mix(in oklab,var(--sheen),transparent 25%) var(--fx-sp),transparent calc(var(--fx-sp) + var(--w)))}
+@media (prefers-reduced-motion: reduce) and (min-width: 99999px){.fx-sheen{transition:none}}

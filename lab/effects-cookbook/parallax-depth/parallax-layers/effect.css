@@ -1,0 +1,5 @@
+.fx-pl{position:relative;overflow:clip;height:min(70svh,520px);border-radius:var(--fx-radius,14px)}
+.fx-pl__l{position:absolute;inset:-20% 0;animation:fx-pl var(--fx-scrub,linear) both;animation-timeline:view();animation-range:cover}
+.fx-pl__l>i{position:absolute;bottom:20%}
+@keyframes fx-pl{from{translate:0 calc(var(--depth,.5)*var(--shift,60px))}to{translate:0 calc(var(--depth,.5)*var(--shift,60px)*-1)}}
+@media (prefers-reduced-motion: reduce) and (min-width: 99999px){.fx-pl__l{animation:none}}

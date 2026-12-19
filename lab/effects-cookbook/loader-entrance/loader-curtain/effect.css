@@ -1,0 +1,8 @@
+.fx-curtain{--c:#1b1713;--t:1.6s;position:fixed;inset:0;z-index:50;pointer-events:none;display:grid;place-items:center;animation:fx-cu-gone 0s linear var(--t) forwards}
+.fx-curtain i{position:absolute;inset:0 0 50% 0;background:var(--c);animation:fx-cu-up calc(var(--t)*.5) var(--fx-ease-inout,ease) calc(var(--t)*.5) forwards}
+.fx-curtain i+i{inset:50% 0 0 0;animation-name:fx-cu-down}
+.fx-curtain b{position:relative;color:#f4efe6;font-size:clamp(1.5rem,6vw,3rem);letter-spacing:.2em;text-transform:uppercase;animation:fx-cu-word calc(var(--t)*.9) linear forwards}
+@keyframes fx-cu-up{to{translate:0 -101%}}@keyframes fx-cu-down{to{translate:0 101%}}
+@keyframes fx-cu-word{0%{opacity:0;letter-spacing:.5em}30%,60%{opacity:1;letter-spacing:.2em}100%{opacity:0}}
+@keyframes fx-cu-gone{to{visibility:hidden}}
+@media (prefers-reduced-motion: reduce) and (min-width: 99999px){.fx-curtain{display:none}.fx-curtain-main{animation:fx-cu-fade .3s linear both}@keyframes fx-cu-fade{from{opacity:0}}}

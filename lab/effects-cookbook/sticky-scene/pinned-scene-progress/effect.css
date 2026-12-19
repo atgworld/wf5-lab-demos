@@ -1,0 +1,11 @@
+@property --fx-p{syntax:"<number>";inherits:true;initial-value:0}
+.fx-scene{height:var(--len,400svh);animation:fx-p linear both;animation-timeline:view();animation-range:contain 0% contain 100%}
+@keyframes fx-p{to{--fx-p:1}}
+.fx-scene__pin{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
+.fx-scene__bar{position:absolute;inset:0 0 auto 0;height:6px;background:var(--fx-accent,#e0522b);transform-origin:0 0;scale:var(--fx-p) 1}
+.fx-scene__o{width:min(46vw,220px);aspect-ratio:1;border-radius:calc(50% - var(--fx-p)*40%);background:hsl(calc(20 + var(--fx-p)*200) 70% 55%);rotate:calc(var(--fx-p)*360deg);scale:calc(.6 + var(--fx-p)*.8)}
+.fx-b{position:absolute;inset:auto 1rem 12svh;margin:0;text-align:center;font-size:clamp(1.6rem,6vw,3rem);font-weight:700}
+.fx-b1{opacity:calc(clamp(0,(.34 - var(--fx-p))*10,1))}
+.fx-b2{opacity:calc(clamp(0,(var(--fx-p) - .30)*10,1) * clamp(0,(.70 - var(--fx-p))*10,1))}
+.fx-b3{opacity:calc(clamp(0,(var(--fx-p) - .66)*10,1))}
+@media (prefers-reduced-motion: reduce) and (min-width: 99999px){.fx-scene{height:auto;animation:none;--fx-p:1}.fx-scene__pin{position:static;height:auto;gap:1rem;padding:2rem 1rem}.fx-b{position:static;opacity:1!important}.fx-scene__o{rotate:none;scale:1;border-radius:50%}.fx-scene__bar{position:static}}

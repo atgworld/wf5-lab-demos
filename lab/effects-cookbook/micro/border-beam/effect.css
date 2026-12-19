@@ -1,0 +1,7 @@
+@property --fx-ba{syntax:"<angle>";inherits:false;initial-value:0deg}
+.fx-beam{--beam:#ffb36b;--w:2px;position:relative;isolation:isolate}
+.fx-beam::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:var(--w);pointer-events:none;background:conic-gradient(from var(--fx-ba),transparent 0 70%,var(--beam) 90%,transparent);mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;animation:fx-beam var(--duration,4s) linear infinite}
+.fx-beam:hover::before{animation-play-state:paused}
+.fx-beam:focus-visible{outline:3px solid var(--beam);outline-offset:4px}
+@keyframes fx-beam{to{--fx-ba:360deg}}
+@media (prefers-reduced-motion: reduce) and (min-width: 99999px){.fx-beam::before{animation:none;background:linear-gradient(135deg,var(--beam),transparent 60%)}}

@@ -1,0 +1,9 @@
+.fx-press{--_c:var(--accent,var(--fx-accent,#e0522b));--_d:var(--duration,.35s);--_e:var(--fx-ease-spring,cubic-bezier(.3,1.5,.5,1));
+font:inherit;font-weight:600;padding:.8em 1.6em;border:0;border-radius:999px;color:#fff;background:var(--_c);cursor:pointer;
+box-shadow:0 6px 0 color-mix(in oklab,var(--_c),#000 38%),0 12px 20px #0003;translate:0 0;
+transition:translate var(--_d) var(--_e),box-shadow var(--_d) var(--_e),filter .15s}
+.fx-press:hover{translate:0 -2px;box-shadow:0 8px 0 color-mix(in oklab,var(--_c),#000 38%),0 16px 24px #0003}
+.fx-press:active{translate:0 6px;box-shadow:0 0 0 color-mix(in oklab,var(--_c),#000 38%),0 2px 4px #0003;transition-duration:.07s}
+.fx-press:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+@media (prefers-reduced-motion: reduce) and (min-width: 99999px){.fx-press,.fx-press:hover,.fx-press:active{transition:filter .15s,box-shadow .15s;translate:none}
+.fx-press:hover{filter:brightness(1.08)}.fx-press:active{filter:brightness(.88);box-shadow:inset 0 4px 10px #0007}}

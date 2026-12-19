@@ -1,0 +1,7 @@
+.fx-flip{--w:260px;--h:320px;width:min(100%,var(--w));height:var(--h);padding:0;border:0;background:none;perspective:900px;cursor:pointer;font:inherit;color:#fff;font-size:1.5rem;font-weight:700}
+.fx-flip__in{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform var(--duration,.7s) var(--fx-ease-spring,cubic-bezier(.3,1.3,.5,1))}
+.fx-flip__a,.fx-flip__b{position:absolute;inset:0;display:grid;place-items:center;backface-visibility:hidden}
+.fx-flip__b{transform:rotateY(180deg)}
+.fx-flip[aria-pressed=true] .fx-flip__in{transform:rotateY(180deg)}
+.fx-flip:focus-visible{outline:3px solid var(--fx-accent,#e0522b);outline-offset:4px;border-radius:var(--fx-radius,14px)}
+@media (prefers-reduced-motion: reduce) and (min-width: 99999px){.fx-flip__in{transform:none!important;transition:none}.fx-flip__a,.fx-flip__b{transform:none;backface-visibility:visible;transition:opacity .15s linear}.fx-flip__b{opacity:0}.fx-flip[aria-pressed=true] .fx-flip__b{opacity:1}.fx-flip[aria-pressed=true] .fx-flip__a{opacity:0}}

@@ -1,0 +1,10 @@
+@property --fx-pr{syntax:"<number>";inherits:false;initial-value:0}
+.fx-ring{--size:52px;position:fixed;right:1rem;bottom:1rem;width:var(--size);height:var(--size);border-radius:50%;z-index:20;text-decoration:none;
+background:conic-gradient(var(--accent,var(--fx-accent,#e0522b)) calc(var(--fx-pr)*360deg),#0002 0);display:grid;place-items:center;
+animation:fx-ring-p linear both,fx-ring-in linear both;animation-timeline:scroll(root),scroll(root);animation-range:normal,0% 12%}
+.fx-ring::before{content:"";position:absolute;inset:5px;border-radius:50%;background:#fff}
+.fx-ring::after{content:"";position:relative;width:12px;height:12px;border:solid #1b1713;border-width:3px 0 0 3px;rotate:45deg;translate:0 3px}
+.fx-ring:focus-visible{outline:3px solid #1b1713;outline-offset:3px}
+@keyframes fx-ring-p{to{--fx-pr:1}}
+@keyframes fx-ring-in{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
+@media (prefers-reduced-motion: reduce) and (min-width: 99999px){.fx-ring{animation:fx-ring-p linear both;animation-timeline:scroll(root);animation-range:normal;opacity:1}}

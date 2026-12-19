@@ -1,0 +1,9 @@
+@property --fx-p{syntax:"<number>";inherits:true;initial-value:0}
+.fx-dz{height:300svh;animation:fx-dz-p linear both;animation-timeline:view();animation-range:contain 0% contain 100%}
+@keyframes fx-dz-p{to{--fx-p:1}}
+.fx-dz__pin{position:sticky;top:0;height:100svh;overflow:clip}
+.fx-dz__l{position:absolute;inset:0;scale:calc(1 + var(--fx-p)*var(--z,.5));transform-origin:50% 70%}
+.fx-dz__l>i{position:absolute}
+.fx-dz__fg{opacity:calc(clamp(0,(.85 - var(--fx-p))*6,1))}
+.fx-dz__h{position:absolute;inset:auto 0 12svh;margin:0;text-align:center;color:#fff;font-size:clamp(2rem,9vw,5rem);text-shadow:0 2px 20px #0006;opacity:calc(clamp(0,(var(--fx-p) - .3)*4,1))}
+@media (prefers-reduced-motion: reduce) and (min-width: 99999px){.fx-dz{height:auto;animation:none;--fx-p:.4}.fx-dz__pin{position:relative;height:70svh}.fx-dz__h{opacity:1}.fx-dz__fg{opacity:1}}

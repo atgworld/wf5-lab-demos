@@ -1,0 +1,4 @@
+.fx-vw{font-family:var(--vw-font,"Bahnschrift","Segoe UI Variable Display","Roboto Flex","Inter var",system-ui,sans-serif);font-weight:var(--w1,800);
+animation:fx-vw var(--fx-scrub,linear) both;animation-timeline:view();animation-range:entry 10% cover 55%}
+@keyframes fx-vw{from{font-weight:var(--w0,200);font-variation-settings:"wght" var(--w0,200),"wdth" var(--s0,75)}to{font-weight:var(--w1,800);font-variation-settings:"wght" var(--w1,800),"wdth" var(--s1,100)}}
+@media (prefers-reduced-motion: reduce) and (min-width: 99999px){.fx-vw{animation:none;font-weight:700}}

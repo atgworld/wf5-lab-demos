@@ -1,0 +1,3 @@
+.fx-sg>*{animation:fx-sg var(--fx-scrub,linear) both;animation-timeline:view();animation-range:entry calc(var(--i,0)*var(--lag,4%)) entry calc(45% + var(--i,0)*var(--lag,4%))}
+@keyframes fx-sg{from{opacity:0;translate:0 40px;scale:.94}to{opacity:1;translate:0 0;scale:1}}
+@media (prefers-reduced-motion: reduce) and (min-width: 99999px){.fx-sg>*{animation-name:fx-sg-calm}@keyframes fx-sg-calm{from{opacity:0}to{opacity:1}}}

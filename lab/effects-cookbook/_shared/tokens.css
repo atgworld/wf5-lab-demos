@@ -1,0 +1,14 @@
+/* effects/_shared/tokens.css : one easing language + timing scale so effects compose.
+   Every effect.css reads these with a fallback, so each effect also works alone. */
+@property --fx-p{syntax:"<number>";inherits:true;initial-value:0}   /* scene progress 0..1 */
+:root{
+  /* easing: ONE language. out = arrivals, inout = state swaps, spring = tactile, scrub = tied to scroll (always linear) */
+  --fx-ease-out:linear(0,.18 6%,.44 14%,.66 24%,.82 36%,.92 48%,.97 62%,.995 80%,1);
+  --fx-ease-spring:linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1);
+  --fx-ease-inout:cubic-bezier(.65,0,.35,1);
+  --fx-scrub:linear;
+  /* timing */
+  --fx-dur-fast:.18s; --fx-dur-base:.5s; --fx-dur-slow:1.1s; --fx-stagger:60ms;
+  /* colour + shape (swap per business) */
+  --fx-accent:#e0522b; --fx-ink:#1b1713; --fx-paper:#f4efe6; --fx-radius:14px;
+}

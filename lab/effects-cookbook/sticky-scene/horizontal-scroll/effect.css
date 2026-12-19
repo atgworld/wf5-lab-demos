@@ -1,0 +1,6 @@
+.fx-hs{height:calc(var(--n,5)*70svh);view-timeline:--fx-hs block}
+.fx-hs__pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center;container-type:inline-size}
+.fx-hs__track{display:flex;gap:1rem;margin:0;padding:0 1rem;list-style:none;width:max-content;animation:fx-hs var(--fx-scrub,linear) both;animation-timeline:--fx-hs;animation-range:contain 0% contain 100%}
+.fx-hs__track li{flex:none;width:min(var(--w,70vw),380px);height:50svh;display:flex;align-items:flex-end}
+@keyframes fx-hs{to{translate:calc(-100% + 100cqw)}}
+@media (prefers-reduced-motion: reduce) and (min-width: 99999px){.fx-hs{height:auto}.fx-hs__pin{position:static;height:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-block:1rem}.fx-hs__track{animation:none;padding-inline:1rem}.fx-hs__track li{scroll-snap-align:start}}

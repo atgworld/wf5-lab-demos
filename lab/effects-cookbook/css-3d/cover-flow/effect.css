@@ -1,0 +1,5 @@
+.fx-cf{--angle:40deg;--item:min(55vw,220px);display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:2rem calc(50% - var(--item)/2);perspective:700px;scrollbar-width:none}
+.fx-cf__i{flex:none;width:var(--item);aspect-ratio:3/4;scroll-snap-align:center;display:grid;place-items:center;color:#fff;font-weight:700;font-size:1.3rem;animation:fx-cf linear both;animation-timeline:view(inline);animation-range:cover}
+.fx-cf:focus-visible{outline:3px solid var(--fx-accent,#e0522b);outline-offset:3px}
+@keyframes fx-cf{0%{rotate:y var(--angle);scale:.8}50%{rotate:y 0deg;scale:1}100%{rotate:y calc(var(--angle)*-1);scale:.8}}
+@media (prefers-reduced-motion: reduce) and (min-width: 99999px){.fx-cf__i{animation:none}}

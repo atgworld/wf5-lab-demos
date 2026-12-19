@@ -1,0 +1,12 @@
+.fx-swap{--media-h:38svh;timeline-scope:--fx-s1,--fx-s2,--fx-s3;max-width:960px;margin-inline:auto;padding:0 1rem;display:grid;gap:1rem}
+.fx-swap__media{position:sticky;top:.5rem;height:var(--media-h);z-index:1}
+.fx-swap__media>div{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:2rem;font-weight:700}
+.fx-swap .s{min-height:60svh;display:grid;align-content:center;gap:.5rem}.step-img{display:none}
+.fx-swap .s1{view-timeline:--fx-s1 block}.fx-swap .s2{view-timeline:--fx-s2 block}.fx-swap .s3{view-timeline:--fx-s3 block}
+.fx-swap .i1,.fx-swap .i2,.fx-swap .i3{opacity:0;animation:fx-swap var(--fx-scrub,linear) both;animation-range:cover 15% cover 85%}
+.fx-swap .i1{animation-timeline:--fx-s1;animation-name:fx-swap-first}.fx-swap .i2{animation-timeline:--fx-s2}.fx-swap .i3{animation-timeline:--fx-s3;animation-name:fx-swap-last}
+@keyframes fx-swap-first{0%,60%{opacity:1}100%{opacity:0}}
+@keyframes fx-swap{0%{opacity:0}35%,65%{opacity:1}100%{opacity:0}}
+@keyframes fx-swap-last{0%{opacity:0}40%,100%{opacity:1}}
+@media (min-width:760px){.fx-swap{grid-template-columns:1fr 1fr;--media-h:60svh}.fx-swap__media{top:20svh}}
+@media (prefers-reduced-motion: reduce) and (min-width: 99999px){.fx-swap__media{display:none}.step-img{display:block;aspect-ratio:16/9}.fx-swap .s{min-height:0;padding-block:1rem}.fx-swap{display:block}}

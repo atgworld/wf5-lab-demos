@@ -1,0 +1,6 @@
+.fx-wr{view-timeline:--fx-wr block}
+.fx-wr[data-ready] .w{display:inline-block;animation:fx-wr-in var(--fx-scrub,linear) both;animation-timeline:--fx-wr;
+animation-range:entry calc(var(--i)*var(--step,2.2%)) entry calc(32% + var(--i)*var(--step,2.2%))}
+@keyframes fx-wr-in{from{opacity:0;translate:0 .6em;filter:blur(5px)}to{opacity:1;translate:0 0;filter:blur(0)}}
+@media (prefers-reduced-motion: reduce) and (min-width: 99999px){.fx-wr[data-ready] .w{animation:none}
+.fx-wr{animation:fx-wr-fade linear both;animation-timeline:view();animation-range:entry 0% entry 60%}@keyframes fx-wr-fade{from{opacity:0}to{opacity:1}}}

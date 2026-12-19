@@ -1,0 +1,4 @@
+.fx-pp{--reach:28px;position:relative;overflow:hidden;height:min(60svh,480px);border-radius:var(--fx-radius,14px)}
+.fx-pp__l{position:absolute;inset:-8%;translate:calc(var(--mx,0)*var(--depth,.5)*var(--reach)*-1) calc(var(--my,0)*var(--depth,.5)*var(--reach)*-.6);transition:translate .5s var(--fx-ease-out,ease-out)}
+.fx-pp__l>i{position:absolute;bottom:14%}
+@media (prefers-reduced-motion: reduce) and (min-width: 99999px){.fx-pp__l{translate:none;transition:none}}

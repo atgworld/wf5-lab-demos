@@ -1,0 +1,8 @@
+.fx-glow{--glow:255,170,110;--r:240px;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1rem}
+.fx-glow__c{position:relative;padding:1.2rem;border-radius:var(--fx-radius,14px);background:#1d1814;min-height:130px;isolation:isolate;overflow:hidden}
+.fx-glow__c h3,.fx-glow__c p{margin:0 0 .3rem;position:relative}
+.fx-glow__c::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .3s;background:radial-gradient(var(--r) circle at var(--x,50%) var(--y,50%),rgba(var(--glow),.22),transparent 65%)}
+.fx-glow__c::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(calc(var(--r)*.7) circle at var(--x,50%) var(--y,50%),rgba(var(--glow),.9),transparent 70%);mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+.fx-glow:hover .fx-glow__c::before,.fx-glow:hover .fx-glow__c::after{opacity:1}
+.fx-glow__c:focus-visible{outline:3px solid rgb(var(--glow));outline-offset:3px}
+@media (prefers-reduced-motion: reduce) and (min-width: 99999px){.fx-glow__c::before{display:none}.fx-glow__c::after{background:rgb(var(--glow))}.fx-glow:hover .fx-glow__c::after{opacity:0}.fx-glow__c:hover::after{opacity:1}}

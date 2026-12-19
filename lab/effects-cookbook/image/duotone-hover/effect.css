@@ -1,0 +1,8 @@
+.fx-duo{--hi:#ffe3b0;--lo:#2a1b4d;position:relative;display:block;overflow:hidden;border-radius:var(--fx-radius,14px);isolation:isolate}
+.fx-duo .img{position:absolute;inset:0;border-radius:0}
+.fx-duo__tone{position:absolute;inset:0;background:var(--hi);isolation:isolate;transition:opacity var(--duration,.6s) var(--fx-ease-out,ease)}
+.fx-duo__tone .img{filter:grayscale(1) contrast(1.15);mix-blend-mode:multiply}
+.fx-duo__tone::after{content:"";position:absolute;inset:0;background:var(--lo);mix-blend-mode:lighten}
+.fx-duo:hover .fx-duo__tone,.fx-duo:focus-visible .fx-duo__tone{opacity:0}
+.fx-duo:focus-visible{outline:3px solid var(--fx-accent,#e0522b);outline-offset:3px}
+@media (prefers-reduced-motion: reduce) and (min-width: 99999px){.fx-duo__tone{transition:none}}

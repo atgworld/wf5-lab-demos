@@ -1,0 +1,1 @@
+document.addEventListener('click',e=>{const b=e.target.closest('.fx-check');if(!b)return;b.classList.toggle('is-done');b.querySelector('.fx-check__t').textContent=b.classList.contains('is-done')?'Confirmed':'Confirm'})

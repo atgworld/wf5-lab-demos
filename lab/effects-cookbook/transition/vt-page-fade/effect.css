@@ -1,0 +1,9 @@
+@view-transition{navigation:auto}
+.fx-pf-nav{display:flex;gap:1rem;align-items:center;padding:.5rem 0;view-transition-name:fx-pf-nav;background:var(--fx-paper,#f4efe6)}
+.fx-pf-next{background:#efe6d6}
+::view-transition-old(root){animation:fx-pf-out .25s var(--fx-ease-inout,ease) both}
+::view-transition-new(root){animation:fx-pf-in .45s var(--fx-ease-out,ease) both}
+@keyframes fx-pf-out{to{opacity:0;transform:translateY(-12px)}}
+@keyframes fx-pf-in{from{opacity:0;transform:translateY(16px)}}
+@media (prefers-reduced-motion: reduce) and (min-width: 99999px){::view-transition-old(root){animation:fx-pf-out-c .12s linear both}::view-transition-new(root){animation:fx-pf-in-c .12s linear both}
+@keyframes fx-pf-out-c{to{opacity:0}}@keyframes fx-pf-in-c{from{opacity:0}}}

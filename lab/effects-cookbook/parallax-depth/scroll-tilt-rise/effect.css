@@ -1,0 +1,4 @@
+.fx-tr{perspective:var(--persp,900px);perspective-origin:50% 100%}
+.fx-tr__p{transform-origin:50% 100%;animation:fx-tr var(--fx-scrub,linear) both;animation-timeline:view();animation-range:entry 0% entry 90%}
+@keyframes fx-tr{from{rotate:x var(--tilt,40deg);opacity:.2;scale:.94}to{rotate:x 0deg;opacity:1;scale:1}}
+@media (prefers-reduced-motion: reduce) and (min-width: 99999px){@keyframes fx-tr{from{opacity:0}to{opacity:1}}}

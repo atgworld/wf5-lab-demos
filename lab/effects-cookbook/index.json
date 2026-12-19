@@ -1,0 +1,4246 @@
+{
+ "generated": "2026-12-19",
+ "count": 54,
+ "groups": {
+  "micro": "Micro-interactions",
+  "text": "Text",
+  "scroll-reveal": "Scroll reveals",
+  "sticky-scene": "Sticky / pinned scenes",
+  "parallax-depth": "Parallax / depth",
+  "image": "Image effects",
+  "shader-webgl2": "Shader / WebGL2",
+  "transition": "Transitions",
+  "loader-entrance": "Loaders / entrances",
+  "cursor-touch": "Cursor / touch",
+  "css-3d": "CSS 3D",
+  "data-ui": "Data / UI motion",
+  "light-material": "Light and material",
+  "delight": "Delight details"
+ },
+ "effects": [
+  {
+   "slug": "range-ruler",
+   "group": "data-ui",
+   "group_name": "Data / UI motion",
+   "title": "Range slider as a ruler (budget filter)",
+   "path": "data-ui/range-ruler/",
+   "demo": "data-ui/range-ruler/demo.html",
+   "what": "A native range input is skinned as a ruler with ticks and a pin thumb; items above the chosen value dim and sink (never hide or reorder), driven by one CSS variable.",
+   "wow": 3,
+   "wow_reason": "A slider drawn as a measuring ruler that dims what you cannot afford answers the buyer first question physically. Proven on the farm gift shop; not flashy but memorable.",
+   "how_to_use": [
+    "Markup: `.fx-ruler` (with `style=\"--v:60\"`), a range input and `li[style=\"--p:PRICE\"]` items.",
+    "Include `effect.js` (2 lines: writes --v and the output text).",
+    "Change min/max on the input and the tick spacing via `--ticks`."
+   ],
+   "weight_bytes": {
+    "css": 1817,
+    "js": 229,
+    "total": 2046,
+    "gzip": 796
+   },
+   "phone_cost": "cheap",
+   "phone_why": "Opacity and translate on a handful of list items on input.",
+   "reduced_motion_twin": "Items change state instantly (dim, no sinking) when the value changes.",
+   "accessibility": "It is a native input[type=range]: keyboard arrows, Home/End, screen readers announce the value; output element shows the value as text. Dimmed items stay readable (opacity .3 minimum) and in order.",
+   "suits": [
+    "farm / place",
+    "furniture / catalogue",
+    "bakery / product",
+    "maker / jewellery",
+    "restaurant"
+   ],
+   "needs": "Real prices (or any numeric attribute) per item.",
+   "limits": "Price clusters crowd the left on phones when the range is wide (a non-linear scale would help). Prices must be numbers in --p.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs a 2026 evergreen browser; unsupported browsers get the plain static content.",
+   "sources": [
+    "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/range",
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/clamp"
+   ],
+   "status": "proven",
+   "proven_in": "experiments/final-rockledge-v1 (folding rule budget filter)",
+   "probe": "key",
+   "test": {
+    "date": "2026-12-19",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": null,
+     "motion@1440": {
+      "mode": "key",
+      "styleDelta": 27,
+      "pixelPct": 30.24,
+      "navigated": null
+     },
+     "calm@390": null,
+     "calm@1440": {
+      "mode": "key",
+      "styleDelta": 23,
+      "pixelPct": 30.1,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 27, pixel diff 30.24% | @390: n/a (touch width, pointer probe)",
+    "calm": "@1440: style delta 23, pixel diff 30.1% | @390: n/a (touch width, pointer probe)",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "filter-chips-vt",
+   "group": "data-ui",
+   "group_name": "Data / UI motion",
+   "title": "Filter chips with reflowing tiles (view transitions)",
+   "path": "data-ui/filter-chips-vt/",
+   "demo": "data-ui/filter-chips-vt/demo.html",
+   "what": "Chips filter a tile grid; each tile has its own view-transition-name so the browser animates every move, appear and disappear.",
+   "wow": 3,
+   "wow_reason": "Tiles slide to their new places instead of popping; it makes filtering feel physical. Proven on the 159-piece catalogue.",
+   "how_to_use": [
+    "Markup: `.fx-fc` with chips `[data-f=\"key\"]` (`*` for all) and `li[data-k=\"key\"]` tiles; include `effect.js`.",
+    "Tile names are set by JS (any count).",
+    "Tune `--duration`; the spring is the shared token."
+   ],
+   "weight_bytes": {
+    "css": 1079,
+    "js": 517,
+    "total": 1596,
+    "gzip": 820
+   },
+   "phone_cost": "medium",
+   "phone_why": "Each moving tile is a snapshot; fine for 6 to 30 tiles, heavy for hundreds (limit named tiles to the visible ones).",
+   "reduced_motion_twin": "Tiles do not travel: the grid cross-fades once (150ms) to the new set.",
+   "accessibility": "Chips are buttons with aria-pressed; hidden tiles use `hidden` (removed from tab order and accessibility tree); result count should be announced via an aria-live region in production.",
+   "suits": [
+    "furniture / catalogue",
+    "bakery / product",
+    "farm / place",
+    "maker / jewellery",
+    "restaurant",
+    "portfolio"
+   ],
+   "needs": "Real categories per item.",
+   "limits": "Needs startViewTransition (without it the filter still works, instantly). Do not name hundreds of tiles; name only the visible ones.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs a 2026 evergreen browser; unsupported browsers get the plain static content.",
+   "sources": [
+    "https://developer.chrome.com/docs/web-platform/view-transitions/same-document",
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/view-transition-name"
+   ],
+   "status": "proven",
+   "proven_in": "experiments/final-shackletonthomas-v1 (catalogue filter and sort)",
+   "probe": "click",
+   "test": {
+    "date": "2026-12-19",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": {
+      "mode": "click",
+      "styleDelta": 19,
+      "pixelPct": 70.8,
+      "navigated": null
+     },
+     "motion@1440": {
+      "mode": "click",
+      "styleDelta": 23,
+      "pixelPct": 54.08,
+      "navigated": null
+     },
+     "calm@390": {
+      "mode": "click",
+      "styleDelta": 19,
+      "pixelPct": 70.8,
+      "navigated": null
+     },
+     "calm@1440": {
+      "mode": "click",
+      "styleDelta": 23,
+      "pixelPct": 54.08,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 23, pixel diff 54.08% | @390: style delta 19, pixel diff 70.8%",
+    "calm": "@1440: style delta 23, pixel diff 54.08% | @390: style delta 19, pixel diff 70.8%",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "price-table-highlight",
+   "group": "data-ui",
+   "group_name": "Data / UI motion",
+   "title": "Price table: row and column highlight",
+   "path": "data-ui/price-table-highlight/",
+   "demo": "data-ui/price-table-highlight/demo.html",
+   "what": "Hovering or focusing a cell lights its whole row and column using :has(), so a price is easy to trace back to its size and option.",
+   "wow": 2,
+   "wow_reason": "Helps read a grid of prices; it is clarity, not spectacle, and it needs no JS.",
+   "how_to_use": [
+    "Put a normal `<table class=\"fx-pt\">`; give column header cells `tabindex=\"0\"` for keyboard.",
+    "Set `--hl` (highlight colour). Columns 2 to 4 are wired; copy the column rule for more.",
+    "No JS."
+   ],
+   "weight_bytes": {
+    "css": 847,
+    "js": 0,
+    "total": 847,
+    "gzip": 367
+   },
+   "phone_cost": "cheap",
+   "phone_why": "Background colour changes only.",
+   "reduced_motion_twin": "Same highlight with the transition removed (it is a colour change, so nothing is taken away).",
+   "accessibility": "Real table markup with th scope; column headers are focusable so keyboard users get the column highlight; highlight is not the only cue (cell text stays).",
+   "suits": [
+    "bakery / product",
+    "furniture / catalogue",
+    "farm / place",
+    "maker / jewellery",
+    "restaurant",
+    "service"
+   ],
+   "needs": "Real price table.",
+   "limits": "Column rules are written per column (3 here). For wide tables generate them in the template. Hover is not available on touch (focus is).",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs a 2026 evergreen browser; unsupported browsers get the plain static content.",
+   "sources": [
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/:has"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "hover",
+   "test": {
+    "date": "2026-12-19",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": null,
+     "motion@1440": {
+      "mode": "hover",
+      "styleDelta": 7,
+      "pixelPct": 41.76,
+      "navigated": null
+     },
+     "calm@390": null,
+     "calm@1440": {
+      "mode": "hover",
+      "styleDelta": 7,
+      "pixelPct": 41.76,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 7, pixel diff 41.76% | @390: n/a (touch width, pointer probe)",
+    "calm": "@1440: style delta 7, pixel diff 41.76% | @390: n/a (touch width, pointer probe)",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "accordion-details",
+   "group": "data-ui",
+   "group_name": "Data / UI motion",
+   "title": "Accordion that animates open (details + interpolate-size)",
+   "path": "data-ui/accordion-details/",
+   "demo": "data-ui/accordion-details/demo.html",
+   "what": "Exclusive accordion built on native `<details name>`; panels animate to their natural height with `interpolate-size` and `::details-content`.",
+   "wow": 2,
+   "wow_reason": "Smooth height animation on a native element with no JS; it is hygiene for FAQs, not a draw.",
+   "how_to_use": [
+    "Markup: `.fx-acc > details[name=\"g\"] > summary + content`.",
+    "Same `name` makes it exclusive; remove it for independent panels.",
+    "Tune `--duration`."
+   ],
+   "weight_bytes": {
+    "css": 1023,
+    "js": 0,
+    "total": 1023,
+    "gzip": 473
+   },
+   "phone_cost": "cheap",
+   "phone_why": "Height transition on one panel at a time.",
+   "reduced_motion_twin": "Panels open and close instantly; the chevron swaps from + to a minus (no rotation).",
+   "accessibility": "Native details/summary: keyboard, screen-reader state, find-in-page auto-expands closed panels. Do not remove the summary focus ring.",
+   "suits": [
+    "bakery / product",
+    "farm / place",
+    "furniture / catalogue",
+    "restaurant",
+    "service",
+    "maker / jewellery",
+    "portfolio"
+   ],
+   "needs": "Real Q and A text.",
+   "limits": "Height animation uses interpolate-size and ::details-content (Chrome 131+); elsewhere panels open instantly (still works).",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Browsers without interpolate-size open and close instantly.",
+   "sources": [
+    "https://developer.chrome.com/docs/css-ui/animate-to-height-auto",
+    "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "click",
+   "test": {
+    "date": "2026-12-19",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": {
+      "mode": "click",
+      "styleDelta": 2,
+      "pixelPct": 3.88,
+      "navigated": null
+     },
+     "motion@1440": {
+      "mode": "click",
+      "styleDelta": 2,
+      "pixelPct": 2.23,
+      "navigated": null
+     },
+     "calm@390": {
+      "mode": "click",
+      "styleDelta": 2,
+      "pixelPct": 3.85,
+      "navigated": null
+     },
+     "calm@1440": {
+      "mode": "click",
+      "styleDelta": 2,
+      "pixelPct": 2.22,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 2, pixel diff 2.23% | @390: style delta 2, pixel diff 3.88%",
+    "calm": "@1440: style delta 2, pixel diff 2.22% | @390: style delta 2, pixel diff 3.85%",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "light-sweep-mask",
+   "group": "light-material",
+   "group_name": "Light and material",
+   "title": "Masked light sweep across an object",
+   "path": "light-material/light-sweep-mask/",
+   "demo": "light-material/light-sweep-mask/demo.html",
+   "what": "A soft beam crosses an object as you scroll, clipped to the object own silhouette by an alpha mask, so the background is never lit.",
+   "wow": 4,
+   "wow_reason": "Light that glints only on the object, not on the background, is what made the farm slab hero feel real. Needs a clean cut-out to deliver; with a stand-in shape it demonstrates the mechanism.",
+   "how_to_use": [
+    "Set `--cutout:url(your-alpha.png)` (a transparent PNG/SVG of the object shape) on `.fx-sweep`.",
+    "Use the same image as the base object so beam and object align.",
+    "Tune `--beam` (colour) and the scroll range via `--from`/`--to`."
+   ],
+   "weight_bytes": {
+    "css": 975,
+    "js": 0,
+    "total": 975,
+    "gzip": 563
+   },
+   "phone_cost": "cheap",
+   "phone_why": "Background-position animation on one masked layer; no filters.",
+   "reduced_motion_twin": "The beam is parked at a flattering static position (light from the side); no sweep.",
+   "accessibility": "Decorative. The object image keeps its alt text; do not light unwritten text before it is read (light after the moment, per the ladder).",
+   "suits": [
+    "bakery / product",
+    "farm / place",
+    "furniture / catalogue",
+    "maker / jewellery",
+    "portfolio"
+   ],
+   "needs": "A transparent cut-out of the real object (repair edges per ladder step C).",
+   "limits": "Needs http (mask-image from files is blocked on file://; data URIs are fine). Ragged cut-outs show ragged light. Scroll-driven gotcha: any ancestor with overflow hidden/auto/scroll becomes the timeline scroller and freezes the effect; use overflow: clip on wrappers.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs a 2026 evergreen browser; unsupported browsers get the plain static content.",
+   "sources": [
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/mask-image",
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations"
+   ],
+   "status": "proven",
+   "proven_in": "experiments/final-rockledge-v1 (beam masked to slab alpha) and final-shackletonthomas-v1 (raking light on wood only)",
+   "probe": "scroll",
+   "test": {
+    "date": "2026-12-19",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": {
+      "mode": "scroll",
+      "styleDelta": 1,
+      "pixelPct": 0,
+      "navigated": null
+     },
+     "motion@1440": {
+      "mode": "scroll",
+      "styleDelta": 1,
+      "pixelPct": 8.36,
+      "navigated": null
+     },
+     "calm@390": {
+      "mode": "scroll",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     },
+     "calm@1440": {
+      "mode": "scroll",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 1, pixel diff 8.36% | @390: style delta 1, pixel diff 0%",
+    "calm": "@1440: style delta 0, pixel diff 0% | @390: style delta 0, pixel diff 0%",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "glow-pointer",
+   "group": "light-material",
+   "group_name": "Light and material",
+   "title": "Glow following the pointer (spotlight cards)",
+   "path": "light-material/glow-pointer/",
+   "demo": "light-material/glow-pointer/demo.html",
+   "what": "Each dark card shows a radial glow and a glowing border at the pointer position; the light carries across neighbouring cards.",
+   "wow": 3,
+   "wow_reason": "A soft light and a lit border follow the cursor across a card grid; it makes dark UI feel premium on desktop. Common in SaaS, so 3 at most.",
+   "how_to_use": [
+    "Add class `fx-glow` to the grid and `.fx-glow__c` to each card; include `effect.js`.",
+    "Set `--glow` colour and `--r` radius (default 240px).",
+    "Needs a dark card surface to read."
+   ],
+   "weight_bytes": {
+    "css": 1264,
+    "js": 340,
+    "total": 1604,
+    "gzip": 750
+   },
+   "phone_cost": "cheap",
+   "phone_why": "Gradient repaint of the hovered cards only; nothing on touch devices.",
+   "reduced_motion_twin": "No moving light: hovered card gets a steady border highlight (no follow).",
+   "accessibility": "Pure decoration; text contrast is set by the dark card colour, not by the glow. Keyboard focus shows a normal ring.",
+   "suits": [
+    "maker / jewellery",
+    "portfolio",
+    "service",
+    "bakery / product",
+    "restaurant"
+   ],
+   "needs": "Nothing; requires dark card surfaces.",
+   "limits": "Light-on-dark only. Many large cards repaint on every move; keep under about 12.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs a 2026 evergreen browser; unsupported browsers get the plain static content.",
+   "sources": [
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/mask-composite"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "pointer",
+   "test": {
+    "date": "2026-12-19",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": null,
+     "motion@1440": {
+      "mode": "pointer",
+      "styleDelta": 32,
+      "pixelPct": 53.62,
+      "navigated": null
+     },
+     "calm@390": null,
+     "calm@1440": {
+      "mode": "pointer",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 32, pixel diff 53.62% | @390: n/a (touch width, pointer probe)",
+    "calm": "@1440: style delta 0, pixel diff 0% | @390: n/a (touch width, pointer probe)",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "scroll-progress-ring",
+   "group": "delight",
+   "group_name": "Delight details",
+   "title": "Back-to-top button with progress ring",
+   "path": "delight/scroll-progress-ring/",
+   "demo": "delight/scroll-progress-ring/demo.html",
+   "what": "A fixed round button whose ring fills with page scroll progress (registered number on scroll(root)); it fades in after the first screen.",
+   "wow": 2,
+   "wow_reason": "A small honest detail: the ring shows how far down you are and the button appears only when useful. Pleasant, not remarkable.",
+   "how_to_use": [
+    "Add `<a class=\"fx-ring\" href=\"#top\" aria-label=\"Back to top\"></a>` and an element with id `top`.",
+    "Set `--accent` and `--size` (default 52px).",
+    "No JS."
+   ],
+   "weight_bytes": {
+    "css": 1048,
+    "js": 0,
+    "total": 1048,
+    "gzip": 531
+   },
+   "phone_cost": "cheap",
+   "phone_why": "One conic-gradient repaint on a 52px element per scroll frame.",
+   "reduced_motion_twin": "The ring still tracks progress (it is information tied 1:1 to scroll) but the button appears without the fade or slide.",
+   "accessibility": "Real link with an accessible name, 52px target, visible focus ring. Ring is decorative; progress is not the only cue.",
+   "suits": [
+    "bakery / product",
+    "farm / place",
+    "furniture / catalogue",
+    "restaurant",
+    "service",
+    "maker / jewellery",
+    "portfolio"
+   ],
+   "needs": "Nothing.",
+   "limits": "Appears after the first screen via an animation-range, so it is not available on short pages. Needs a #top anchor. Scroll-driven gotcha: any ancestor with overflow hidden/auto/scroll becomes the timeline scroller and freezes the effect; use overflow: clip on wrappers.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs a 2026 evergreen browser; unsupported browsers get the plain static content.",
+   "sources": [
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/animation-timeline/scroll",
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/conic-gradient"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "scrollpage",
+   "test": {
+    "date": "2026-12-19",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": {
+      "mode": "scrollpage",
+      "styleDelta": 3,
+      "pixelPct": 80.92,
+      "navigated": null
+     },
+     "motion@1440": {
+      "mode": "scrollpage",
+      "styleDelta": 3,
+      "pixelPct": 80.92,
+      "navigated": null
+     },
+     "calm@390": {
+      "mode": "scrollpage",
+      "styleDelta": 1,
+      "pixelPct": 19.34,
+      "navigated": null
+     },
+     "calm@1440": {
+      "mode": "scrollpage",
+      "styleDelta": 1,
+      "pixelPct": 19.3,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 3, pixel diff 80.92% | @390: style delta 3, pixel diff 80.92%",
+    "calm": "@1440: style delta 1, pixel diff 19.3% | @390: style delta 1, pixel diff 19.34%",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "success-check-draw",
+   "group": "delight",
+   "group_name": "Delight details",
+   "title": "Success check that draws itself",
+   "path": "delight/success-check-draw/",
+   "demo": "delight/success-check-draw/demo.html",
+   "what": "On confirm, the button morphs to a success colour and an SVG tick draws itself stroke by stroke; the label changes via a live region.",
+   "wow": 2,
+   "wow_reason": "A tiny reward after a form action; the drawn tick feels like a handwritten confirmation. Small, but it closes the loop.",
+   "how_to_use": [
+    "Markup: `button.fx-check > svg path` plus `<span class=\"fx-check__t\">`; include `effect.js` (toggles class `is-done`).",
+    "Set `--accent` (done colour) and `--duration`.",
+    "Wire the class to your real success event instead of the click."
+   ],
+   "weight_bytes": {
+    "css": 591,
+    "js": 218,
+    "total": 809,
+    "gzip": 434
+   },
+   "phone_cost": "cheap",
+   "phone_why": "Stroke-dashoffset on one tiny path.",
+   "reduced_motion_twin": "The tick appears at once, fully drawn; colour and label still change.",
+   "accessibility": "Label text changes (not colour-only); the button has aria-live=polite so the change is announced; focus stays on the button.",
+   "suits": [
+    "bakery / product",
+    "farm / place",
+    "furniture / catalogue",
+    "restaurant",
+    "service",
+    "maker / jewellery",
+    "portfolio"
+   ],
+   "needs": "Nothing.",
+   "limits": "Demo toggles on click; production should toggle only after the real request succeeds. Draw time is fixed by --duration.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs a 2026 evergreen browser; unsupported browsers get the plain static content.",
+   "sources": [
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/stroke-dashoffset"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "click",
+   "test": {
+    "date": "2026-12-19",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": {
+      "mode": "click",
+      "styleDelta": 6,
+      "pixelPct": 6.22,
+      "navigated": null
+     },
+     "motion@1440": {
+      "mode": "click",
+      "styleDelta": 6,
+      "pixelPct": 1.68,
+      "navigated": null
+     },
+     "calm@390": {
+      "mode": "click",
+      "styleDelta": 6,
+      "pixelPct": 6.22,
+      "navigated": null
+     },
+     "calm@1440": {
+      "mode": "click",
+      "styleDelta": 6,
+      "pixelPct": 1.68,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 6, pixel diff 1.68% | @390: style delta 6, pixel diff 6.22%",
+    "calm": "@1440: style delta 6, pixel diff 1.68% | @390: style delta 6, pixel diff 6.22%",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "parallax-layers",
+   "group": "parallax-depth",
+   "group_name": "Parallax / depth",
+   "title": "Layered scroll parallax",
+   "path": "parallax-depth/parallax-layers/",
+   "demo": "parallax-depth/parallax-layers/demo.html",
+   "what": "Three stacked layers shift vertically at different rates as the frame crosses the screen, giving a sense of depth.",
+   "wow": 3,
+   "wow_reason": "Depth from layers moving at different speeds is a known trick; with real cut-out layers it feels physical, with gradients it is just drift.",
+   "how_to_use": [
+    "Give each layer class `fx-pl__l` and `style=\"--depth:.2\"` (far) to `1` (near).",
+    "Set `--shift` (px, default 60) on `.fx-pl`.",
+    "Layers need to be 20% taller than the frame so gaps never show."
+   ],
+   "weight_bytes": {
+    "css": 475,
+    "js": 0,
+    "total": 475,
+    "gzip": 284
+   },
+   "phone_cost": "cheap",
+   "phone_why": "Translate only, scroll-linked on the compositor.",
+   "reduced_motion_twin": "Layers stay at their midpoint: depth by overlap and tone, no travel.",
+   "accessibility": "Decorative; keep text outside moving layers or inside the nearest (slowest relative) layer; no hijacked scroll.",
+   "suits": [
+    "bakery / product",
+    "farm / place",
+    "furniture / catalogue",
+    "restaurant",
+    "maker / jewellery",
+    "portfolio"
+   ],
+   "needs": "Ideally 3 cut-out layers of one scene (background, middle, foreground) from the business photos.",
+   "limits": "Real photos need clean cut-outs and repaired plates behind them (see ladder C). Gaps show if shift exceeds the oversize. Scroll-driven gotcha: any ancestor with overflow hidden/auto/scroll becomes the timeline scroller and freezes the effect; use overflow: clip on wrappers.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs a 2026 evergreen browser; unsupported browsers get the plain static content.",
+   "sources": [
+    "https://scroll-driven-animations.style/",
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "scroll",
+   "test": {
+    "date": "2026-12-19",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": {
+      "mode": "scroll",
+      "styleDelta": 3,
+      "pixelPct": 0,
+      "navigated": null
+     },
+     "motion@1440": {
+      "mode": "scroll",
+      "styleDelta": 3,
+      "pixelPct": 0,
+      "navigated": null
+     },
+     "calm@390": {
+      "mode": "scroll",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     },
+     "calm@1440": {
+      "mode": "scroll",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 3, pixel diff 0% | @390: style delta 3, pixel diff 0%",
+    "calm": "@1440: style delta 0, pixel diff 0% | @390: style delta 0, pixel diff 0%",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "parallax-pointer",
+   "group": "parallax-depth",
+   "group_name": "Parallax / depth",
+   "title": "Pointer parallax (layers follow cursor)",
+   "path": "parallax-depth/parallax-pointer/",
+   "demo": "parallax-depth/parallax-pointer/demo.html",
+   "what": "Layers shift by different amounts opposite the pointer position over the frame, springing back to centre when it leaves.",
+   "wow": 3,
+   "wow_reason": "Layers lean against the cursor like a diorama; delightful on desktop, absent on touch.",
+   "how_to_use": [
+    "Give `.fx-pp` layers `.fx-pp__l` with `style=\"--depth:.3\"`.",
+    "Include `effect.js`; tune `--reach` (px, default 28).",
+    "Same layer sources as scroll parallax."
+   ],
+   "weight_bytes": {
+    "css": 441,
+    "js": 470,
+    "total": 911,
+    "gzip": 481
+   },
+   "phone_cost": "cheap",
+   "phone_why": "Transform only, and only when a fine pointer exists (touch: nothing runs).",
+   "reduced_motion_twin": "Layers sit still; depth comes from overlap. JS does not attach.",
+   "accessibility": "Decorative only. Nothing important moves under the pointer; no hover-only information.",
+   "suits": [
+    "bakery / product",
+    "farm / place",
+    "furniture / catalogue",
+    "restaurant",
+    "maker / jewellery",
+    "portfolio"
+   ],
+   "needs": "Same as layered parallax: cut-outs with repaired plates.",
+   "limits": "Desktop only unless you add deviceorientation (needs permission on iOS). Edges of oversized layers must cover the shift.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs a 2026 evergreen browser; unsupported browsers get the plain static content.",
+   "sources": [
+    "https://developer.mozilla.org/en-US/docs/Web/API/Element/pointermove_event"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "pointer",
+   "test": {
+    "date": "2026-12-19",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": null,
+     "motion@1440": {
+      "mode": "pointer",
+      "styleDelta": 15,
+      "pixelPct": 9.06,
+      "navigated": null
+     },
+     "calm@390": null,
+     "calm@1440": {
+      "mode": "pointer",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 15, pixel diff 9.06% | @390: n/a (touch width, pointer probe)",
+    "calm": "@1440: style delta 0, pixel diff 0% | @390: n/a (touch width, pointer probe)",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "depth-zoom-scroll",
+   "group": "parallax-depth",
+   "group_name": "Parallax / depth",
+   "title": "Depth zoom (dolly through layers)",
+   "path": "parallax-depth/depth-zoom-scroll/",
+   "demo": "parallax-depth/depth-zoom-scroll/demo.html",
+   "what": "A pinned stage where foreground, middle and background scale at different rates with scroll, so it feels like moving forward through the scene.",
+   "wow": 4,
+   "wow_reason": "The foreground rushes past the camera while the background barely moves, as in a dolly shot; with real layered photos this is a signature opening.",
+   "how_to_use": [
+    "Same pinned scaffold as the progress scene: `.fx-dz > .fx-dz__pin` with three layers.",
+    "Set speeds with `--z0`, `--z1`, `--z2` (extra scale at p=1).",
+    "Foreground fades after p=.7 so it never blocks the view."
+   ],
+   "weight_bytes": {
+    "css": 832,
+    "js": 0,
+    "total": 832,
+    "gzip": 459
+   },
+   "phone_cost": "medium",
+   "phone_why": "Scale of three large layers on scroll; keep layers under ~1600px.",
+   "reduced_motion_twin": "A single static mid-zoom frame of the same composition, no pin.",
+   "accessibility": "Native scroll. Decorative scene: headline text lives on a non-scaling layer.",
+   "suits": [
+    "bakery / product",
+    "farm / place",
+    "furniture / catalogue",
+    "restaurant",
+    "maker / jewellery",
+    "portfolio"
+   ],
+   "needs": "A layered scene (3 cut-outs) to be convincing; stand-in shapes here.",
+   "limits": "Needs clean layers and repaired backgrounds; low-res foregrounds blur at 3x scale. Pin length is 300svh. Scroll-driven gotcha: any ancestor with overflow hidden/auto/scroll becomes the timeline scroller and freezes the effect; use overflow: clip on wrappers.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs a 2026 evergreen browser; unsupported browsers get the plain static content.",
+   "sources": [
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations",
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/scale"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "pin",
+   "test": {
+    "date": "2026-12-19",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": {
+      "mode": "pin",
+      "styleDelta": 13,
+      "pixelPct": 27.28,
+      "navigated": null
+     },
+     "motion@1440": {
+      "mode": "pin",
+      "styleDelta": 13,
+      "pixelPct": 21.75,
+      "navigated": null
+     },
+     "calm@390": {
+      "mode": "pin",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     },
+     "calm@1440": {
+      "mode": "pin",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 13, pixel diff 21.75% | @390: style delta 13, pixel diff 27.28%",
+    "calm": "@1440: style delta 0, pixel diff 0% | @390: style delta 0, pixel diff 0%",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "scroll-tilt-rise",
+   "group": "parallax-depth",
+   "group_name": "Parallax / depth",
+   "title": "Perspective rise (plane stands up)",
+   "path": "parallax-depth/scroll-tilt-rise/",
+   "demo": "parallax-depth/scroll-tilt-rise/demo.html",
+   "what": "A panel starts laid back in 3D perspective and rotates upright to face the viewer as it enters.",
+   "wow": 3,
+   "wow_reason": "A flat panel tips up into view like a sign being raised; a cheap way to add depth to a screenshot or menu card.",
+   "how_to_use": [
+    "Wrap a panel in `.fx-tr` and give it class `fx-tr__p`.",
+    "Tune `--tilt` (start angle, default 40deg) and `--persp` (default 900px).",
+    "No JS."
+   ],
+   "weight_bytes": {
+    "css": 402,
+    "js": 0,
+    "total": 402,
+    "gzip": 251
+   },
+   "phone_cost": "cheap",
+   "phone_why": "One 3D rotation animation; promotes a layer.",
+   "reduced_motion_twin": "The panel is upright and fades in with scroll; no 3D tilt.",
+   "accessibility": "Text inside is rotated only during entry and ends upright; never leave tilted text as the final state.",
+   "suits": [
+    "bakery / product",
+    "farm / place",
+    "furniture / catalogue",
+    "restaurant",
+    "service",
+    "maker / jewellery",
+    "portfolio"
+   ],
+   "needs": "A panel such as a menu card, screenshot or poster image.",
+   "limits": "Text inside looks soft while rotated; perspective origin should be near the panel. Scroll-driven gotcha: any ancestor with overflow hidden/auto/scroll becomes the timeline scroller and freezes the effect; use overflow: clip on wrappers.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs a 2026 evergreen browser; unsupported browsers get the plain static content.",
+   "sources": [
+    "https://scroll-driven-animations.style/",
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/perspective"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "scroll",
+   "test": {
+    "date": "2026-12-19",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": {
+      "mode": "scroll",
+      "styleDelta": 3,
+      "pixelPct": 96.51,
+      "navigated": null
+     },
+     "motion@1440": {
+      "mode": "scroll",
+      "styleDelta": 3,
+      "pixelPct": 99.74,
+      "navigated": null
+     },
+     "calm@390": {
+      "mode": "scroll",
+      "styleDelta": 1,
+      "pixelPct": 96.51,
+      "navigated": null
+     },
+     "calm@1440": {
+      "mode": "scroll",
+      "styleDelta": 1,
+      "pixelPct": 99.74,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 3, pixel diff 99.74% | @390: style delta 3, pixel diff 96.51%",
+    "calm": "@1440: style delta 1, pixel diff 99.74% | @390: style delta 1, pixel diff 96.51%",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "image-mask-reveal",
+   "group": "image",
+   "group_name": "Image effects",
+   "title": "Image mask reveal (circle opens)",
+   "path": "image/image-mask-reveal/",
+   "demo": "image/image-mask-reveal/demo.html",
+   "what": "The image is revealed by an expanding circle (or any polygon with the same point count) while the picture inside scales down from 1.3x.",
+   "wow": 3,
+   "wow_reason": "A shape opens onto the image while the image settles; more designed than a fade, still a reveal.",
+   "how_to_use": [
+    "Markup: `<div class=\"fx-mr\"><div class=\"fx-mr__img ph\"></div></div>`.",
+    "Change shape: set `--from` and `--to` clip-paths (matching function and point count).",
+    "Set `--origin` (default 50% 50%)."
+   ],
+   "weight_bytes": {
+    "css": 626,
+    "js": 0,
+    "total": 626,
+    "gzip": 294
+   },
+   "phone_cost": "medium",
+   "phone_why": "clip-path repaints the image each frame during the reveal only.",
+   "reduced_motion_twin": "A plain fade-in with scroll; no mask, no inner scale.",
+   "accessibility": "Alt text on the image; mask never hides the image at rest (final clip covers all).",
+   "suits": [
+    "bakery / product",
+    "farm / place",
+    "furniture / catalogue",
+    "restaurant",
+    "maker / jewellery",
+    "portfolio"
+   ],
+   "needs": "A strong image whose subject is centred.",
+   "limits": "Subject offset from the origin needs --origin tuned. Different shape functions do not interpolate. Scroll-driven gotcha: any ancestor with overflow hidden/auto/scroll becomes the timeline scroller and freezes the effect; use overflow: clip on wrappers.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs a 2026 evergreen browser; unsupported browsers get the plain static content.",
+   "sources": [
+    "https://scroll-driven-animations.style/",
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/basic-shape/circle"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "scroll",
+   "test": {
+    "date": "2026-12-19",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": {
+      "mode": "scroll",
+      "styleDelta": 2,
+      "pixelPct": 96.72,
+      "navigated": null
+     },
+     "motion@1440": {
+      "mode": "scroll",
+      "styleDelta": 2,
+      "pixelPct": 99.75,
+      "navigated": null
+     },
+     "calm@390": {
+      "mode": "scroll",
+      "styleDelta": 1,
+      "pixelPct": 96.51,
+      "navigated": null
+     },
+     "calm@1440": {
+      "mode": "scroll",
+      "styleDelta": 1,
+      "pixelPct": 99.74,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 2, pixel diff 99.75% | @390: style delta 2, pixel diff 96.72%",
+    "calm": "@1440: style delta 1, pixel diff 99.74% | @390: style delta 1, pixel diff 96.51%",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "clip-wipe",
+   "group": "image",
+   "group_name": "Image effects",
+   "title": "Before / after clip wipe",
+   "path": "image/clip-wipe/",
+   "demo": "image/clip-wipe/demo.html",
+   "what": "Two stacked images; the top one is wiped away left-to-right as the pair crosses the middle of the screen, revealing the second.",
+   "wow": 3,
+   "wow_reason": "A wipe tied to scroll shows a transformation (raw to finished, past to present) with no controls.",
+   "how_to_use": [
+    "Put two `.fx-cw__a` (top) and `.fx-cw__b` (under) in `.fx-cw`.",
+    "Tune the range with `--from` and `--to` (default cover 30% to 60%).",
+    "Aspect ratio via `--ar`."
+   ],
+   "weight_bytes": {
+    "css": 789,
+    "js": 0,
+    "total": 789,
+    "gzip": 361
+   },
+   "phone_cost": "medium",
+   "phone_why": "clip-path on a large layer during the wipe.",
+   "reduced_motion_twin": "A static split: left half shows image A, right half image B with a thin divider. Both are visible, nothing moves.",
+   "accessibility": "Both images need alt text; the pair conveys one comparison, so describe it once.",
+   "suits": [
+    "bakery / product",
+    "farm / place",
+    "furniture / catalogue",
+    "restaurant",
+    "maker / jewellery",
+    "portfolio"
+   ],
+   "needs": "Two images of the same framing (before/after, raw/finished, past/present).",
+   "limits": "Images must align exactly. Only one wipe direction in CSS here. Scroll-driven gotcha: any ancestor with overflow hidden/auto/scroll becomes the timeline scroller and freezes the effect; use overflow: clip on wrappers.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs a 2026 evergreen browser; unsupported browsers get the plain static content.",
+   "sources": [
+    "https://scroll-driven-animations.style/",
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/clip-path"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "scroll",
+   "test": {
+    "date": "2026-12-19",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": {
+      "mode": "scroll",
+      "styleDelta": 1,
+      "pixelPct": 69.41,
+      "navigated": null
+     },
+     "motion@1440": {
+      "mode": "scroll",
+      "styleDelta": 1,
+      "pixelPct": 67.83,
+      "navigated": null
+     },
+     "calm@390": {
+      "mode": "scroll",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     },
+     "calm@1440": {
+      "mode": "scroll",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 1, pixel diff 67.83% | @390: style delta 1, pixel diff 69.41%",
+    "calm": "@1440: style delta 0, pixel diff 0% | @390: style delta 0, pixel diff 0%",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "duotone-hover",
+   "group": "image",
+   "group_name": "Image effects",
+   "title": "Duotone with colour on hover",
+   "path": "image/duotone-hover/",
+   "demo": "image/duotone-hover/demo.html",
+   "what": "Photos sit in a two-colour tone (shadow and highlight colours of the brand); hover or focus fades to the original colours.",
+   "wow": 2,
+   "wow_reason": "Unifies mismatched photos in one brand colour pair; the hover reveal is a nice touch but the main value is consistency, not wow.",
+   "how_to_use": [
+    "Markup: `<a class=\"fx-duo\"><div class=\"img\"></div><div class=\"fx-duo__tone\"><div class=\"img\"></div></div></a>` (use the same image twice).",
+    "Set `--hi` (highlight) and `--lo` (shadow) colours.",
+    "Remove the second layer if you do not want a colour reveal."
+   ],
+   "weight_bytes": {
+    "css": 748,
+    "js": 0,
+    "total": 748,
+    "gzip": 380
+   },
+   "phone_cost": "cheap",
+   "phone_why": "Blend modes on a small stack; no scroll work.",
+   "reduced_motion_twin": "Duotone stays; hover/focus swaps to colour instantly without fade.",
+   "accessibility": "Focusable link so colour reveal is also on keyboard focus (not hover-only). Tone must not drop text contrast if text sits on it.",
+   "suits": [
+    "bakery / product",
+    "farm / place",
+    "furniture / catalogue",
+    "restaurant",
+    "maker / jewellery",
+    "portfolio"
+   ],
+   "needs": "A set of photos from different shoots that need a common look.",
+   "limits": "mix-blend-mode needs an isolated stacking context (already set). Blend mix is an approximation of a true duotone (use SVG feColorMatrix for exact ramps).",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs a 2026 evergreen browser; unsupported browsers get the plain static content.",
+   "sources": [
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/mix-blend-mode",
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/filter-function/grayscale"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "hover",
+   "test": {
+    "date": "2026-12-19",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": null,
+     "motion@1440": {
+      "mode": "hover",
+      "styleDelta": 1,
+      "pixelPct": 99.93,
+      "navigated": null
+     },
+     "calm@390": null,
+     "calm@1440": {
+      "mode": "hover",
+      "styleDelta": 1,
+      "pixelPct": 99.93,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 1, pixel diff 99.93% | @390: n/a (touch width, pointer probe)",
+    "calm": "@1440: style delta 1, pixel diff 99.93% | @390: n/a (touch width, pointer probe)",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "sheen-pointer",
+   "group": "image",
+   "group_name": "Image effects",
+   "title": "Glare / sheen following pointer",
+   "path": "image/sheen-pointer/",
+   "demo": "image/sheen-pointer/demo.html",
+   "what": "A soft diagonal highlight tracks the pointer across a card, as light catching a glossy print.",
+   "wow": 3,
+   "wow_reason": "A glossy band slides across a card as the pointer moves, like a foil or varnish; adds material feel to product cards.",
+   "how_to_use": [
+    "Add class `fx-sheen` to a card; include `effect.js`.",
+    "Set `--sheen` colour and `--w` band width (default 18%).",
+    "Fixed rest position via `--rest` (default 50%)."
+   ],
+   "weight_bytes": {
+    "css": 583,
+    "js": 344,
+    "total": 927,
+    "gzip": 536
+   },
+   "phone_cost": "cheap",
+   "phone_why": "One registered percentage changes; a gradient repaints on a small card. On touch it follows the finger while dragging.",
+   "reduced_motion_twin": "The sheen stays fixed at its rest position: a printed highlight that does not move.",
+   "accessibility": "Decorative overlay with pointer-events none; does not cover text contrast (soft-light blend, low alpha).",
+   "suits": [
+    "bakery / product",
+    "farm / place",
+    "furniture / catalogue",
+    "maker / jewellery",
+    "portfolio"
+   ],
+   "needs": "Nothing; best on glossy product or packaging shots.",
+   "limits": "Soft-light on very bright photos is subtle; use screen blend for dark cards.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs a 2026 evergreen browser; unsupported browsers get the plain static content.",
+   "sources": [
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/@property",
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/mix-blend-mode"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "pointer",
+   "test": {
+    "date": "2026-12-19",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": null,
+     "motion@1440": {
+      "mode": "pointer",
+      "styleDelta": 1,
+      "pixelPct": 0,
+      "navigated": null
+     },
+     "calm@390": null,
+     "calm@1440": {
+      "mode": "pointer",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 1, pixel diff 0% | @390: n/a (touch width, pointer probe)",
+    "calm": "@1440: style delta 0, pixel diff 0% | @390: n/a (touch width, pointer probe)",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "hover-zoom-follow",
+   "group": "image",
+   "group_name": "Image effects",
+   "title": "Hover zoom following the cursor",
+   "path": "image/hover-zoom-follow/",
+   "demo": "image/hover-zoom-follow/demo.html",
+   "what": "On hover the image zooms in and the zoom origin follows the pointer, so moving across the picture pans the magnified detail.",
+   "wow": 3,
+   "wow_reason": "Lets people inspect detail (grain, stitching, crumb) by moving the pointer; a genuinely useful desktop interaction.",
+   "how_to_use": [
+    "Add class `fx-hz` to the frame containing the image/element `.fx-hz__i`; include `effect.js`.",
+    "Set `--zoom` (default 2).",
+    "Provide a larger source image than the frame for real detail."
+   ],
+   "weight_bytes": {
+    "css": 678,
+    "js": 284,
+    "total": 962,
+    "gzip": 574
+   },
+   "phone_cost": "cheap",
+   "phone_why": "Scale transform on one layer. On touch no hover exists, so the image is simply shown (pinch zoom still available).",
+   "reduced_motion_twin": "Hover snaps to the zoom instantly and holds the centre; no follow, no easing.",
+   "accessibility": "Not hover-only for information: the detail also exists in the page (link to the full image). Keyboard: focusable frame zooms on focus.",
+   "suits": [
+    "bakery / product",
+    "farm / place",
+    "furniture / catalogue",
+    "maker / jewellery",
+    "portfolio"
+   ],
+   "needs": "High resolution product or place photos (2x the display size).",
+   "limits": "A bigger source file means more bytes; use srcset. Not useful on touch devices.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs a 2026 evergreen browser; unsupported browsers get the plain static content.",
+   "sources": [
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/transform-origin"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "pointer",
+   "test": {
+    "date": "2026-12-19",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": null,
+     "motion@1440": {
+      "mode": "pointer",
+      "styleDelta": 0,
+      "pixelPct": 59.89,
+      "navigated": null
+     },
+     "calm@390": null,
+     "calm@1440": {
+      "mode": "pointer",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 0, pixel diff 59.89% | @390: n/a (touch width, pointer probe)",
+    "calm": "@1440: style delta 0, pixel diff 0% | @390: n/a (touch width, pointer probe)",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "border-beam",
+   "group": "micro",
+   "group_name": "Micro-interactions",
+   "title": "Border beam on the primary button",
+   "path": "micro/border-beam/",
+   "demo": "micro/border-beam/demo.html",
+   "what": "A conic highlight travels around the border of a button (registered angle property, masked to a 2px ring), looping slowly and pausing on hover.",
+   "wow": 3,
+   "wow_reason": "A bead of light circling the one button that matters pulls the eye better than a colour change; it only works on a single element.",
+   "how_to_use": [
+    "Add class `fx-beam` to ONE primary button or card.",
+    "Set `--beam` (colour), `--w` (ring width) and `--duration` (default 4s).",
+    "No JS."
+   ],
+   "weight_bytes": {
+    "css": 788,
+    "js": 0,
+    "total": 788,
+    "gzip": 438
+   },
+   "phone_cost": "cheap",
+   "phone_why": "One gradient repaint of a thin ring per frame on one small element (not compositor-only, so use on one element).",
+   "reduced_motion_twin": "The ring is a static two-tone border; nothing travels.",
+   "accessibility": "Decorative ring via pseudo-element; the button keeps a normal focus outline; contrast comes from the button text, not the beam.",
+   "suits": [
+    "bakery / product",
+    "farm / place",
+    "furniture / catalogue",
+    "restaurant",
+    "service",
+    "maker / jewellery",
+    "portfolio"
+   ],
+   "needs": "Nothing.",
+   "limits": "Repaints every frame (angle animation is main-thread); one per page. Looks wrong on very small radius changes.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs a 2026 evergreen browser; unsupported browsers get the plain static content.",
+   "sources": [
+    "https://magicui.design/docs/components/border-beam",
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/@property",
+    "references/EFFECTS-REFS.md section 3 (top-15 list)"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "time",
+   "test": {
+    "date": "2026-12-19",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": {
+      "mode": "time",
+      "styleDelta": 1,
+      "pixelPct": 0.3,
+      "navigated": null
+     },
+     "motion@1440": {
+      "mode": "time",
+      "styleDelta": 1,
+      "pixelPct": 0.08,
+      "navigated": null
+     },
+     "calm@390": {
+      "mode": "time",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     },
+     "calm@1440": {
+      "mode": "time",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 1, pixel diff 0.08% | @390: style delta 1, pixel diff 0.3%",
+    "calm": "@1440: style delta 0, pixel diff 0% | @390: style delta 0, pixel diff 0%",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "aurora-background",
+   "group": "light-material",
+   "group_name": "Light and material",
+   "title": "Aurora gradient background",
+   "path": "light-material/aurora-background/",
+   "demo": "light-material/aurora-background/demo.html",
+   "what": "Three blurred colour blobs drift slowly behind content over a dark base, in pure CSS.",
+   "wow": 3,
+   "wow_reason": "Slow coloured light drifting behind a hero replaces a stock video cheaply; easy to make tacky, so keep colours inside the brand.",
+   "how_to_use": [
+    "Wrap the hero: `<section class=\"fx-aurora\"><i></i><i></i><i></i> ...content...</section>`.",
+    "Set `--a1`, `--a2`, `--a3` (blob colours) and `--duration` (default 22s).",
+    "Keep content in a child with `position:relative`."
+   ],
+   "weight_bytes": {
+    "css": 750,
+    "js": 0,
+    "total": 750,
+    "gzip": 410
+   },
+   "phone_cost": "medium",
+   "phone_why": "Three large blurred layers animating transform; blur is rasterised once, transforms are compositor-driven, but memory is high. Lower blur radius for old phones.",
+   "reduced_motion_twin": "The same gradient is shown frozen at one pleasant pose; no drift.",
+   "accessibility": "Decorative, behind text; check text contrast against the brightest blob (dark base keeps AA for white text).",
+   "suits": [
+    "bakery / product",
+    "restaurant",
+    "service",
+    "maker / jewellery",
+    "portfolio"
+   ],
+   "needs": "Brand colours (3).",
+   "limits": "Heavy GPU memory with large blur; do not stack with video. Colours drift across text areas, so contrast must be checked at the brightest pose.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs a 2026 evergreen browser; unsupported browsers get the plain static content.",
+   "sources": [
+    "https://ui.aceternity.com/components/aurora-background",
+    "references/EFFECTS-REFS.md section 3 (top-15 list)"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "time",
+   "test": {
+    "date": "2026-12-19",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": {
+      "mode": "time",
+      "styleDelta": 6,
+      "pixelPct": 65.8,
+      "navigated": null
+     },
+     "motion@1440": {
+      "mode": "time",
+      "styleDelta": 6,
+      "pixelPct": 50.07,
+      "navigated": null
+     },
+     "calm@390": {
+      "mode": "time",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     },
+     "calm@1440": {
+      "mode": "time",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 6, pixel diff 50.07% | @390: style delta 6, pixel diff 65.8%",
+    "calm": "@1440: style delta 0, pixel diff 0% | @390: style delta 0, pixel diff 0%",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "frosted-nav-shadow",
+   "group": "light-material",
+   "group_name": "Light and material",
+   "title": "Frosted nav with layered tinted shadow",
+   "path": "light-material/frosted-nav-shadow/",
+   "demo": "light-material/frosted-nav-shadow/demo.html",
+   "what": "A sticky nav starts transparent and, over the first 120px of scroll, gains backdrop blur, a tint and a multi-layer shadow in the page hue.",
+   "wow": 2,
+   "wow_reason": "The cheapest premium signal on the list: the bar frosts and gains a soft layered shadow only once content passes under it. Felt, not noticed.",
+   "how_to_use": [
+    "Add class `fx-nav` to the sticky header.",
+    "Set `--tint` (page hue for the shadow) and `--blur` (default 14px).",
+    "No JS; scroll(root) timeline."
+   ],
+   "weight_bytes": {
+    "css": 753,
+    "js": 0,
+    "total": 753,
+    "gzip": 405
+   },
+   "phone_cost": "medium",
+   "phone_why": "backdrop-filter forces a re-blur of what scrolls behind; fine on a bar 60px tall.",
+   "reduced_motion_twin": "The bar is solid from the start (no fade-in of blur); shadow is fixed.",
+   "accessibility": "Text contrast is on the solid tint, not on the blur; works without backdrop-filter support (solid fallback).",
+   "suits": [
+    "bakery / product",
+    "farm / place",
+    "furniture / catalogue",
+    "restaurant",
+    "service",
+    "maker / jewellery",
+    "portfolio"
+   ],
+   "needs": "Nothing.",
+   "limits": "backdrop-filter is costly on huge bars. Tinted shadows need the page hue to look right. Scroll-driven gotcha: any ancestor with overflow hidden/auto/scroll becomes the timeline scroller and freezes the effect; use overflow: clip on wrappers.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs a 2026 evergreen browser; unsupported browsers get the plain static content.",
+   "sources": [
+    "https://www.joshwcomeau.com/css/designing-shadows/",
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/backdrop-filter",
+    "references/EFFECTS-REFS.md section 3 (top-15 list)"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "scrollpage",
+   "test": {
+    "date": "2026-12-19",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": {
+      "mode": "scrollpage",
+      "styleDelta": 2,
+      "pixelPct": 0,
+      "navigated": null
+     },
+     "motion@1440": {
+      "mode": "scrollpage",
+      "styleDelta": 2,
+      "pixelPct": 0,
+      "navigated": null
+     },
+     "calm@390": {
+      "mode": "scrollpage",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     },
+     "calm@1440": {
+      "mode": "scrollpage",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 2, pixel diff 0% | @390: style delta 2, pixel diff 0%",
+    "calm": "@1440: style delta 0, pixel diff 0% | @390: style delta 0, pixel diff 0%",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "cover-flow",
+   "group": "css-3d",
+   "group_name": "CSS 3D",
+   "title": "Cover-flow strip",
+   "path": "css-3d/cover-flow/",
+   "demo": "css-3d/cover-flow/demo.html",
+   "what": "A scroll-snap strip whose items rotate and scale by their own horizontal position in the strip (view timeline on the inline axis).",
+   "wow": 3,
+   "wow_reason": "Items swing in 3D as they pass the centre of a swipe strip; a catalogue-browsing feel in pure CSS, and it is native swipe on phones.",
+   "how_to_use": [
+    "Items go in `.fx-cf > .fx-cf__i`.",
+    "Tune `--angle` (default 40deg) and `--item` (width).",
+    "No JS; works with touch swipe, wheel and keyboard scroll."
+   ],
+   "weight_bytes": {
+    "css": 702,
+    "js": 0,
+    "total": 702,
+    "gzip": 421
+   },
+   "phone_cost": "medium",
+   "phone_why": "3D transforms on 5 to 9 visible items while swiping; images should be small.",
+   "reduced_motion_twin": "Items stay flat and equal size; same scroll-snap strip (nothing rotates).",
+   "accessibility": "Native horizontal scroll container: make it focusable (tabindex=0) with an accessible name so keyboard arrows scroll it.",
+   "suits": [
+    "bakery / product",
+    "furniture / catalogue",
+    "farm / place",
+    "maker / jewellery",
+    "portfolio"
+   ],
+   "needs": "6 to 12 equal-ratio product images.",
+   "limits": "Needs view() on the inline axis (Chrome 115+). Centre item is only perfectly flat at snap points. Scroll-driven gotcha: any ancestor with overflow hidden/auto/scroll becomes the timeline scroller and freezes the effect; use overflow: clip on wrappers.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs a 2026 evergreen browser; unsupported browsers get the plain static content.",
+   "sources": [
+    "https://scroll-driven-animations.style/demos/cover-flow/css/",
+    "references/EFFECTS-REFS.md section 3 (top-15 list)"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "hscroll",
+   "test": {
+    "date": "2026-12-19",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": {
+      "mode": "hscroll",
+      "styleDelta": 7,
+      "pixelPct": 54.36,
+      "navigated": null
+     },
+     "motion@1440": {
+      "mode": "hscroll",
+      "styleDelta": 9,
+      "pixelPct": 53.77,
+      "navigated": null
+     },
+     "calm@390": {
+      "mode": "hscroll",
+      "styleDelta": 0,
+      "pixelPct": 73.93,
+      "navigated": null
+     },
+     "calm@1440": {
+      "mode": "hscroll",
+      "styleDelta": 0,
+      "pixelPct": 76.26,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 9, pixel diff 53.77% | @390: style delta 7, pixel diff 54.36%",
+    "calm": "@1440: style delta 0, pixel diff 76.26% | @390: style delta 0, pixel diff 73.93%",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "button-press",
+   "group": "micro",
+   "group_name": "Micro-interactions",
+   "title": "Button press (spring depress)",
+   "path": "micro/button-press/",
+   "demo": "micro/button-press/demo.html",
+   "what": "A chunky button that sits on a hard shadow, lifts a hair on hover and depresses into the page on press with a springy return.",
+   "wow": 2,
+   "wow_reason": "Tactile and well made, but every visitor has seen a pressed button.",
+   "how_to_use": [
+    "Add class `fx-press` to a button or link.",
+    "Set `--accent` (colour) and `--duration` on the element or a parent.",
+    "Load `_shared/tokens.css` for the shared spring, or rely on the built-in fallback."
+   ],
+   "weight_bytes": {
+    "css": 1003,
+    "js": 0,
+    "total": 1003,
+    "gzip": 477
+   },
+   "phone_cost": "cheap",
+   "phone_why": "Only translate and box-shadow transitions on interaction; no scroll or rAF work.",
+   "reduced_motion_twin": "No movement at all. Hover brightens, press shows an inset shadow and darker fill, so the press is still visible without travel.",
+   "accessibility": "Native button, keyboard Enter/Space work, visible focus ring kept (3px outline). Press state is not hover-only.",
+   "suits": [
+    "bakery / product",
+    "farm / place",
+    "furniture / catalogue",
+    "restaurant",
+    "service",
+    "maker / jewellery",
+    "portfolio"
+   ],
+   "needs": "Brand accent colour only.",
+   "limits": "Hard shadow is a flat-design look; needs recolouring to match soft brands.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs a 2026 evergreen browser; unsupported browsers get the plain static content.",
+   "sources": [
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/easing-function/linear",
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/:active"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "press",
+   "test": {
+    "date": "2026-12-19",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": null,
+     "motion@1440": {
+      "mode": "press",
+      "styleDelta": 2,
+      "pixelPct": 1.94,
+      "navigated": null
+     },
+     "calm@390": null,
+     "calm@1440": {
+      "mode": "press",
+      "styleDelta": 2,
+      "pixelPct": 3.05,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 2, pixel diff 1.94% | @390: n/a (touch width, pointer probe)",
+    "calm": "@1440: style delta 2, pixel diff 3.05% | @390: n/a (touch width, pointer probe)",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "magnetic-button",
+   "group": "micro",
+   "group_name": "Micro-interactions",
+   "title": "Magnetic button",
+   "path": "micro/magnetic-button/",
+   "demo": "micro/magnetic-button/demo.html",
+   "what": "The button leans toward the pointer when the pointer comes near, then springs back when it leaves.",
+   "wow": 3,
+   "wow_reason": "Reads as alive and deliberate on desktop; nothing happens on touch, so it is a desktop-only delight.",
+   "how_to_use": [
+    "Add class `fx-mag` to a button; optional `data-radius=\"80\"` (px reach) and `data-pull=\".35\"` (0..1 strength).",
+    "Include `effect.js` once; it binds every `.fx-mag`.",
+    "Change `--accent` for colour; the spring comes from `--fx-ease-spring`."
+   ],
+   "weight_bytes": {
+    "css": 937,
+    "js": 505,
+    "total": 1442,
+    "gzip": 746
+   },
+   "phone_cost": "cheap",
+   "phone_why": "Does nothing on touch (feature-gated on hover:hover and fine pointer); on desktop one rect read per move.",
+   "reduced_motion_twin": "JS does not attach. Hover fills the button from the bottom with colour (a clip fill, no pull), so the hover is still acknowledged.",
+   "accessibility": "Native button; the offset is visual only so the hit target stays near its real box. Keyboard users get the normal focus ring. Nothing is hover-only.",
+   "suits": [
+    "bakery / product",
+    "farm / place",
+    "furniture / catalogue",
+    "restaurant",
+    "service",
+    "maker / jewellery",
+    "portfolio"
+   ],
+   "needs": "Nothing.",
+   "limits": "Pull moves the clickable area slightly; keep pull under .4. Not for small tap targets close to other controls.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs a 2026 evergreen browser; unsupported browsers get the plain static content.",
+   "sources": [
+    "https://developer.mozilla.org/en-US/docs/Web/API/Element/getBoundingClientRect",
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/hover"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "pointer",
+   "test": {
+    "date": "2026-12-19",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": null,
+     "motion@1440": {
+      "mode": "pointer",
+      "styleDelta": 6,
+      "pixelPct": 1.87,
+      "navigated": null
+     },
+     "calm@390": null,
+     "calm@1440": {
+      "mode": "pointer",
+      "styleDelta": 3,
+      "pixelPct": 1.65,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 6, pixel diff 1.87% | @390: n/a (touch width, pointer probe)",
+    "calm": "@1440: style delta 3, pixel diff 1.65% | @390: n/a (touch width, pointer probe)",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "ripple-click",
+   "group": "micro",
+   "group_name": "Micro-interactions",
+   "title": "Ripple on click",
+   "path": "micro/ripple-click/",
+   "demo": "micro/ripple-click/demo.html",
+   "what": "A circular wave grows from the exact pointer position when a button is pressed, then fades.",
+   "wow": 2,
+   "wow_reason": "Confirms the tap with a soft wave; familiar from app UIs, so it adds feel rather than surprise.",
+   "how_to_use": [
+    "Add class `fx-ripple` to a button or link.",
+    "Include `effect.js`; set `--duration` (default .7s); colour follows `currentColor`.",
+    "Keyboard activation ripples from the centre."
+   ],
+   "weight_bytes": {
+    "css": 534,
+    "js": 470,
+    "total": 1004,
+    "gzip": 587
+   },
+   "phone_cost": "cheap",
+   "phone_why": "One short-lived span per tap, animating scale and opacity only.",
+   "reduced_motion_twin": "The wave does not expand: a flat tint flashes at the touch point and fades (opacity only), so a tap is still acknowledged.",
+   "accessibility": "Spans are created inside the control but are aria-hidden and pointer-events none. Works for keyboard (centre ripple).",
+   "suits": [
+    "bakery / product",
+    "farm / place",
+    "furniture / catalogue",
+    "restaurant",
+    "service",
+    "maker / jewellery",
+    "portfolio"
+   ],
+   "needs": "Nothing.",
+   "limits": "overflow:hidden on the control clips outlines drawn outside it; focus ring is drawn with outline-offset negative to stay inside.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs a 2026 evergreen browser; unsupported browsers get the plain static content.",
+   "sources": [
+    "https://developer.mozilla.org/en-US/docs/Web/API/Element/pointerdown_event",
+    "https://m3.material.io/foundations/interaction/states/applying-states"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "click",
+   "test": {
+    "date": "2026-12-19",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": {
+      "mode": "click",
+      "styleDelta": 2,
+      "pixelPct": 10.35,
+      "navigated": null
+     },
+     "motion@1440": {
+      "mode": "click",
+      "styleDelta": 2,
+      "pixelPct": 0,
+      "navigated": null
+     },
+     "calm@390": {
+      "mode": "click",
+      "styleDelta": 2,
+      "pixelPct": 0,
+      "navigated": null
+     },
+     "calm@1440": {
+      "mode": "click",
+      "styleDelta": 2,
+      "pixelPct": 2.81,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 2, pixel diff 0% | @390: style delta 2, pixel diff 10.35%",
+    "calm": "@1440: style delta 2, pixel diff 2.81% | @390: style delta 2, pixel diff 0%",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "focus-ring-draw",
+   "group": "micro",
+   "group_name": "Micro-interactions",
+   "title": "Focus ring that arrives",
+   "path": "micro/focus-ring-draw/",
+   "demo": "micro/focus-ring-draw/demo.html",
+   "what": "The keyboard focus ring glides in from a wider offset and pulses once, instead of snapping on. Always visible, always high contrast.",
+   "wow": 1,
+   "wow_reason": "Mostly invisible polish; its job is clarity for keyboard users, not delight.",
+   "how_to_use": [
+    "Add class `fx-focus` to links, buttons or inputs (or apply the selector globally).",
+    "Set `--accent` for the ring colour.",
+    "Test with the Tab key; mouse clicks do not show it (:focus-visible)."
+   ],
+   "weight_bytes": {
+    "css": 597,
+    "js": 0,
+    "total": 597,
+    "gzip": 307
+   },
+   "phone_cost": "cheap",
+   "phone_why": "Outline-offset and one box-shadow pulse; only on focus.",
+   "reduced_motion_twin": "The ring appears instantly at its final offset with no pulse; it is just as visible, which is the whole point.",
+   "accessibility": "This IS the accessibility feature: 3px ring, offset 4px, colour contrast should be checked against the page. Never remove outlines without a replacement.",
+   "suits": [
+    "bakery / product",
+    "farm / place",
+    "furniture / catalogue",
+    "restaurant",
+    "service",
+    "maker / jewellery",
+    "portfolio"
+   ],
+   "needs": "Brand colour with 3:1 contrast on the page.",
+   "limits": "Needs enough free space around controls for the offset ring (about 8px).",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs a 2026 evergreen browser; unsupported browsers get the plain static content.",
+   "sources": [
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/:focus-visible",
+    "https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "focus",
+   "test": {
+    "date": "2026-12-19",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": {
+      "mode": "focus",
+      "styleDelta": 2,
+      "pixelPct": 0.6,
+      "navigated": null
+     },
+     "motion@1440": {
+      "mode": "focus",
+      "styleDelta": 3,
+      "pixelPct": 0.16,
+      "navigated": null
+     },
+     "calm@390": {
+      "mode": "focus",
+      "styleDelta": 2,
+      "pixelPct": 0.6,
+      "navigated": null
+     },
+     "calm@1440": {
+      "mode": "focus",
+      "styleDelta": 2,
+      "pixelPct": 0.16,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 3, pixel diff 0.16% | @390: style delta 2, pixel diff 0.6%",
+    "calm": "@1440: style delta 2, pixel diff 0.16% | @390: style delta 2, pixel diff 0.6%",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "toggle-switch",
+   "group": "micro",
+   "group_name": "Micro-interactions",
+   "title": "Toggle switch (spring thumb)",
+   "path": "micro/toggle-switch/",
+   "demo": "micro/toggle-switch/demo.html",
+   "what": "A real checkbox presented as a switch: the thumb springs across, the track fills with colour, the label stays the click target.",
+   "wow": 2,
+   "wow_reason": "A good switch is satisfying, but it is still a switch.",
+   "how_to_use": [
+    "Markup: `<label class=\"fx-switch\"><input type=\"checkbox\" role=\"switch\"><span class=\"fx-switch__t\"></span>Label</label>`.",
+    "Set `--accent` and `--duration`.",
+    "State lives in the checkbox, so forms and :checked selectors keep working."
+   ],
+   "weight_bytes": {
+    "css": 934,
+    "js": 0,
+    "total": 934,
+    "gzip": 475
+   },
+   "phone_cost": "cheap",
+   "phone_why": "One translate and one background transition on tap.",
+   "reduced_motion_twin": "The thumb jumps to the new side and the track colour changes at once; state is carried by colour and thumb position.",
+   "accessibility": "Native input with role=switch; space toggles; focus ring on the track via :focus-visible. State is not colour-only (thumb position changes).",
+   "suits": [
+    "bakery / product",
+    "farm / place",
+    "furniture / catalogue",
+    "restaurant",
+    "service",
+    "maker / jewellery",
+    "portfolio"
+   ],
+   "needs": "Nothing.",
+   "limits": "role=switch is announced as on/off; avoid for actions that need a Save button.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs a 2026 evergreen browser; unsupported browsers get the plain static content.",
+   "sources": [
+    "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/switch_role",
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/:checked"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "click",
+   "test": {
+    "date": "2026-12-19",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": {
+      "mode": "click",
+      "styleDelta": 2,
+      "pixelPct": 1.24,
+      "navigated": null
+     },
+     "motion@1440": {
+      "mode": "click",
+      "styleDelta": 2,
+      "pixelPct": 0.33,
+      "navigated": null
+     },
+     "calm@390": {
+      "mode": "click",
+      "styleDelta": 2,
+      "pixelPct": 1.24,
+      "navigated": null
+     },
+     "calm@1440": {
+      "mode": "click",
+      "styleDelta": 2,
+      "pixelPct": 0.33,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 2, pixel diff 0.33% | @390: style delta 2, pixel diff 1.24%",
+    "calm": "@1440: style delta 2, pixel diff 0.33% | @390: style delta 2, pixel diff 1.24%",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "reveal-fade-up",
+   "group": "scroll-reveal",
+   "group_name": "Scroll reveals",
+   "title": "Fade-up reveal",
+   "path": "scroll-reveal/reveal-fade-up/",
+   "demo": "scroll-reveal/reveal-fade-up/demo.html",
+   "what": "Elements drift up a short distance and fade in as they enter the screen, driven by scroll position so it reverses on scroll-up.",
+   "wow": 2,
+   "wow_reason": "The baseline reveal. Nice in moderation; a plain fade-up is not a signature, which is why it is a 2 and not more.",
+   "how_to_use": [
+    "Add class `fx-ru` to any block.",
+    "Tune `--dist` (default 32px) and the range via `--from`/`--to` (percent of entry).",
+    "No JS."
+   ],
+   "weight_bytes": {
+    "css": 311,
+    "js": 0,
+    "total": 311,
+    "gzip": 194
+   },
+   "phone_cost": "cheap",
+   "phone_why": "Opacity and translate only, compositor-friendly.",
+   "reduced_motion_twin": "Blocks only fade (opacity), no travel.",
+   "accessibility": "Content exists in DOM and order; if animation-timeline is unsupported it is simply visible. Do not hide content people must find via search-in-page.",
+   "suits": [
+    "bakery / product",
+    "farm / place",
+    "furniture / catalogue",
+    "restaurant",
+    "service",
+    "maker / jewellery",
+    "portfolio"
+   ],
+   "needs": "Nothing.",
+   "limits": "Elements near the very bottom of the page can never reach full opacity if the page ends before the range finishes (add bottom padding). Scroll-driven gotcha: any ancestor with overflow hidden/auto/scroll becomes the timeline scroller and freezes the effect; use overflow: clip on wrappers.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs a 2026 evergreen browser; unsupported browsers get the plain static content.",
+   "sources": [
+    "https://scroll-driven-animations.style/",
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations"
+   ],
+   "status": "proven",
+   "proven_in": "experiments/final-rockledge-v1 (E4 reveals; rated least wow for effort there)",
+   "probe": "scroll",
+   "test": {
+    "date": "2026-12-19",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": {
+      "mode": "scroll",
+      "styleDelta": 6,
+      "pixelPct": 38.99,
+      "navigated": null
+     },
+     "motion@1440": {
+      "mode": "scroll",
+      "styleDelta": 6,
+      "pixelPct": 51.93,
+      "navigated": null
+     },
+     "calm@390": {
+      "mode": "scroll",
+      "styleDelta": 3,
+      "pixelPct": 38.93,
+      "navigated": null
+     },
+     "calm@1440": {
+      "mode": "scroll",
+      "styleDelta": 3,
+      "pixelPct": 51.92,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 6, pixel diff 51.93% | @390: style delta 6, pixel diff 38.99%",
+    "calm": "@1440: style delta 3, pixel diff 51.92% | @390: style delta 3, pixel diff 38.93%",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "reveal-stagger-grid",
+   "group": "scroll-reveal",
+   "group_name": "Scroll reveals",
+   "title": "Staggered grid reveal",
+   "path": "scroll-reveal/reveal-stagger-grid/",
+   "demo": "scroll-reveal/reveal-stagger-grid/demo.html",
+   "what": "Grid tiles rise in sequence, each a little later than the one before, tied to scroll.",
+   "wow": 3,
+   "wow_reason": "A grid that assembles itself tile by tile reads as intentional and suits catalogues; still a reveal, so a 3.",
+   "how_to_use": [
+    "Add class `fx-sg` to the grid; give each child `style=\"--i:N\"` (0,1,2...).",
+    "Tune `--lag` (default 4%) to change the stagger.",
+    "No JS."
+   ],
+   "weight_bytes": {
+    "css": 398,
+    "js": 0,
+    "total": 398,
+    "gzip": 235
+   },
+   "phone_cost": "cheap",
+   "phone_why": "Opacity, translate and a tiny scale per tile.",
+   "reduced_motion_twin": "Tiles are in place and fade as one with scroll (opacity only).",
+   "accessibility": "DOM order unchanged; tiles remain focusable while fading in (do not apply to interactive tiles unless they are visible within a beat).",
+   "suits": [
+    "bakery / product",
+    "farm / place",
+    "furniture / catalogue",
+    "restaurant",
+    "service",
+    "maker / jewellery",
+    "portfolio"
+   ],
+   "needs": "A list of items with consistent tile size.",
+   "limits": "--i must be set per child (or generated by your template). Stagger across a long grid finishes late for later rows; cap lag so --i*lag stays under 40%. Scroll-driven gotcha: any ancestor with overflow hidden/auto/scroll becomes the timeline scroller and freezes the effect; use overflow: clip on wrappers.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs a 2026 evergreen browser; unsupported browsers get the plain static content.",
+   "sources": [
+    "https://scroll-driven-animations.style/"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "scroll",
+   "test": {
+    "date": "2026-12-19",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": {
+      "mode": "scroll",
+      "styleDelta": 24,
+      "pixelPct": 94.54,
+      "navigated": null
+     },
+     "motion@1440": {
+      "mode": "scroll",
+      "styleDelta": 24,
+      "pixelPct": 92.18,
+      "navigated": null
+     },
+     "calm@390": {
+      "mode": "scroll",
+      "styleDelta": 8,
+      "pixelPct": 94.54,
+      "navigated": null
+     },
+     "calm@1440": {
+      "mode": "scroll",
+      "styleDelta": 8,
+      "pixelPct": 91.96,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 24, pixel diff 92.18% | @390: style delta 24, pixel diff 94.54%",
+    "calm": "@1440: style delta 8, pixel diff 91.96% | @390: style delta 8, pixel diff 94.54%",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "reveal-clip-card",
+   "group": "scroll-reveal",
+   "group_name": "Scroll reveals",
+   "title": "Unfolding card (clip reveal)",
+   "path": "scroll-reveal/reveal-clip-card/",
+   "demo": "scroll-reveal/reveal-clip-card/demo.html",
+   "what": "A card is revealed by a rounded clip that opens upward while its inner content scales slightly down into place.",
+   "wow": 3,
+   "wow_reason": "The card is cut open from the bottom edge while its content settles; crisper than a fade.",
+   "how_to_use": [
+    "Markup: `<div class=\"fx-cc\"><div class=\"fx-cc__in\">...</div></div>`.",
+    "Tune `--round` (corner radius) and the range through `--to`.",
+    "No JS."
+   ],
+   "weight_bytes": {
+    "css": 645,
+    "js": 0,
+    "total": 645,
+    "gzip": 297
+   },
+   "phone_cost": "medium",
+   "phone_why": "clip-path animation repaints the card each frame; fine for 1 to 3 cards in view.",
+   "reduced_motion_twin": "The card fades in with scroll; no clip, no scale.",
+   "accessibility": "Content is in DOM and readable once the clip opens; clip is not used on text that must be found early.",
+   "suits": [
+    "bakery / product",
+    "farm / place",
+    "furniture / catalogue",
+    "restaurant",
+    "service",
+    "maker / jewellery",
+    "portfolio"
+   ],
+   "needs": "Nothing.",
+   "limits": "clip-path repaints; avoid on a screen full of cards. Scroll-driven gotcha: any ancestor with overflow hidden/auto/scroll becomes the timeline scroller and freezes the effect; use overflow: clip on wrappers.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs a 2026 evergreen browser; unsupported browsers get the plain static content.",
+   "sources": [
+    "https://scroll-driven-animations.style/",
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/clip-path"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "scroll",
+   "test": {
+    "date": "2026-12-19",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": {
+      "mode": "scroll",
+      "styleDelta": 3,
+      "pixelPct": 96.51,
+      "navigated": null
+     },
+     "motion@1440": {
+      "mode": "scroll",
+      "styleDelta": 3,
+      "pixelPct": 99.72,
+      "navigated": null
+     },
+     "calm@390": {
+      "mode": "scroll",
+      "styleDelta": 1,
+      "pixelPct": 96.51,
+      "navigated": null
+     },
+     "calm@1440": {
+      "mode": "scroll",
+      "styleDelta": 1,
+      "pixelPct": 99.74,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 3, pixel diff 99.72% | @390: style delta 3, pixel diff 96.51%",
+    "calm": "@1440: style delta 1, pixel diff 99.74% | @390: style delta 1, pixel diff 96.51%",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "reveal-focus-pull",
+   "group": "scroll-reveal",
+   "group_name": "Scroll reveals",
+   "title": "Focus pull (blur to sharp)",
+   "path": "scroll-reveal/reveal-focus-pull/",
+   "demo": "scroll-reveal/reveal-focus-pull/demo.html",
+   "what": "A large image starts slightly oversized and blurred and sharpens into place as it enters.",
+   "wow": 3,
+   "wow_reason": "Like a camera racking focus; striking on large imagery, costly if overused.",
+   "how_to_use": [
+    "Add class `fx-fp` to an image or media block.",
+    "Tune `--blur` (default 14px) and `--zoom` (default 1.2).",
+    "Use on one hero-sized image per page."
+   ],
+   "weight_bytes": {
+    "css": 322,
+    "js": 0,
+    "total": 322,
+    "gzip": 211
+   },
+   "phone_cost": "heavy",
+   "phone_why": "Blur on a large layer is re-rasterised each frame on scroll; use only on one image and keep it under ~800px wide.",
+   "reduced_motion_twin": "The image is sharp and in place; it simply fades in with scroll.",
+   "accessibility": "Image alt text unaffected. Blur starts and ends within the entry range, so the image is never left blurred for stationary readers (ends at 70% entry).",
+   "suits": [
+    "bakery / product",
+    "farm / place",
+    "furniture / catalogue",
+    "restaurant",
+    "maker / jewellery",
+    "portfolio"
+   ],
+   "needs": "One high quality image (stand-in here).",
+   "limits": "filter: blur is the cost; test on a real phone. No benefit on small thumbnails. Scroll-driven gotcha: any ancestor with overflow hidden/auto/scroll becomes the timeline scroller and freezes the effect; use overflow: clip on wrappers.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs a 2026 evergreen browser; unsupported browsers get the plain static content.",
+   "sources": [
+    "https://scroll-driven-animations.style/",
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/filter-function/blur"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "scroll",
+   "test": {
+    "date": "2026-12-19",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": {
+      "mode": "scroll",
+      "styleDelta": 3,
+      "pixelPct": 96.51,
+      "navigated": null
+     },
+     "motion@1440": {
+      "mode": "scroll",
+      "styleDelta": 3,
+      "pixelPct": 99.74,
+      "navigated": null
+     },
+     "calm@390": {
+      "mode": "scroll",
+      "styleDelta": 1,
+      "pixelPct": 96.79,
+      "navigated": null
+     },
+     "calm@1440": {
+      "mode": "scroll",
+      "styleDelta": 1,
+      "pixelPct": 99.77,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 3, pixel diff 99.74% | @390: style delta 3, pixel diff 96.51%",
+    "calm": "@1440: style delta 1, pixel diff 99.77% | @390: style delta 1, pixel diff 96.79%",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "stacked-cards",
+   "group": "sticky-scene",
+   "group_name": "Sticky / pinned scenes",
+   "title": "Stacked cards",
+   "path": "sticky-scene/stacked-cards/",
+   "demo": "sticky-scene/stacked-cards/demo.html",
+   "what": "Full-width cards stick near the top one after another; each earlier card scales down and darkens as the next covers it.",
+   "wow": 3,
+   "wow_reason": "Cards pile up like a deck and recede as the next one lands; a clear way to sequence 3 to 5 things.",
+   "how_to_use": [
+    "Markup: `.fx-stack > .fx-sc[style=\"--i:N\"] > .fx-sc__card`.",
+    "Set `--peek` (offset per card, default 1.1rem) and `--card-h` (default 70svh).",
+    "No JS."
+   ],
+   "weight_bytes": {
+    "css": 630,
+    "js": 0,
+    "total": 630,
+    "gzip": 363
+   },
+   "phone_cost": "medium",
+   "phone_why": "Sticky plus scale and filter on 3 to 5 large layers; fine on recent phones, test on older.",
+   "reduced_motion_twin": "No sticking or scaling: the cards flow as an ordinary vertical list with space between them.",
+   "accessibility": "DOM order is reading order; no scroll hijacking (native scroll). Content in covered cards remains in the tab order, so keep links off covered cards or use inert.",
+   "suits": [
+    "bakery / product",
+    "farm / place",
+    "furniture / catalogue",
+    "restaurant",
+    "service",
+    "maker / jewellery",
+    "portfolio"
+   ],
+   "needs": "3 to 5 cards of similar height.",
+   "limits": "Total card height must stay inside the viewport; very tall cards break the effect. Last card does not scale. Scroll-driven gotcha: any ancestor with overflow hidden/auto/scroll becomes the timeline scroller and freezes the effect; use overflow: clip on wrappers.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs a 2026 evergreen browser; unsupported browsers get the plain static content.",
+   "sources": [
+    "https://scroll-driven-animations.style/demo/stacking-cards/",
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "pin",
+   "test": {
+    "date": "2026-12-19",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": {
+      "mode": "pin",
+      "styleDelta": 4,
+      "pixelPct": 91.64,
+      "navigated": null
+     },
+     "motion@1440": {
+      "mode": "pin",
+      "styleDelta": 4,
+      "pixelPct": 95.66,
+      "navigated": null
+     },
+     "calm@390": {
+      "mode": "pin",
+      "styleDelta": 0,
+      "pixelPct": 91.73,
+      "navigated": null
+     },
+     "calm@1440": {
+      "mode": "pin",
+      "styleDelta": 0,
+      "pixelPct": 95.77,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 4, pixel diff 95.66% | @390: style delta 4, pixel diff 91.64%",
+    "calm": "@1440: style delta 0, pixel diff 95.77% | @390: style delta 0, pixel diff 91.73%",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "horizontal-scroll",
+   "group": "sticky-scene",
+   "group_name": "Sticky / pinned scenes",
+   "title": "Horizontal scroll scene",
+   "path": "sticky-scene/horizontal-scroll/",
+   "demo": "sticky-scene/horizontal-scroll/demo.html",
+   "what": "A tall section pins a viewport-sized stage while a row of panels slides sideways, tied to vertical scroll progress.",
+   "wow": 3,
+   "wow_reason": "Vertical scroll turns into a sideways gallery; engaging for a short series, annoying if long.",
+   "how_to_use": [
+    "Markup: `.fx-hs[style=\"--n:5\"] > .fx-hs__pin > ul.fx-hs__track > li`.",
+    "Set `--n` (panel count) to size the scroll length (70svh per panel).",
+    "Panel width via `--w` (default 70vw capped 380px)."
+   ],
+   "weight_bytes": {
+    "css": 808,
+    "js": 0,
+    "total": 808,
+    "gzip": 429
+   },
+   "phone_cost": "cheap",
+   "phone_why": "One transform animation of the track, compositor-driven.",
+   "reduced_motion_twin": "No pin: the row becomes a native swipe strip with scroll-snap. Same content, the visitor drives it.",
+   "accessibility": "Native vertical scroll (no hijack). Keyboard users can tab to panels in the calm twin; in the pinned mode panels are not individually focusable, so keep interactive content out of off-screen panels.",
+   "suits": [
+    "bakery / product",
+    "farm / place",
+    "furniture / catalogue",
+    "restaurant",
+    "service",
+    "maker / jewellery",
+    "portfolio"
+   ],
+   "needs": "4 to 8 panels with equal height content.",
+   "limits": "Uses contain range on a tall section; Safari/Firefox may differ. Page height grows with --n. Pattern proven as a snap strip (bakery case), the pinned version is new. Scroll-driven gotcha: any ancestor with overflow hidden/auto/scroll becomes the timeline scroller and freezes the effect; use overflow: clip on wrappers.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs a 2026 evergreen browser; unsupported browsers get the plain static content.",
+   "sources": [
+    "https://scroll-driven-animations.style/demo/horizontal-scroll/",
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations"
+   ],
+   "status": "proven",
+   "proven_in": "experiments/final-roeser-v1 (bakery case, as a snap strip; pinned variant NEW)",
+   "probe": "pin",
+   "test": {
+    "date": "2026-12-19",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": {
+      "mode": "pin",
+      "styleDelta": 1,
+      "pixelPct": 50,
+      "navigated": null
+     },
+     "motion@1440": {
+      "mode": "pin",
+      "styleDelta": 1,
+      "pixelPct": 50,
+      "navigated": null
+     },
+     "calm@390": {
+      "mode": "pin",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     },
+     "calm@1440": {
+      "mode": "pin",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 1, pixel diff 50% | @390: style delta 1, pixel diff 50%",
+    "calm": "@1440: style delta 0, pixel diff 0% | @390: style delta 0, pixel diff 0%",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "pinned-scene-progress",
+   "group": "sticky-scene",
+   "group_name": "Sticky / pinned scenes",
+   "title": "Pinned scene with one progress variable",
+   "path": "sticky-scene/pinned-scene-progress/",
+   "demo": "sticky-scene/pinned-scene-progress/demo.html",
+   "what": "A tall section pins a stage; one registered number --fx-p runs 0 to 1 over the pin and every beat (text, shape, bar, colour) reads it with calc().",
+   "wow": 4,
+   "wow_reason": "Not flashy by itself, but it is the scaffold every signature moment sits on: one 0..1 number drives every beat. This is how the hero finals were built.",
+   "how_to_use": [
+    "Markup: `.fx-scene > .fx-scene__pin` with your beats inside; read `var(--fx-p)` in any property.",
+    "Set pin length with `--len` (default 400svh); write the range table (which beat, which p) before CSS.",
+    "Fade windows: `opacity: calc(clamp(0,(var(--fx-p) - a)*k,1) * clamp(0,(b - var(--fx-p))*k,1))`."
+   ],
+   "weight_bytes": {
+    "css": 1279,
+    "js": 0,
+    "total": 1279,
+    "gzip": 620
+   },
+   "phone_cost": "cheap",
+   "phone_why": "The one animated custom property changes style on the scene subtree; keep beats to transform/opacity.",
+   "reduced_motion_twin": "No pin and no progress: the beats are laid out as stacked static panels with the progress bar at 100%. Every beat is still readable.",
+   "accessibility": "Native scroll only. Reading order equals beat order. In the calm twin all beats are visible text.",
+   "suits": [
+    "bakery / product",
+    "farm / place",
+    "furniture / catalogue",
+    "restaurant",
+    "service",
+    "maker / jewellery",
+    "portfolio"
+   ],
+   "needs": "A written range table (what moves over which p) and the real beat content.",
+   "limits": "Registered property on scroll re-styles the scene subtree each frame; do not put 100 elements inside. Pin length is derived from beat count. Scroll-driven gotcha: any ancestor with overflow hidden/auto/scroll becomes the timeline scroller and freezes the effect; use overflow: clip on wrappers.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs a 2026 evergreen browser; unsupported browsers get the plain static content.",
+   "sources": [
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations",
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/@property",
+    "research/LADDER-v3.md (D1, D2: range table + one pin scaffold)"
+   ],
+   "status": "proven",
+   "proven_in": "experiments/final-rockledge-v1, final-shackletonthomas-v1 (hero pins with range tables)",
+   "probe": "pin",
+   "test": {
+    "date": "2026-12-19",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": {
+      "mode": "pin",
+      "styleDelta": 13,
+      "pixelPct": 11.92,
+      "navigated": null
+     },
+     "motion@1440": {
+      "mode": "pin",
+      "styleDelta": 13,
+      "pixelPct": 4.62,
+      "navigated": null
+     },
+     "calm@390": {
+      "mode": "pin",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     },
+     "calm@1440": {
+      "mode": "pin",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 13, pixel diff 4.62% | @390: style delta 13, pixel diff 11.92%",
+    "calm": "@1440: style delta 0, pixel diff 0% | @390: style delta 0, pixel diff 0%",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "sticky-image-swap",
+   "group": "sticky-scene",
+   "group_name": "Sticky / pinned scenes",
+   "title": "Sticky image swap",
+   "path": "sticky-scene/sticky-image-swap/",
+   "demo": "sticky-scene/sticky-image-swap/demo.html",
+   "what": "A media panel stays in view while a column of steps scrolls past; the image cross-fades to match the step in view.",
+   "wow": 3,
+   "wow_reason": "A fixed image changes as each step of text passes; a clear way to tell a process story in one screen.",
+   "how_to_use": [
+    "Markup: `.fx-swap` with `.fx-swap__media` (images `.i1 .i2 .i3`) and `.fx-swap__steps` (`.s1 .s2 .s3`).",
+    "Add more steps by repeating the 3 rule pairs (timeline name + image).",
+    "`--media-h` sets panel height."
+   ],
+   "weight_bytes": {
+    "css": 1334,
+    "js": 0,
+    "total": 1334,
+    "gzip": 561
+   },
+   "phone_cost": "cheap",
+   "phone_why": "Opacity cross-fade on a handful of layers; the media panel is sticky at top on phones.",
+   "reduced_motion_twin": "No sticky or cross-fade: each step carries its own image inline above its text (a plain illustrated list).",
+   "accessibility": "Images are decorative or carry alt text per step; steps are real headings/paragraphs in order. No hijacked scroll.",
+   "suits": [
+    "bakery / product",
+    "farm / place",
+    "furniture / catalogue",
+    "restaurant",
+    "service",
+    "maker / jewellery",
+    "portfolio"
+   ],
+   "needs": "One image per step with the same aspect ratio.",
+   "limits": "Steps are declared in CSS (named timelines), so adding a step means adding a rule trio. Cross-fade windows assume steps of similar height. Scroll-driven gotcha: any ancestor with overflow hidden/auto/scroll becomes the timeline scroller and freezes the effect; use overflow: clip on wrappers.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs a 2026 evergreen browser; unsupported browsers get the plain static content.",
+   "sources": [
+    "https://scroll-driven-animations.style/",
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "scroll",
+   "test": {
+    "date": "2026-12-19",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": {
+      "mode": "scroll",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     },
+     "motion@1440": {
+      "mode": "scroll",
+      "styleDelta": 1,
+      "pixelPct": 47.36,
+      "navigated": null
+     },
+     "calm@390": {
+      "mode": "scroll",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     },
+     "calm@1440": {
+      "mode": "scroll",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 1, pixel diff 47.36% | @390: style delta 0, pixel diff 0%",
+    "calm": "@1440: style delta 0, pixel diff 0% | @390: style delta 0, pixel diff 0%",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "webgl-depth-displace",
+   "group": "shader-webgl2",
+   "group_name": "Shader / WebGL2",
+   "title": "Depth-map displacement (2.5D photo)",
+   "path": "shader-webgl2/webgl-depth-displace/",
+   "demo": "shader-webgl2/webgl-depth-displace/demo.html",
+   "what": "A tiny WebGL2 shader offsets each pixel by its depth value times the pointer position, so a still image turns into a shallow 3D diorama. Demo draws its own picture and depth map; swap in two images.",
+   "wow": 4,
+   "wow_reason": "A flat picture gains real parallax: near things slide more than far things as the pointer moves. With a real photo and a good depth map this is the most convincing cheap 3D.",
+   "how_to_use": [
+    "Replace `scene()` with `<img>` + depth `<img>` (grey, near = white); keep the canvas element `.fx-dd`.",
+    "Set `data-amount` (default .035) on the canvas for strength.",
+    "No libraries; falls back to the flat picture if WebGL2 is missing."
+   ],
+   "weight_bytes": {
+    "css": 197,
+    "js": 3158,
+    "total": 3355,
+    "gzip": 1621
+   },
+   "phone_cost": "medium",
+   "phone_why": "One full-quad fragment shader, redrawn only while the pointer moves or eases; idle cost is zero. Keep the canvas at or under about 1000px wide on phones.",
+   "reduced_motion_twin": "Rendered once, flat and centred. No pointer response and no auto sway; the picture is complete without the motion.",
+   "accessibility": "Canvas has role=img and a text label; decorative. Provide the real photo with alt text in the page for search and screen readers if the image carries content.",
+   "suits": [
+    "bakery / product",
+    "farm / place",
+    "furniture / catalogue",
+    "restaurant",
+    "maker / jewellery",
+    "portfolio"
+   ],
+   "needs": "One photo plus a depth map (tools/make_depth.py exists in this lab; or an image-to-depth model). Images must be same size.",
+   "limits": "Depth maps from models smear at edges (halo); keep amount low. Touch: only responds while dragging a finger on the canvas (no gyro).",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. WebGL2 widely available; only checked here under software rendering (SwiftShader).",
+   "sources": [
+    "https://developer.mozilla.org/en-US/docs/Web/API/WebGL2RenderingContext",
+    "https://webgl2fundamentals.org/"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "pointer",
+   "test": {
+    "date": "2026-12-19",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": null,
+     "motion@1440": {
+      "mode": "pointer",
+      "styleDelta": 0,
+      "pixelPct": 4.92,
+      "navigated": null
+     },
+     "calm@390": null,
+     "calm@1440": {
+      "mode": "pointer",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 0, pixel diff 4.92% | @390: n/a (touch width, pointer probe)",
+    "calm": "@1440: style delta 0, pixel diff 0% | @390: n/a (touch width, pointer probe)",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "webgl-ripple",
+   "group": "shader-webgl2",
+   "group_name": "Shader / WebGL2",
+   "title": "Water ripples under the pointer",
+   "path": "shader-webgl2/webgl-ripple/",
+   "demo": "shader-webgl2/webgl-ripple/demo.html",
+   "what": "A WebGL2 shader distorts an image with expanding rings spawned where the pointer moves or taps (up to 8 at once).",
+   "wow": 4,
+   "wow_reason": "Touching a picture and watching rings spread is memorable and instantly understood; it suits water, glass, oil or anything liquid. Not for everything.",
+   "how_to_use": [
+    "Swap the generated picture in `source()` for your image drawn to the canvas.",
+    "Tune `data-strength` (default 1) and the ring speed constants in the shader.",
+    "Rings spawn on move (throttled) and on click or tap."
+   ],
+   "weight_bytes": {
+    "css": 250,
+    "js": 3034,
+    "total": 3284,
+    "gzip": 1726
+   },
+   "phone_cost": "medium",
+   "phone_why": "Full-quad shader with an 8-ring loop, only animating for about 3 seconds after each touch; idle cost is zero.",
+   "reduced_motion_twin": "No rings spawn: the picture stays still. A tap draws nothing; the page loses no information.",
+   "accessibility": "Canvas role=img with label; decorative. Do not put important text inside the distorted image.",
+   "suits": [
+    "bakery / product",
+    "farm / place",
+    "restaurant",
+    "maker / jewellery",
+    "portfolio"
+   ],
+   "needs": "A rich image (water, glass, patterned surface) at about 1000px.",
+   "limits": "Distorts text inside the canvas; use for imagery only. Rings are procedural, not a real wave simulation (no reflections).",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. WebGL2 widely available; checked only with software rendering (SwiftShader).",
+   "sources": [
+    "https://webgl2fundamentals.org/",
+    "https://developer.mozilla.org/en-US/docs/Web/API/WebGL2RenderingContext/uniform"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "pointer",
+   "test": {
+    "date": "2026-12-19",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": null,
+     "motion@1440": {
+      "mode": "pointer",
+      "styleDelta": 0,
+      "pixelPct": 36.4,
+      "navigated": null
+     },
+     "calm@390": null,
+     "calm@1440": {
+      "mode": "pointer",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 0, pixel diff 36.4% | @390: n/a (touch width, pointer probe)",
+    "calm": "@1440: style delta 0, pixel diff 0% | @390: n/a (touch width, pointer probe)",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "webgl-grain-vignette",
+   "group": "shader-webgl2",
+   "group_name": "Shader / WebGL2",
+   "title": "Film grain + vignette + light leak",
+   "path": "shader-webgl2/webgl-grain-vignette/",
+   "demo": "shader-webgl2/webgl-grain-vignette/demo.html",
+   "what": "A transparent WebGL2 overlay draws animated film grain, a soft vignette and a warm light leak over any section, without touching the content beneath.",
+   "wow": 3,
+   "wow_reason": "A cheap way to make flat gradients and photos feel photographed; felt more than seen. Easy to overdo.",
+   "how_to_use": [
+    "Put `<canvas class=\"fx-gv\" aria-hidden=\"true\">` as the last child of a `position:relative` block (`.fx-gv-host`).",
+    "Tune `--grain` via `data-grain` (default .12) and the leak colour in the shader.",
+    "Grain refreshes at about 12 fps and pauses off-screen or in a hidden tab."
+   ],
+   "weight_bytes": {
+    "css": 254,
+    "js": 2250,
+    "total": 2504,
+    "gzip": 1343
+   },
+   "phone_cost": "medium",
+   "phone_why": "A half-resolution canvas redrawn 12 times a second while visible; use on one section, not the whole page, on low-end phones.",
+   "reduced_motion_twin": "One still frame of grain, vignette and leak is drawn and never updated: the same mood, no flicker.",
+   "accessibility": "aria-hidden overlay, pointer-events none; grain at 12% never lowers text contrast below AA on a dark base (check yours). No flashing: noise is low amplitude and 12 fps.",
+   "suits": [
+    "bakery / product",
+    "farm / place",
+    "restaurant",
+    "maker / jewellery",
+    "portfolio"
+   ],
+   "needs": "Nothing.",
+   "limits": "Canvas overlays above video/photos can cost battery on long pages; keep to hero. Colours are fixed in the shader.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. WebGL2 widely available; checked only with software rendering (SwiftShader).",
+   "sources": [
+    "https://webgl2fundamentals.org/",
+    "https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "time",
+   "test": {
+    "date": "2026-12-19",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": {
+      "mode": "time",
+      "styleDelta": 0,
+      "pixelPct": 73.54,
+      "navigated": null
+     },
+     "motion@1440": {
+      "mode": "time",
+      "styleDelta": 0,
+      "pixelPct": 73.14,
+      "navigated": null
+     },
+     "calm@390": {
+      "mode": "time",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     },
+     "calm@1440": {
+      "mode": "time",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 0, pixel diff 73.14% | @390: style delta 0, pixel diff 73.54%",
+    "calm": "@1440: style delta 0, pixel diff 0% | @390: style delta 0, pixel diff 0%",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "webgl-relight-normal-map",
+   "group": "light-material",
+   "group_name": "Light and material",
+   "title": "Relightable surface (normal map)",
+   "path": "light-material/webgl-relight-normal-map/",
+   "demo": "light-material/webgl-relight-normal-map/demo.html",
+   "what": "A WebGL2 shader turns a height map into normals and lights it with a point light that follows the pointer (diffuse plus specular), so grain and carving rake with the light.",
+   "wow": 4,
+   "wow_reason": "The light moves with your finger or cursor and the grain answers with real shading; it is the most physical-feeling effect in the set, and it was the best-feeling on the farm slab. Works for SURFACES (wood, stone, paper, metal), not for food or furniture geometry.",
+   "how_to_use": [
+    "Replace `height()` with your height or grey map (or normal map: skip the derivative step).",
+    "Set `data-bump` (default 6) for depth, `data-spec` for sheen.",
+    "Colour ramp in the shader (`base`) can be replaced by sampling your colour photo."
+   ],
+   "weight_bytes": {
+    "css": 251,
+    "js": 3086,
+    "total": 3337,
+    "gzip": 1696
+   },
+   "phone_cost": "medium",
+   "phone_why": "Full-quad shader with 5 texture reads; redraws only while the light eases. Idle cost is zero.",
+   "reduced_motion_twin": "The light still follows the pointer but with no easing and no idle motion (direct manipulation by the visitor, like dragging); the start angle is a fixed flattering one.",
+   "accessibility": "Canvas role=img with label; decorative. Never place important text on the lit surface without a plain-text copy.",
+   "suits": [
+    "farm / place",
+    "furniture / catalogue",
+    "maker / jewellery",
+    "portfolio"
+   ],
+   "needs": "A height or normal map of a real surface (can be derived from a photo of the surface under flat light); our lab notes say real 6 to 8 light angle photos are better for food and furniture.",
+   "limits": "Plasticky for 3D objects such as food (confirmed on the bakery and furniture finals). Grey-from-photo normals invent detail; real capture is better.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. WebGL2 widely available; checked only with software rendering (SwiftShader).",
+   "sources": [
+    "https://webgl2fundamentals.org/webgl/lessons/webgl-3d-lighting-point.html",
+    "https://developer.mozilla.org/en-US/docs/Web/API/WebGL2RenderingContext"
+   ],
+   "status": "proven",
+   "proven_in": "concept in experiments/rockledge-07-relight-concept and final-rockledge-v1 (interactive relight rated best feel); this WebGL2 version is NEW",
+   "probe": "pointer",
+   "test": {
+    "date": "2026-12-19",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": null,
+     "motion@1440": {
+      "mode": "pointer",
+      "styleDelta": 0,
+      "pixelPct": 96.78,
+      "navigated": null
+     },
+     "calm@390": null,
+     "calm@1440": {
+      "mode": "pointer",
+      "styleDelta": 0,
+      "pixelPct": 96.27,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 0, pixel diff 96.78% | @390: n/a (touch width, pointer probe)",
+    "calm": "@1440: style delta 0, pixel diff 96.27% | @390: n/a (touch width, pointer probe)",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "word-reveal-scroll",
+   "group": "text",
+   "group_name": "Text",
+   "title": "Word-by-word reveal on scroll",
+   "path": "text/word-reveal-scroll/",
+   "demo": "text/word-reveal-scroll/demo.html",
+   "what": "Each word of a statement rises, unblurs and fades in, staggered, tied directly to scroll position (not a timer).",
+   "wow": 3,
+   "wow_reason": "Words lift and sharpen in sequence as the line enters; strong for a single brand sentence, tiring if used on every paragraph.",
+   "how_to_use": [
+    "Add class `fx-wr` to a heading or short paragraph; include `effect.js` (splits words, 200 bytes).",
+    "Tune `--step` (stagger in %, default 2.2%) on the element.",
+    "Keep it to one or two sentences per page."
+   ],
+   "weight_bytes": {
+    "css": 596,
+    "js": 503,
+    "total": 1099,
+    "gzip": 575
+   },
+   "phone_cost": "medium",
+   "phone_why": "Per-word transform+opacity+blur on scroll; blur is the costly part. Drop the blur line for older phones.",
+   "reduced_motion_twin": "Words are not split into motion: the whole sentence fades in once with the scroll (opacity only, no lift, no blur).",
+   "accessibility": "Words stay real text in order; if JS fails the sentence is simply visible. Do not use for text people must read instantly (prices, hours).",
+   "suits": [
+    "bakery / product",
+    "farm / place",
+    "furniture / catalogue",
+    "restaurant",
+    "service",
+    "maker / jewellery",
+    "portfolio"
+   ],
+   "needs": "Nothing; real brand sentence.",
+   "limits": "Splits only text nodes; inline links keep working but a split link underlines per word. Long copy staggers beyond the range (raise --step carefully). Scroll-driven gotcha: any ancestor with overflow hidden/auto/scroll becomes the timeline scroller and freezes the effect; use overflow: clip on wrappers.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs a 2026 evergreen browser; unsupported browsers get the plain static content.",
+   "sources": [
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations",
+    "https://scroll-driven-animations.style/"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "scroll",
+   "test": {
+    "date": "2026-12-19",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": {
+      "mode": "scroll",
+      "styleDelta": 36,
+      "pixelPct": 26.32,
+      "navigated": null
+     },
+     "motion@1440": {
+      "mode": "scroll",
+      "styleDelta": 36,
+      "pixelPct": 13.26,
+      "navigated": null
+     },
+     "calm@390": {
+      "mode": "scroll",
+      "styleDelta": 1,
+      "pixelPct": 19.6,
+      "navigated": null
+     },
+     "calm@1440": {
+      "mode": "scroll",
+      "styleDelta": 1,
+      "pixelPct": 11.81,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 36, pixel diff 13.26% | @390: style delta 36, pixel diff 26.32%",
+    "calm": "@1440: style delta 1, pixel diff 11.81% | @390: style delta 1, pixel diff 19.6%",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "line-mask-reveal",
+   "group": "text",
+   "group_name": "Text",
+   "title": "Line mask reveal",
+   "path": "text/line-mask-reveal/",
+   "demo": "text/line-mask-reveal/demo.html",
+   "what": "Each line of a heading rises out of a clipped slot, one after another, as the heading enters the screen.",
+   "wow": 3,
+   "wow_reason": "The editorial classic: lines slide up from behind an invisible edge. Looks expensive for almost no cost.",
+   "how_to_use": [
+    "Wrap each line: `<span class=\"l\"><span>text</span></span>` inside `.fx-lm`.",
+    "Set `--step` (stagger %, default 9%) and `--rise` (start offset, default 110%).",
+    "Line breaks are yours (set by hand for phones and desktop)."
+   ],
+   "weight_bytes": {
+    "css": 762,
+    "js": 0,
+    "total": 762,
+    "gzip": 351
+   },
+   "phone_cost": "cheap",
+   "phone_why": "Transform only; no filters.",
+   "reduced_motion_twin": "Lines are in place; the heading fades in as one block with the scroll (opacity only).",
+   "accessibility": "Plain text in DOM order. Hand-broken lines should not break sentence meaning for screen readers (use aria-label on the heading if lines are split mid-phrase).",
+   "suits": [
+    "bakery / product",
+    "farm / place",
+    "furniture / catalogue",
+    "restaurant",
+    "service",
+    "maker / jewellery",
+    "portfolio"
+   ],
+   "needs": "Nothing.",
+   "limits": "Line breaks are manual, so responsive wrapping needs care; clipped slot cuts descenders unless padding-bottom is added (included). Scroll-driven gotcha: any ancestor with overflow hidden/auto/scroll becomes the timeline scroller and freezes the effect; use overflow: clip on wrappers.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs a 2026 evergreen browser; unsupported browsers get the plain static content.",
+   "sources": [
+    "https://scroll-driven-animations.style/",
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/overflow"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "scroll",
+   "test": {
+    "date": "2026-12-19",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": {
+      "mode": "scroll",
+      "styleDelta": 3,
+      "pixelPct": 10.27,
+      "navigated": null
+     },
+     "motion@1440": {
+      "mode": "scroll",
+      "styleDelta": 3,
+      "pixelPct": 2.83,
+      "navigated": null
+     },
+     "calm@390": {
+      "mode": "scroll",
+      "styleDelta": 1,
+      "pixelPct": 8.01,
+      "navigated": null
+     },
+     "calm@1440": {
+      "mode": "scroll",
+      "styleDelta": 1,
+      "pixelPct": 2.74,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 3, pixel diff 2.83% | @390: style delta 3, pixel diff 10.27%",
+    "calm": "@1440: style delta 1, pixel diff 2.74% | @390: style delta 1, pixel diff 8.01%",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "counter-scroll",
+   "group": "text",
+   "group_name": "Text",
+   "title": "Number counter on scroll",
+   "path": "text/counter-scroll/",
+   "demo": "text/counter-scroll/demo.html",
+   "what": "A number counts from zero to its target while its block scrolls into view, pure CSS (registered integer property plus a CSS counter).",
+   "wow": 2,
+   "wow_reason": "Counting up draws the eye to a fact; common in corporate sites, so it is not a surprise.",
+   "how_to_use": [
+    "Markup: `<div class=\"fx-count\" style=\"--to:1911\"><span class=\"fx-count__n\"></span> label</div>`.",
+    "Change `--to`; set the range with `--from` and `--till` percentages if needed.",
+    "No JS."
+   ],
+   "weight_bytes": {
+    "css": 467,
+    "js": 0,
+    "total": 467,
+    "gzip": 285
+   },
+   "phone_cost": "cheap",
+   "phone_why": "Text-only repaint of a small span per frame while in range.",
+   "reduced_motion_twin": "The final number is shown immediately; no counting.",
+   "accessibility": "Generated content from a CSS counter is read as its final value in most readers; put the true number in an aria-label or visually-hidden text for certainty. Never count up time-critical info (hours, price).",
+   "suits": [
+    "bakery / product",
+    "farm / place",
+    "furniture / catalogue",
+    "restaurant",
+    "service",
+    "maker / jewellery",
+    "portfolio"
+   ],
+   "needs": "A real, checkable fact (year, count, rating). Do not invent figures.",
+   "limits": "Integers only; no thousands separator or decimals (use two counters or JS for formatting). Counter text cannot be selected or copied. Scroll-driven gotcha: any ancestor with overflow hidden/auto/scroll becomes the timeline scroller and freezes the effect; use overflow: clip on wrappers.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs a 2026 evergreen browser; unsupported browsers get the plain static content.",
+   "sources": [
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/@property",
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "scroll",
+   "test": {
+    "date": "2026-12-19",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": {
+      "mode": "scroll",
+      "styleDelta": 1,
+      "pixelPct": 0,
+      "navigated": null
+     },
+     "motion@1440": {
+      "mode": "scroll",
+      "styleDelta": 1,
+      "pixelPct": 0,
+      "navigated": null
+     },
+     "calm@390": {
+      "mode": "scroll",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     },
+     "calm@1440": {
+      "mode": "scroll",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 1, pixel diff 0% | @390: style delta 1, pixel diff 0%",
+    "calm": "@1440: style delta 0, pixel diff 0% | @390: style delta 0, pixel diff 0%",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "marquee",
+   "group": "text",
+   "group_name": "Text",
+   "title": "Marquee (pause on hover)",
+   "path": "text/marquee/",
+   "demo": "text/marquee/demo.html",
+   "what": "An endless horizontal strip of items, edge-faded, that pauses on hover or focus.",
+   "wow": 2,
+   "wow_reason": "A looping strip is a staple; good for a list of facts or places, rarely a memory.",
+   "how_to_use": [
+    "Put items in two identical `<ul class=\"fx-marquee__track\">` (second one aria-hidden) inside `.fx-marquee`.",
+    "Set `--duration` (default 24s) and `--gap`.",
+    "Direction: add `data-dir=\"reverse\"`."
+   ],
+   "weight_bytes": {
+    "css": 898,
+    "js": 0,
+    "total": 898,
+    "gzip": 469
+   },
+   "phone_cost": "cheap",
+   "phone_why": "One transform animation on the compositor; no layout.",
+   "reduced_motion_twin": "The strip stops looping and becomes a manual swipe strip (scroll-snap) with all items reachable. Designed to be browsed, not watched.",
+   "accessibility": "Duplicate track is aria-hidden; motion pauses on hover and focus-within; reduced motion removes looping (WCAG 2.2.2). Do not put links in the duplicate.",
+   "suits": [
+    "bakery / product",
+    "farm / place",
+    "restaurant",
+    "service",
+    "maker / jewellery",
+    "portfolio"
+   ],
+   "needs": "3 to 8 short items (words or logos).",
+   "limits": "Needs enough items to fill the widest screen; text speed fixed by duration, not by width.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs a 2026 evergreen browser; unsupported browsers get the plain static content.",
+   "sources": [
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/animation-play-state",
+    "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "time",
+   "test": {
+    "date": "2026-12-19",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": {
+      "mode": "time",
+      "styleDelta": 2,
+      "pixelPct": 3.23,
+      "navigated": null
+     },
+     "motion@1440": {
+      "mode": "time",
+      "styleDelta": 2,
+      "pixelPct": 5.68,
+      "navigated": null
+     },
+     "calm@390": {
+      "mode": "time",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     },
+     "calm@1440": {
+      "mode": "time",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 2, pixel diff 5.68% | @390: style delta 2, pixel diff 3.23%",
+    "calm": "@1440: style delta 0, pixel diff 0% | @390: style delta 0, pixel diff 0%",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "scrub-highlight",
+   "group": "text",
+   "group_name": "Text",
+   "title": "Scrub highlight (words light up)",
+   "path": "text/scrub-highlight/",
+   "demo": "text/scrub-highlight/demo.html",
+   "what": "A paragraph starts in faint ink and each word darkens in order as it passes the middle of the screen.",
+   "wow": 3,
+   "wow_reason": "Reading pace becomes the animation: words go from ghost to ink as you scroll. Proven nice on the bakery; one paragraph per page.",
+   "how_to_use": [
+    "Add class `fx-sh` to a paragraph; include `effect.js` (splits words, sets --i and --n).",
+    "Set `--dim` (ghost colour) and `--ink` (final colour).",
+    "Tune the band with `--from` and `--span` (percent of the scroll range)."
+   ],
+   "weight_bytes": {
+    "css": 533,
+    "js": 503,
+    "total": 1036,
+    "gzip": 557
+   },
+   "phone_cost": "cheap",
+   "phone_why": "Colour-only animation per word; no layout or filters.",
+   "reduced_motion_twin": "All words are at full ink immediately. Nothing is hidden behind scroll.",
+   "accessibility": "Ghost ink must keep readable contrast (default dim is 35% opacity of ink, check yours). Full text is in the DOM; calm users see it at full contrast at once.",
+   "suits": [
+    "bakery / product",
+    "farm / place",
+    "furniture / catalogue",
+    "restaurant",
+    "service",
+    "maker / jewellery",
+    "portfolio"
+   ],
+   "needs": "One real paragraph of the business own words.",
+   "limits": "Needs a paragraph of about 15 to 60 words; very long text finishes too fast. Per-word spans split inline links. Scroll-driven gotcha: any ancestor with overflow hidden/auto/scroll becomes the timeline scroller and freezes the effect; use overflow: clip on wrappers.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs a 2026 evergreen browser; unsupported browsers get the plain static content.",
+   "sources": [
+    "https://scroll-driven-animations.style/",
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations"
+   ],
+   "status": "proven",
+   "proven_in": "experiments/final-roeser-v1 (word-by-word light in the 1911 text)",
+   "probe": "scroll",
+   "test": {
+    "date": "2026-12-19",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": {
+      "mode": "scroll",
+      "styleDelta": 74,
+      "pixelPct": 0,
+      "navigated": null
+     },
+     "motion@1440": {
+      "mode": "scroll",
+      "styleDelta": 74,
+      "pixelPct": 0,
+      "navigated": null
+     },
+     "calm@390": {
+      "mode": "scroll",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     },
+     "calm@1440": {
+      "mode": "scroll",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 74, pixel diff 0% | @390: style delta 74, pixel diff 0%",
+    "calm": "@1440: style delta 0, pixel diff 0% | @390: style delta 0, pixel diff 0%",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "variable-weight-scroll",
+   "group": "text",
+   "group_name": "Text",
+   "title": "Variable-font weight on scroll",
+   "path": "text/variable-weight-scroll/",
+   "demo": "text/variable-weight-scroll/demo.html",
+   "what": "A headline grows from hairline to black weight (and slightly wider) while it crosses the screen.",
+   "wow": 3,
+   "wow_reason": "Letters thicken as you scroll; striking with a real variable brand font, flat with a system fallback.",
+   "how_to_use": [
+    "Add class `fx-vw` to a headline; set `font-family` to a variable font with a wght axis.",
+    "Set `--w0` and `--w1` (start and end weight) and `--s0`/`--s1` for width if the font has wdth.",
+    "Self-host the variable font (woff2) next to the page."
+   ],
+   "weight_bytes": {
+    "css": 545,
+    "js": 0,
+    "total": 545,
+    "gzip": 320
+   },
+   "phone_cost": "medium",
+   "phone_why": "Font variation changes force glyph re-layout of one line per frame; fine for one headline, bad for paragraphs.",
+   "reduced_motion_twin": "The headline sits at one strong weight (700); no animation.",
+   "accessibility": "Weight change must not drop below readable contrast at the thin end (min wght 200). Text is plain text.",
+   "suits": [
+    "bakery / product",
+    "farm / place",
+    "furniture / catalogue",
+    "restaurant",
+    "maker / jewellery",
+    "portfolio"
+   ],
+   "needs": "A licensed variable font file with a wght axis (this demo uses whichever system variable font exists; on machines without one the weight will not visibly change).",
+   "limits": "Honest: needs a real variable font. Static fonts show no change. Reflow when weight changes (width-compensate with a wdth axis or fixed container). Scroll-driven gotcha: any ancestor with overflow hidden/auto/scroll becomes the timeline scroller and freezes the effect; use overflow: clip on wrappers.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs a 2026 evergreen browser; unsupported browsers get the plain static content.",
+   "sources": [
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/font-variation-settings",
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations",
+    "https://variablefonts.io/"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "scroll",
+   "test": {
+    "date": "2026-12-19",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": {
+      "mode": "scroll",
+      "styleDelta": 2,
+      "pixelPct": 2.56,
+      "navigated": null
+     },
+     "motion@1440": {
+      "mode": "scroll",
+      "styleDelta": 2,
+      "pixelPct": 1.42,
+      "navigated": null
+     },
+     "calm@390": {
+      "mode": "scroll",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     },
+     "calm@1440": {
+      "mode": "scroll",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 2, pixel diff 1.42% | @390: style delta 2, pixel diff 2.56%",
+    "calm": "@1440: style delta 0, pixel diff 0% | @390: style delta 0, pixel diff 0%",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "vt-card-to-detail",
+   "group": "transition",
+   "group_name": "Transitions",
+   "title": "Card to detail (shared-element view transition)",
+   "path": "transition/vt-card-to-detail/",
+   "demo": "transition/vt-card-to-detail/demo.html",
+   "what": "Tapping a card morphs its picture into the detail picture using a same-document view transition; the reverse plays on Back. Focus is handed to the right control.",
+   "wow": 4,
+   "wow_reason": "The tapped image grows into the detail view and shrinks back; it feels like a native app and is hard to get wrong with this API. A signature move for catalogues.",
+   "how_to_use": [
+    "Markup: `.fx-cd` with `.fx-cd__grid` (cards `button.fx-cd__card[data-t]` holding `.fx-cd__img`) and `.fx-cd__detail[hidden]`.",
+    "Include `effect.js`. Tune `--duration`; the spring is the shared token.",
+    "Detail content can be anything; only the image shares the name `fx-hero`."
+   ],
+   "weight_bytes": {
+    "css": 1030,
+    "js": 1186,
+    "total": 2216,
+    "gzip": 925
+   },
+   "phone_cost": "medium",
+   "phone_why": "The browser animates two snapshots (GPU); cost is the snapshot size. Fine for card-sized images, heavy for full-bleed 4K.",
+   "reduced_motion_twin": "The morph is removed and the page cross-fades quickly (150ms). Same states, no travel.",
+   "accessibility": "Cards are real buttons; focus moves to Back on open and back to the card on close; detail is a normal page region. Hidden state uses the hidden attribute.",
+   "suits": [
+    "bakery / product",
+    "farm / place",
+    "furniture / catalogue",
+    "restaurant",
+    "service",
+    "maker / jewellery",
+    "portfolio"
+   ],
+   "needs": "Card images and a detail view per item.",
+   "limits": "Needs document.startViewTransition (Chrome/Edge 111+, Safari 18+, Firefox later); without it the swap is instant (works, no morph). One shared name at a time.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Without view-transition support the swap is instant and fully works.",
+   "sources": [
+    "https://developer.chrome.com/docs/web-platform/view-transitions/same-document",
+    "https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "click",
+   "test": {
+    "date": "2026-12-19",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": {
+      "mode": "click",
+      "styleDelta": 50,
+      "pixelPct": 89.31,
+      "navigated": null
+     },
+     "motion@1440": {
+      "mode": "click",
+      "styleDelta": 50,
+      "pixelPct": 98.3,
+      "navigated": null
+     },
+     "calm@390": {
+      "mode": "click",
+      "styleDelta": 50,
+      "pixelPct": 89.31,
+      "navigated": null
+     },
+     "calm@1440": {
+      "mode": "click",
+      "styleDelta": 50,
+      "pixelPct": 98.3,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 50, pixel diff 98.3% | @390: style delta 50, pixel diff 89.31%",
+    "calm": "@1440: style delta 50, pixel diff 98.3% | @390: style delta 50, pixel diff 89.31%",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "vt-page-fade",
+   "group": "transition",
+   "group_name": "Transitions",
+   "title": "Page-to-page fade (cross-document view transition)",
+   "path": "transition/vt-page-fade/",
+   "demo": "transition/vt-page-fade/demo.html",
+   "what": "Navigating between two real pages cross-fades with a small vertical drift while the nav bar stays pinned, using `@view-transition { navigation: auto }`. No JS, no single-page app.",
+   "wow": 2,
+   "wow_reason": "Page changes stop flashing white and the nav stays put. Valuable polish across a multi-page site, but visitors will not remark on it.",
+   "how_to_use": [
+    "Add `@view-transition{navigation:auto}` to the CSS used on every page of the site.",
+    "Give shared chrome (nav, logo) a `view-transition-name` so it does not animate.",
+    "Tune the `::view-transition-old/new(root)` keyframes."
+   ],
+   "weight_bytes": {
+    "css": 745,
+    "js": 0,
+    "total": 745,
+    "gzip": 325
+   },
+   "phone_cost": "cheap",
+   "phone_why": "The browser crossfades two snapshots; page weight and cache matter more than the effect.",
+   "reduced_motion_twin": "Plain 120ms cross-fade with no drift.",
+   "accessibility": "Normal links, normal history and focus behaviour: it is a real navigation. Page titles and landmarks unchanged.",
+   "suits": [
+    "bakery / product",
+    "farm / place",
+    "furniture / catalogue",
+    "restaurant",
+    "service",
+    "maker / jewellery",
+    "portfolio"
+   ],
+   "needs": "A real multi-page site where all pages are same-origin.",
+   "limits": "Same-origin only; needs Chrome/Edge 126+ or Safari 18.2+; Firefox unsupported (pages simply swap). Slow pages make the transition wait for first render. TEST NOTE: in the headless run Chrome logged one InvalidStateError (transition aborted, page already revealed) on the click-through; navigation and the page content still worked, but cause is unconfirmed (likely a headless timing race) so this effect is marked FAIL in TESTS.md until checked in a headed browser.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Pages without support navigate normally with no transition.",
+   "sources": [
+    "https://developer.chrome.com/docs/web-platform/view-transitions/cross-document",
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/@view-transition"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "nav",
+   "test": {
+    "date": "2026-12-19",
+    "errors": [
+     "motion@1440: exception: InvalidStateError: Transition was aborted because of invalid state. Page already revealed"
+    ],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": {
+      "mode": "nav",
+      "styleDelta": 2,
+      "pixelPct": null,
+      "navigated": true
+     },
+     "motion@1440": {
+      "mode": "nav",
+      "styleDelta": 2,
+      "pixelPct": null,
+      "navigated": true
+     },
+     "calm@390": {
+      "mode": "nav",
+      "styleDelta": 2,
+      "pixelPct": null,
+      "navigated": true
+     },
+     "calm@1440": {
+      "mode": "nav",
+      "styleDelta": 2,
+      "pixelPct": null,
+      "navigated": true
+     }
+    },
+    "errors_total": 1,
+    "motion": "@1440: style delta 2, pixel diff null%, navigated=true | @390: style delta 2, pixel diff null%, navigated=true",
+    "calm": "@1440: style delta 2, pixel diff null%, navigated=true | @390: style delta 2, pixel diff null%, navigated=true",
+    "motion_ok": true,
+    "verdict": "FAIL: 1 JS error(s)"
+   }
+  },
+  {
+   "slug": "vt-shared-indicator",
+   "group": "transition",
+   "group_name": "Transitions",
+   "title": "Gliding tab indicator (shared element)",
+   "path": "transition/vt-shared-indicator/",
+   "demo": "transition/vt-shared-indicator/demo.html",
+   "what": "One indicator element is moved from tab to tab inside a view transition, so the browser animates it gliding and resizing between positions.",
+   "wow": 3,
+   "wow_reason": "A small underline that flows between choices makes a nav feel connected; tiny, but it is what people notice in good apps.",
+   "how_to_use": [
+    "Markup: `.fx-tabs` with buttons and one `.fx-tabs__ind`; include `effect.js`.",
+    "Tune `--duration` (default .45s); the spring is the shared token.",
+    "Add buttons freely; each carries `data-t` for the text it shows."
+   ],
+   "weight_bytes": {
+    "css": 782,
+    "js": 490,
+    "total": 1272,
+    "gzip": 625
+   },
+   "phone_cost": "cheap",
+   "phone_why": "Animates one small snapshot.",
+   "reduced_motion_twin": "The indicator jumps to the new tab and the panel text cross-fades in 120ms.",
+   "accessibility": "Real buttons with aria-current; panel is an aria-live region. Indicator is decorative. Arrow-key tablist semantics are NOT implemented (it is a button group, not role=tablist).",
+   "suits": [
+    "bakery / product",
+    "farm / place",
+    "furniture / catalogue",
+    "restaurant",
+    "service",
+    "maker / jewellery",
+    "portfolio"
+   ],
+   "needs": "Nothing.",
+   "limits": "Without view-transition support the indicator jumps (correct, no glide). The root cross-fade affects the whole page for 150ms; scope by naming the panel if needed.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Without view-transition support the state still changes instantly.",
+   "sources": [
+    "https://developer.chrome.com/docs/web-platform/view-transitions/same-document"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "click",
+   "test": {
+    "date": "2026-12-19",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": {
+      "mode": "click",
+      "styleDelta": 13,
+      "pixelPct": 2.27,
+      "navigated": null
+     },
+     "motion@1440": {
+      "mode": "click",
+      "styleDelta": 13,
+      "pixelPct": 2.27,
+      "navigated": null
+     },
+     "calm@390": {
+      "mode": "click",
+      "styleDelta": 13,
+      "pixelPct": 2.27,
+      "navigated": null
+     },
+     "calm@1440": {
+      "mode": "click",
+      "styleDelta": 13,
+      "pixelPct": 2.27,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 13, pixel diff 2.27% | @390: style delta 13, pixel diff 2.27%",
+    "calm": "@1440: style delta 13, pixel diff 2.27% | @390: style delta 13, pixel diff 2.27%",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "loader-curtain",
+   "group": "loader-entrance",
+   "group_name": "Loaders / entrances",
+   "title": "Entrance curtain",
+   "path": "loader-entrance/loader-curtain/",
+   "demo": "loader-entrance/loader-curtain/demo.html",
+   "what": "On load, a full-screen curtain with a word splits and slides away, revealing the page. Pure CSS, time-boxed; the curtain hides itself even if animations stall.",
+   "wow": 3,
+   "wow_reason": "Two panels part to reveal the page after a short brand beat; memorable first second, but it must never delay content. This one is time-boxed to 1.6s.",
+   "how_to_use": [
+    "Add `<div class=\"fx-curtain\" aria-hidden=\"true\"><i></i><i></i><b>Brand</b></div>` as the first child of body.",
+    "Set `--c` (panel colour) and the total time via `--t` (default 1.6s).",
+    "Keep under 2 seconds; skip it for returning visitors if you can detect them."
+   ],
+   "weight_bytes": {
+    "css": 965,
+    "js": 0,
+    "total": 965,
+    "gzip": 472
+   },
+   "phone_cost": "cheap",
+   "phone_why": "Two transform animations on large layers, once.",
+   "reduced_motion_twin": "No curtain at all: the page content fades in over 300ms. Nobody waits.",
+   "accessibility": "aria-hidden and pointer-events none from the first frame, so it never traps focus or blocks taps; content is in the DOM behind it. Hard cap 1.6s.",
+   "suits": [
+    "bakery / product",
+    "restaurant",
+    "maker / jewellery",
+    "portfolio"
+   ],
+   "needs": "A wordmark or one brand word.",
+   "limits": "Delays first paint perception by up to 1.6s on every load; do not use on utility sites (bakery orders, hours) unless the owner insists. Time-boxed by CSS only; a slow network still shows the curtain first.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs a 2026 evergreen browser; unsupported browsers get the plain static content.",
+   "sources": [
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/animation-delay"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "time",
+   "test": {
+    "date": "2026-12-19",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": {
+      "mode": "time",
+      "styleDelta": 1,
+      "pixelPct": 98.41,
+      "navigated": null
+     },
+     "motion@1440": {
+      "mode": "time",
+      "styleDelta": 1,
+      "pixelPct": 98.68,
+      "navigated": null
+     },
+     "calm@390": {
+      "mode": "time",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     },
+     "calm@1440": {
+      "mode": "time",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 1, pixel diff 98.68% | @390: style delta 1, pixel diff 98.41%",
+    "calm": "@1440: style delta 0, pixel diff 0% | @390: style delta 0, pixel diff 0%",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "popover-starting-style",
+   "group": "loader-entrance",
+   "group_name": "Loaders / entrances",
+   "title": "Menu entrance with @starting-style",
+   "path": "loader-entrance/popover-starting-style/",
+   "demo": "loader-entrance/popover-starting-style/demo.html",
+   "what": "A native popover menu fades and springs in from a small offset and animates out too, using @starting-style and discrete-display transitions, anchored under its button when anchor positioning exists.",
+   "wow": 2,
+   "wow_reason": "A menu that eases open and shut (even from display:none) feels finished; it is pure polish, not a feature.",
+   "how_to_use": [
+    "Markup: `<button popovertarget=\"m\">` and `<div id=\"m\" popover class=\"fx-pop\">`.",
+    "Tune `--duration`; slide distance via `--rise` (default 8px).",
+    "Works for dialogs, toasts and tooltips with the same three lines."
+   ],
+   "weight_bytes": {
+    "css": 1229,
+    "js": 0,
+    "total": 1229,
+    "gzip": 543
+   },
+   "phone_cost": "cheap",
+   "phone_why": "Opacity, translate and scale on one small panel.",
+   "reduced_motion_twin": "Opacity-only 150ms fade; no scale or slide.",
+   "accessibility": "Native popover: Esc closes, light-dismiss, focus handling by the browser; button has an implicit relationship via popovertarget.",
+   "suits": [
+    "bakery / product",
+    "farm / place",
+    "furniture / catalogue",
+    "restaurant",
+    "service",
+    "maker / jewellery",
+    "portfolio"
+   ],
+   "needs": "Nothing.",
+   "limits": "popover + discrete transitions need Chrome 117+/Safari 17.4+/Firefox 125+; anchor positioning is newer (Chrome 125+). Unsupported: opens centred and instant.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Anchor positioning falls back to a centred popover position when unsupported.",
+   "sources": [
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/@starting-style",
+    "https://developer.mozilla.org/en-US/docs/Web/API/Popover_API"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "click",
+   "test": {
+    "date": "2026-12-19",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": {
+      "mode": "click",
+      "styleDelta": 21,
+      "pixelPct": 29.25,
+      "navigated": null
+     },
+     "motion@1440": {
+      "mode": "click",
+      "styleDelta": 21,
+      "pixelPct": 7.86,
+      "navigated": null
+     },
+     "calm@390": {
+      "mode": "click",
+      "styleDelta": 19,
+      "pixelPct": 29.25,
+      "navigated": null
+     },
+     "calm@1440": {
+      "mode": "click",
+      "styleDelta": 19,
+      "pixelPct": 7.86,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 21, pixel diff 7.86% | @390: style delta 21, pixel diff 29.25%",
+    "calm": "@1440: style delta 19, pixel diff 7.86% | @390: style delta 19, pixel diff 29.25%",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "custom-cursor",
+   "group": "cursor-touch",
+   "group_name": "Cursor / touch",
+   "title": "Custom cursor (dot + trailing ring)",
+   "path": "cursor-touch/custom-cursor/",
+   "demo": "cursor-touch/custom-cursor/demo.html",
+   "what": "A small dot tracks the pointer exactly and a larger ring follows with easing, growing over links and buttons. The native cursor stays visible.",
+   "wow": 3,
+   "wow_reason": "A trailing ring that swells over links adds personality on desktop; zero value on phones and some visitors find it irritating, so it stays an accent, not the main thing.",
+   "how_to_use": [
+    "Add class `fx-cursor-zone` to the section where it should appear; include `effect.js`.",
+    "Set `--accent` and `--size` (ring diameter, default 36px).",
+    "Mark special targets with `data-cursor` to grow the ring."
+   ],
+   "weight_bytes": {
+    "css": 787,
+    "js": 1010,
+    "total": 1797,
+    "gzip": 858
+   },
+   "phone_cost": "cheap",
+   "phone_why": "Does nothing on touch devices (fine pointer only); on desktop a single rAF loop runs only while the pointer moves.",
+   "reduced_motion_twin": "The ring follows instantly (no lag, no growth transition); dot and ring still show where the pointer is.",
+   "accessibility": "Cursor elements are aria-hidden and pointer-events none; the native cursor stays so nobody loses their pointer. Never hide the real cursor without a contrast-safe replacement.",
+   "suits": [
+    "maker / jewellery",
+    "portfolio",
+    "farm / place",
+    "furniture / catalogue",
+    "restaurant"
+   ],
+   "needs": "Nothing.",
+   "limits": "Desktop only; native cursor is kept on purpose (hiding it is possible but risky). Zone-limited so it does not fight with maps or forms.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs a 2026 evergreen browser; unsupported browsers get the plain static content.",
+   "sources": [
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/pointer"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "pointer",
+   "test": {
+    "date": "2026-12-19",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": null,
+     "motion@1440": {
+      "mode": "pointer",
+      "styleDelta": 2,
+      "pixelPct": 0.16,
+      "navigated": null
+     },
+     "calm@390": null,
+     "calm@1440": {
+      "mode": "pointer",
+      "styleDelta": 2,
+      "pixelPct": 0.16,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 2, pixel diff 0.16% | @390: n/a (touch width, pointer probe)",
+    "calm": "@1440: style delta 2, pixel diff 0.16% | @390: n/a (touch width, pointer probe)",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "tilt-card",
+   "group": "cursor-touch",
+   "group_name": "Cursor / touch",
+   "title": "3D tilt card with glare",
+   "path": "cursor-touch/tilt-card/",
+   "demo": "cursor-touch/tilt-card/demo.html",
+   "what": "The card rotates in perspective toward the pointer position (max 10 degrees) with a soft glare under it, easing back on leave.",
+   "wow": 3,
+   "wow_reason": "The card leans toward the pointer with a moving highlight; instantly tactile on desktop and on touch-drag. A well-known pattern, so 3.",
+   "how_to_use": [
+    "Add class `fx-tilt` to a card; include `effect.js`.",
+    "Strength with `data-max=\"10\"` (degrees).",
+    "Glare colour via `--glare`."
+   ],
+   "weight_bytes": {
+    "css": 795,
+    "js": 580,
+    "total": 1375,
+    "gzip": 704
+   },
+   "phone_cost": "cheap",
+   "phone_why": "Transform on one element while the finger or pointer moves; vertical scroll stays native (touch-action: pan-y).",
+   "reduced_motion_twin": "The card does not tilt or glare; hover only adds a border ring.",
+   "accessibility": "Decorative motion; links inside stay clickable; do not tilt cards that contain long text blocks.",
+   "suits": [
+    "bakery / product",
+    "farm / place",
+    "furniture / catalogue",
+    "maker / jewellery",
+    "portfolio"
+   ],
+   "needs": "Nothing.",
+   "limits": "Text inside looks soft at max tilt; keep 10 degrees or less.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs a 2026 evergreen browser; unsupported browsers get the plain static content.",
+   "sources": [
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/transform-function/perspective"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "pointer",
+   "test": {
+    "date": "2026-12-19",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": null,
+     "motion@1440": {
+      "mode": "pointer",
+      "styleDelta": 4,
+      "pixelPct": 85.85,
+      "navigated": null
+     },
+     "calm@390": null,
+     "calm@1440": {
+      "mode": "pointer",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 4, pixel diff 85.85% | @390: n/a (touch width, pointer probe)",
+    "calm": "@1440: style delta 0, pixel diff 0% | @390: n/a (touch width, pointer probe)",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "drag-to-scrub",
+   "group": "cursor-touch",
+   "group_name": "Cursor / touch",
+   "title": "Drag to scrub (turntable / frame sequence)",
+   "path": "cursor-touch/drag-to-scrub/",
+   "demo": "cursor-touch/drag-to-scrub/demo.html",
+   "what": "Horizontal dragging on the stage steps through a sequence of frames; a native range slider mirrors it for keyboard and screen-reader users.",
+   "wow": 3,
+   "wow_reason": "Drag sideways to spin an object. With 24 to 36 real photos of a product this becomes a 4; the stand-in frames here only prove the mechanism.",
+   "how_to_use": [
+    "Put frames as `.f` children of `.fx-scrub__frames` (or `<img>` tags); keep the `input[type=range]` with max = frames minus 1.",
+    "Drag sensitivity via `data-px` (pixels per frame, default 14).",
+    "Preload by keeping all frames in the DOM (visibility toggled)."
+   ],
+   "weight_bytes": {
+    "css": 791,
+    "js": 658,
+    "total": 1449,
+    "gzip": 798
+   },
+   "phone_cost": "cheap",
+   "phone_why": "Toggles visibility on one of N already-decoded frames; weight depends on the frame images (use AVIF/WebP, about 20 to 40 KB each).",
+   "reduced_motion_twin": "Identical: dragging is the visitor moving things directly, so nothing is removed. No inertia is added.",
+   "accessibility": "Slider has an accessible name; Left/Right arrows step frames; frames are aria-hidden and the product has a normal image elsewhere.",
+   "suits": [
+    "bakery / product",
+    "maker / jewellery",
+    "furniture / catalogue",
+    "farm / place"
+   ],
+   "needs": "A turntable shoot: 24 to 36 photos around the product, same distance, same light. This is a re-shoot item.",
+   "limits": "Stand-in frames are not photos. Heavy if frames are large; lazy-load far frames. Horizontal drag conflicts with horizontal page swipes (touch-action: pan-y set).",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs a 2026 evergreen browser; unsupported browsers get the plain static content.",
+   "sources": [
+    "https://developer.mozilla.org/en-US/docs/Web/API/Element/setPointerCapture",
+    "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/range"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "drag",
+   "test": {
+    "date": "2026-12-19",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": null,
+     "motion@1440": {
+      "mode": "drag",
+      "styleDelta": 2,
+      "pixelPct": 81.02,
+      "navigated": null
+     },
+     "calm@390": null,
+     "calm@1440": {
+      "mode": "drag",
+      "styleDelta": 2,
+      "pixelPct": 81.02,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 2, pixel diff 81.02% | @390: n/a (touch width, pointer probe)",
+    "calm": "@1440: style delta 2, pixel diff 81.02% | @390: n/a (touch width, pointer probe)",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "cube-rotate-scroll",
+   "group": "css-3d",
+   "group_name": "CSS 3D",
+   "title": "Scroll-turned cube",
+   "path": "css-3d/cube-rotate-scroll/",
+   "demo": "css-3d/cube-rotate-scroll/demo.html",
+   "what": "A pinned CSS 3D cube rotates through its faces tied to scroll progress (one registered number), no canvas.",
+   "wow": 3,
+   "wow_reason": "A real 3D solid turns with scroll; striking for a 4-sided story (four services, four seasons), a gimmick for anything else.",
+   "how_to_use": [
+    "Same scaffold as the progress scene: `.fx-cube > .fx-cube__pin > .fx-cube__s` with 4 or 6 `.fx-cube__f` faces.",
+    "Size via `--s` (default min(46vw,240px)); pin length `--len` (default 350svh).",
+    "Faces can hold text or images; only the front is readable at a time."
+   ],
+   "weight_bytes": {
+    "css": 1235,
+    "js": 0,
+    "total": 1235,
+    "gzip": 560
+   },
+   "phone_cost": "medium",
+   "phone_why": "Preserve-3d with 6 faces; fine for text and flat colour, heavier with large photos on faces.",
+   "reduced_motion_twin": "Static cube at a 3/4 angle with nothing pinned; face content should also be listed as text.",
+   "accessibility": "Each face content must also exist as plain text (visible list or aria-label) because only one face is readable at a time.",
+   "suits": [
+    "bakery / product",
+    "maker / jewellery",
+    "portfolio"
+   ],
+   "needs": "4 to 6 short face items (text or image).",
+   "limits": "Backfaces of faces look mirrored without care; images need `backface-visibility: hidden`. 3D rendering of text can blur. Scroll-driven gotcha: any ancestor with overflow hidden/auto/scroll becomes the timeline scroller and freezes the effect; use overflow: clip on wrappers.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs a 2026 evergreen browser; unsupported browsers get the plain static content.",
+   "sources": [
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/transform-style",
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "pin",
+   "test": {
+    "date": "2026-12-19",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": {
+      "mode": "pin",
+      "styleDelta": 10,
+      "pixelPct": 17.47,
+      "navigated": null
+     },
+     "motion@1440": {
+      "mode": "pin",
+      "styleDelta": 10,
+      "pixelPct": 7.7,
+      "navigated": null
+     },
+     "calm@390": {
+      "mode": "pin",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     },
+     "calm@1440": {
+      "mode": "pin",
+      "styleDelta": 0,
+      "pixelPct": 0.03,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 10, pixel diff 7.7% | @390: style delta 10, pixel diff 17.47%",
+    "calm": "@1440: style delta 0, pixel diff 0.03% | @390: style delta 0, pixel diff 0%",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "flip-card",
+   "group": "css-3d",
+   "group_name": "CSS 3D",
+   "title": "Flip card (accessible)",
+   "path": "css-3d/flip-card/",
+   "demo": "css-3d/flip-card/demo.html",
+   "what": "A button-card flips in 3D to show a back face; state is a real aria-pressed toggle, and the hidden face is removed from the accessibility tree.",
+   "wow": 2,
+   "wow_reason": "Flipping to reveal a second face is a familiar device; its value is fitting two pieces of information in one tile.",
+   "how_to_use": [
+    "Markup: `button.fx-flip[aria-pressed=false] > .fx-flip__in > .fx-flip__a + .fx-flip__b`; include `effect.js`.",
+    "Set `--duration` (default .7s) and `--w` / `--h` for size.",
+    "Keep both faces to short text or an image."
+   ],
+   "weight_bytes": {
+    "css": 1035,
+    "js": 298,
+    "total": 1333,
+    "gzip": 641
+   },
+   "phone_cost": "cheap",
+   "phone_why": "Single rotation per tap; backface hidden.",
+   "reduced_motion_twin": "No rotation: the faces cross-fade (150ms). Same toggle, same states.",
+   "accessibility": "Native button with aria-pressed; the face not shown is aria-hidden; keyboard Enter/Space flip; focus ring visible. Never hover-only.",
+   "suits": [
+    "bakery / product",
+    "farm / place",
+    "furniture / catalogue",
+    "maker / jewellery",
+    "portfolio"
+   ],
+   "needs": "Two short facets per item (name/story, name/price).",
+   "limits": "Long back-face text overflows; 3D rendering softens thin fonts mid-flip.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs a 2026 evergreen browser; unsupported browsers get the plain static content.",
+   "sources": [
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/backface-visibility"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "click",
+   "test": {
+    "date": "2026-12-19",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": {
+      "mode": "click",
+      "styleDelta": 2,
+      "pixelPct": 99.58,
+      "navigated": null
+     },
+     "motion@1440": {
+      "mode": "click",
+      "styleDelta": 2,
+      "pixelPct": 99.58,
+      "navigated": null
+     },
+     "calm@390": {
+      "mode": "click",
+      "styleDelta": 3,
+      "pixelPct": 99.58,
+      "navigated": null
+     },
+     "calm@1440": {
+      "mode": "click",
+      "styleDelta": 3,
+      "pixelPct": 99.58,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 2, pixel diff 99.58% | @390: style delta 2, pixel diff 99.58%",
+    "calm": "@1440: style delta 3, pixel diff 99.58% | @390: style delta 3, pixel diff 99.58%",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  }
+ ]
+}

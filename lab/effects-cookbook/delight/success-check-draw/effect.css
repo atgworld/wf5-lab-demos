@@ -1,0 +1,8 @@
+.fx-check{--duration:.5s;display:inline-flex;align-items:center;gap:.6rem;transition:background-color .3s}
+.fx-check svg{width:0;overflow:hidden;transition:width .3s}
+.fx-check path{stroke-dasharray:1;stroke-dashoffset:1}
+.fx-check.is-done{background:var(--accent,#2f7d4f)}
+.fx-check.is-done svg{width:22px}
+.fx-check.is-done path{animation:fx-check-draw var(--duration) var(--fx-ease-out,ease-out) .1s forwards}
+@keyframes fx-check-draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion: reduce) and (min-width: 99999px){.fx-check svg{transition:none}.fx-check.is-done path{animation:none;stroke-dashoffset:0}}

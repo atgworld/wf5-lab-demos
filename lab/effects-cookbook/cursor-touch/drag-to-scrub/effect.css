@@ -1,0 +1,7 @@
+.fx-scrub{width:min(100%,420px);display:grid;gap:.75rem;touch-action:pan-y;user-select:none;cursor:ew-resize}
+.fx-scrub__frames{position:relative;aspect-ratio:1;border-radius:var(--fx-radius,14px);overflow:hidden;background:#14110e}
+.fx-scrub .f{position:absolute;inset:0;visibility:hidden;background:conic-gradient(from var(--a) at 50% 50%,#e8b46f,#b4532a,#2f5d62,#e8b46f)}
+.fx-scrub .f::after{content:"";position:absolute;inset:30%;border-radius:50%;background:#14110e;translate:calc(sin(var(--a))*30%) 0;scale:calc(1 + cos(var(--a))*.2)}
+.fx-scrub .f[data-on]{visibility:visible}
+.fx-scrub input{width:100%;accent-color:var(--fx-accent,#e0522b);cursor:pointer}
+@media (prefers-reduced-motion: reduce) and (min-width: 99999px){.fx-scrub{cursor:default}}  /* user-driven scrub is kept; no inertia exists to remove */

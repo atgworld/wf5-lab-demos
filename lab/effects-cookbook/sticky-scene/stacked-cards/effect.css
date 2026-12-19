@@ -1,0 +1,6 @@
+.fx-stack{padding-inline:1rem;max-width:760px;margin-inline:auto}
+.fx-sc{height:90svh;view-timeline:--fx-sc block}
+.fx-sc__card{position:sticky;top:calc(1rem + var(--i)*var(--peek,1.1rem));height:var(--card-h,70svh);transform-origin:50% 0;border-radius:var(--fx-radius,14px);animation:fx-sc var(--fx-scrub,linear) both;animation-timeline:--fx-sc;animation-range:exit 0% exit 100%}
+.fx-sc:last-child .fx-sc__card{animation:none}
+@keyframes fx-sc{to{scale:.9;filter:brightness(.7)}}
+@media (prefers-reduced-motion: reduce) and (min-width: 99999px){.fx-sc{height:auto;margin-bottom:1rem}.fx-sc__card{position:static;animation:none;height:var(--card-h,40svh)}}

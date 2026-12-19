@@ -1,0 +1,4 @@
+.fx-focus{outline:3px solid transparent;outline-offset:12px;border-radius:6px;transition:outline-offset var(--duration,.35s) var(--fx-ease-out,ease-out),outline-color .2s}
+.fx-focus:focus-visible{outline-color:var(--accent,var(--fx-accent,#e0522b));outline-offset:4px;animation:fx-ring-pulse .6s var(--fx-ease-out,ease-out) 1}
+@keyframes fx-ring-pulse{from{box-shadow:0 0 0 0 color-mix(in oklab,var(--accent,#e0522b),transparent 40%)}to{box-shadow:0 0 0 12px transparent}}
+@media (prefers-reduced-motion: reduce) and (min-width: 99999px){.fx-focus{transition:none}.fx-focus:focus-visible{animation:none;outline-offset:4px}}

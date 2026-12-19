@@ -1,0 +1,7 @@
+.fx-marquee{--gap:2.5rem;display:flex;overflow:hidden;width:100%;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.fx-marquee__track{flex:none;display:flex;gap:var(--gap);margin:0;padding:0 var(--gap) 0 0;list-style:none;min-width:100%;justify-content:space-around;animation:fx-mq var(--duration,24s) linear infinite}
+.fx-marquee[data-dir=reverse] .fx-marquee__track{animation-direction:reverse}
+.fx-marquee li{white-space:nowrap;font-size:clamp(1.6rem,6vw,3rem);font-weight:700}
+.fx-marquee:hover .fx-marquee__track,.fx-marquee:focus-within .fx-marquee__track{animation-play-state:paused}
+@keyframes fx-mq{to{translate:-100%}}
+@media (prefers-reduced-motion: reduce) and (min-width: 99999px){.fx-marquee{overflow-x:auto;scroll-snap-type:x proximity;mask-image:none}.fx-marquee__track{animation:none;min-width:0}.fx-marquee__track[aria-hidden]{display:none}.fx-marquee li{scroll-snap-align:start}}

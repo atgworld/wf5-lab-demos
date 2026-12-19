@@ -1,0 +1,11 @@
+.fx-acc{interpolate-size:allow-keywords}
+.fx-acc details{border-bottom:1px solid #0003}
+.fx-acc summary{list-style:none;cursor:pointer;padding:1rem 0;font-weight:600;display:flex;justify-content:space-between;gap:1rem;min-height:44px}
+.fx-acc summary::-webkit-details-marker{display:none}
+.fx-acc summary::after{content:"+";font-size:1.4rem;line-height:1;transition:rotate var(--duration,.4s) var(--fx-ease-spring,ease)}
+.fx-acc details[open] summary::after{rotate:135deg}
+.fx-acc summary:focus-visible{outline:3px solid var(--fx-accent,#e0522b);outline-offset:2px}
+.fx-acc details::details-content{block-size:0;overflow:clip;transition:block-size var(--duration,.4s) var(--fx-ease-out,ease),content-visibility var(--duration,.4s) allow-discrete}
+.fx-acc details[open]::details-content{block-size:auto}
+.fx-acc p{margin:0 0 1rem}
+@media (prefers-reduced-motion: reduce) and (min-width: 99999px){.fx-acc details::details-content{transition:none}.fx-acc summary::after{transition:none;rotate:none}.fx-acc details[open] summary::after{content:"\2212"}}

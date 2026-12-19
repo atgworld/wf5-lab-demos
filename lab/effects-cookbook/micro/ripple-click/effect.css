@@ -1,0 +1,5 @@
+.fx-ripple{position:relative;overflow:hidden;isolation:isolate}
+.fx-ripple:focus-visible{outline:3px solid currentColor;outline-offset:-6px}
+.fx-ripple__w{position:absolute;border-radius:50%;background:currentColor;opacity:.3;scale:0;pointer-events:none;z-index:-1;animation:fx-rip var(--duration,.7s) var(--fx-ease-out,ease-out) forwards}
+@keyframes fx-rip{to{scale:1;opacity:0}}
+@media (prefers-reduced-motion: reduce) and (min-width: 99999px){.fx-ripple__w{scale:1;opacity:.25;animation:fx-rip-calm .4s linear forwards}@keyframes fx-rip-calm{to{opacity:0}}}

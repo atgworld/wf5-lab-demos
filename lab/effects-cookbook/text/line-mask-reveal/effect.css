@@ -1,0 +1,6 @@
+.fx-lm{view-timeline:--fx-lm block}
+.fx-lm .l{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+.fx-lm .l>span{display:block;translate:0 var(--rise,110%);animation:fx-lm-up var(--fx-scrub,linear) both;animation-timeline:--fx-lm;animation-range:entry calc(var(--i,0)*var(--step,9%)) entry calc(55% + var(--i,0)*var(--step,9%))}
+.fx-lm .l:nth-child(2)>span{--i:1}.fx-lm .l:nth-child(3)>span{--i:2}.fx-lm .l:nth-child(4)>span{--i:3}.fx-lm .l:nth-child(5)>span{--i:4}
+@keyframes fx-lm-up{to{translate:0 0}}
+@media (prefers-reduced-motion: reduce) and (min-width: 99999px){.fx-lm .l>span{translate:0 0;animation:none}.fx-lm{animation:fx-lm-fade linear both;animation-timeline:view();animation-range:entry 0% entry 60%}@keyframes fx-lm-fade{from{opacity:0}to{opacity:1}}}

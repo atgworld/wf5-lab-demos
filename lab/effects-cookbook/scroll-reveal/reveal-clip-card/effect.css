@@ -1,0 +1,5 @@
+.fx-cc{--round:var(--fx-radius,14px);overflow:clip;animation:fx-cc var(--fx-scrub,linear) both;animation-timeline:view();animation-range:entry 0% entry var(--to,70%)}
+.fx-cc__in{animation:fx-cc-in var(--fx-scrub,linear) both;animation-timeline:view();animation-range:entry 0% entry var(--to,70%)}
+@keyframes fx-cc{from{clip-path:inset(100% 0 0 0 round var(--round))}to{clip-path:inset(0 0 0 0 round var(--round))}}
+@keyframes fx-cc-in{from{scale:1.12;translate:0 20px}to{scale:1;translate:0 0}}
+@media (prefers-reduced-motion: reduce) and (min-width: 99999px){.fx-cc{animation-name:fx-cc-calm}.fx-cc__in{animation:none}@keyframes fx-cc-calm{from{opacity:0}to{opacity:1}}}

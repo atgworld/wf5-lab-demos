@@ -1,0 +1,5 @@
+.fx-tilt{--glare:#fff;position:relative;transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .4s var(--fx-ease-out,ease-out);touch-action:pan-y;overflow:hidden;will-change:transform}
+.fx-tilt::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),color-mix(in oklab,var(--glare),transparent 60%),transparent 55%)}
+.fx-tilt:hover::after,.fx-tilt:focus-visible::after{opacity:1}
+.fx-tilt:focus-visible{outline:3px solid var(--fx-accent,#e0522b);outline-offset:3px}
+@media (prefers-reduced-motion: reduce) and (min-width: 99999px){.fx-tilt{transform:none;transition:box-shadow .2s}.fx-tilt::after{display:none}.fx-tilt:hover{box-shadow:0 0 0 3px var(--fx-accent,#e0522b)}}

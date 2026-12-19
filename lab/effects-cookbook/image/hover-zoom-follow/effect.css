@@ -1,0 +1,6 @@
+.fx-hz{--zoom:2;overflow:hidden;border-radius:var(--fx-radius,14px);cursor:zoom-in}
+.fx-hz__i{width:100%;height:100%;background:radial-gradient(circle at 30% 40%,#fff 0 3%,transparent 4%) 0 0/48px 48px,repeating-linear-gradient(45deg,#c46a1f 0 12px,#e8b46f 12px 24px);
+transform-origin:var(--ox,50%) var(--oy,50%);transition:scale var(--duration,.4s) var(--fx-ease-out,ease-out)}
+@media (hover:hover){.fx-hz:hover .fx-hz__i{scale:var(--zoom)}}
+.fx-hz:focus-visible .fx-hz__i{scale:var(--zoom)}.fx-hz:focus-visible{outline:3px solid var(--fx-accent,#e0522b);outline-offset:3px}
+@media (prefers-reduced-motion: reduce) and (min-width: 99999px){.fx-hz__i{transition:none;transform-origin:50% 50%!important}}

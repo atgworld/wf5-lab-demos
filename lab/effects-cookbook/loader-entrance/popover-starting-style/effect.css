@@ -1,0 +1,9 @@
+.fx-pop-btn{anchor-name:--fx-pop}
+.fx-pop{--rise:8px;padding:.5rem;border:0;border-radius:var(--fx-radius,14px);box-shadow:0 12px 40px #0004;background:#fff;color:#1b1713;min-width:12rem;display:none;
+opacity:0;translate:0 calc(var(--rise)*-1);scale:.96;transform-origin:50% 0;
+transition:opacity var(--duration,.25s) ease,translate var(--duration,.25s) var(--fx-ease-spring,cubic-bezier(.3,1.4,.5,1)),scale var(--duration,.25s) var(--fx-ease-spring,cubic-bezier(.3,1.4,.5,1)),overlay var(--duration,.25s) allow-discrete,display var(--duration,.25s) allow-discrete}
+.fx-pop:popover-open{display:grid;opacity:1;translate:0 0;scale:1}
+@starting-style{.fx-pop:popover-open{opacity:0;translate:0 calc(var(--rise)*-1);scale:.96}}
+.fx-pop a{padding:.6rem .8rem;border-radius:8px;color:inherit;text-decoration:none}.fx-pop a:hover,.fx-pop a:focus-visible{background:#0001}
+@supports (anchor-name:--a){.fx-pop{position-anchor:--fx-pop;inset:auto;margin:0;top:calc(anchor(bottom) + .5rem);left:anchor(left)}}
+@media (prefers-reduced-motion: reduce) and (min-width: 99999px){.fx-pop{translate:none;scale:1;transition:opacity .15s linear,overlay .15s allow-discrete,display .15s allow-discrete}@starting-style{.fx-pop:popover-open{translate:none;scale:1;opacity:0}}}

@@ -1,0 +1,9 @@
+@property --fx-p{syntax:"<number>";inherits:true;initial-value:0}
+.fx-cube{height:var(--len,350svh);animation:fx-cube-p linear both;animation-timeline:view();animation-range:contain 0% contain 100%}
+@keyframes fx-cube-p{to{--fx-p:1}}
+.fx-cube__pin{position:sticky;top:0;height:100svh;display:grid;place-items:center;perspective:900px;overflow:hidden}
+.fx-cube__s{--s:min(46vw,240px);position:relative;width:var(--s);height:var(--s);transform-style:preserve-3d;transform:rotateX(calc(-22deg + var(--fx-p)*-60deg)) rotateY(calc(var(--fx-p)*-270deg - 20deg))}
+.fx-cube__f{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:700;font-size:1.4rem;border-radius:0;backface-visibility:hidden}
+.f1{transform:translateZ(calc(var(--s)/2))}.f2{transform:rotateY(90deg) translateZ(calc(var(--s)/2))}.f3{transform:rotateY(180deg) translateZ(calc(var(--s)/2))}
+.f4{transform:rotateY(-90deg) translateZ(calc(var(--s)/2))}.f5{transform:rotateX(90deg) translateZ(calc(var(--s)/2))}.f6{transform:rotateX(-90deg) translateZ(calc(var(--s)/2))}
+@media (prefers-reduced-motion: reduce) and (min-width: 99999px){.fx-cube{height:auto;animation:none;--fx-p:0}.fx-cube__pin{position:static;height:60svh}.fx-cube__s{transform:rotateX(-22deg) rotateY(-35deg)}}

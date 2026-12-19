@@ -1,0 +1,5 @@
+.fx-sh{view-timeline:--fx-sh block;--dim:color-mix(in oklab,var(--fx-ink,#1b1713),transparent 65%);--ink:var(--fx-ink,#1b1713)}
+.fx-sh[data-ready] .w{color:var(--dim);animation:fx-sh-in var(--fx-scrub,linear) both;animation-timeline:--fx-sh;
+animation-range:cover calc(var(--from,12%) + (var(--i)/var(--n))*var(--span,38%)) cover calc(var(--from,12%) + 10% + (var(--i)/var(--n))*var(--span,38%))}
+@keyframes fx-sh-in{to{color:var(--ink)}}
+@media (prefers-reduced-motion: reduce) and (min-width: 99999px){.fx-sh[data-ready] .w{animation:none;color:var(--ink)}}
