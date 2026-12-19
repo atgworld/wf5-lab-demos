@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Idea 02</title>
+<link rel="stylesheet" href="../../_shared/board.css">
+<style>
+.s02{perspective:calc(var(--u)*70);perspective-origin:50% 42%;background:radial-gradient(ellipse at 50% 45%,#3a2a20,#120c09 75%);--cam:calc(var(--p)*4)}
+.s02 .world{position:absolute;inset:0;transform-style:preserve-3d}
+.s02 .pl{position:absolute;left:50%;top:42%;width:calc(var(--u)*78);aspect-ratio:3/4;margin:calc(var(--u)*-52) 0 0 calc(var(--u)*-39);
+ --d:calc(var(--cam) - var(--i));
+ transform:translate3d(calc(var(--x)*var(--u)*min(abs(var(--d)),2)),0,calc(var(--d)*var(--u)*48));
+ opacity:min(clamp(0,calc(1 - var(--d)*1.7),1),clamp(0,calc(1.2 + var(--d)*.3),1))}
+.s02 .pl img{width:100%;height:100%;object-fit:cover;box-shadow:0 calc(var(--u)*2) calc(var(--u)*6) #000a;filter:sepia(.25) contrast(1.05)}
+.s02 .pl b{position:absolute;left:0;right:0;bottom:0;padding:calc(var(--u)*8) calc(var(--u)*3) calc(var(--u)*3);background:linear-gradient(#0000,#000d);font:400 calc(var(--u)*5.4) Georgia,serif}
+.s02 .pl b small{display:block;font:500 calc(var(--u)*3) system-ui;opacity:.85;margin-top:calc(var(--u)*1)}
+.s02 .addr{position:absolute;left:0;right:0;top:calc(var(--u)*4);text-align:center;font:600 calc(var(--u)*2.8) system-ui;letter-spacing:.14em;text-transform:uppercase;opacity:.8;z-index:3}
+.s02 .door{position:absolute;left:0;right:0;bottom:calc(var(--u)*9);text-align:center;opacity:clamp(0,calc((var(--p) - .9)*10),1);z-index:3}
+@container (min-aspect-ratio:1){.s02{perspective:calc(var(--u)*95)}.s02 .pl{width:calc(var(--u)*92);aspect-ratio:3/2;margin:calc(var(--u)*-31) 0 0 calc(var(--u)*-46);top:46%;transform:translate3d(calc(var(--x)*var(--u)*min(abs(var(--d)),2)*1.6),0,calc(var(--d)*var(--u)*70))}.s02 .pl b{font-size:calc(var(--u)*5.2)}.s02 .pl b small{font-size:calc(var(--u)*2.6)}.s02 .addr{font-size:calc(var(--u)*2.4)}.s02 .door{bottom:calc(var(--u)*7)}}
+</style></head><body><div id="app"></div>
+<script src="../../_shared/board.js"></script>
+<script>
+const P=[['p29','Out front','Roeser\'s Bakery was founded in 1911.',0],['p31','Behind the counter','Friendly faces, then and now.',-34],['p35','At the oven','The care and quality are still the same ingredients.',34],['p30','Decorating by hand','Every cake is decorated to the customer\'s wishes.',-34],['p26','From the bakery case','Coffee cakes, cupcakes, donuts, bread and much more.',34]];
+const scene=()=>`<div class="addr">3216 W. North Ave. &middot; Chicago</div><div class="world">`+P.map((x,i)=>`<div class="pl" style="--i:${i};--x:${x[3]}"><img src="../../_shared/img/${x[0]}.jpg" alt=""><b>${x[1]}<small>${x[2]}</small></b></div>`).join('')+`</div><div class="door"><span class="btn">Start your custom order</span></div>`;
+board({num:'02',title:'Through the door',family:'(c) journey / camera through a place',where:'Non-hero: the "A century at the oven" story section',diff:3,visuals:'real archive and case photos placed in a CSS 3D corridor (no WebGL)',
+north:"When the visitor scrolls, the camera walks in through the 1911 shop front, past the counter, to the oven and the decorating bench, and comes out at the bakery case with the order button.",
+frames:[{p:0,cap:'Street: the shop front, the address above.'},{p:.12,cap:'Moving in: the storefront rushes past the lens.'},{p:.25,cap:'At the counter: "Friendly faces, then and now."'},{p:.5,cap:'At the oven: the loaf trays.'},{p:.75,cap:'The decorating bench, a cake being finished.'},{p:1,cap:'The bakery case, then the order button.'}],
+scene,
+live:{title:'Try it: drag to walk in',build(L){L.innerHTML='<div class="frame big"><div class="scene s02" id="lv" style="--p:0">'+scene()+'</div></div><div class="row sans"><input type="range" min="0" max="100" value="0" id="sl"></div>';sl.oninput=()=>lv.style.setProperty('--p',sl.value/100)}},
+why:"The archive photos (1911 shop front, counter, oven, bench) are the one asset no other bakery has, and today they sit in a flat reel. A walk through them turns 'a century at the oven' into a place you have entered. It is the cheapest honest version of a journey: no 3D model, only photos at different depths.",
+better:"Photos from different decades, cameras and crops do not line up like one corridor, so this is a collage walk, not a real room. A guided walk through the real present-day shop (six phone photos from the door to the case) would feel truer and would add today's staff. Phone: plane stack is heavy if every layer is a large image; keep each under 60 KB."});
+</script></body></html>

@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Idea 05</title>
+<link rel="stylesheet" href="../../_shared/board.css">
+<style>
+.s05{background:#1f1612;--grow:calc(.4 + .6*min(var(--p)*2.2,1));--lift:max(0, calc(var(--p) - .6))}
+.s05 .stack{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*3);transform:translateY(calc(var(--lift)*var(--u)*-6))}
+.s05 .wm{font:600 calc(var(--u)*3) system-ui;letter-spacing:.22em;text-transform:uppercase;opacity:.75}
+.s05 .num{font:900 calc(var(--u)*34)/.95 "Arial Black",Impact,system-ui,sans-serif;letter-spacing:calc(-.03em + var(--p)*.05em);color:transparent;-webkit-text-fill-color:transparent;
+ background:url(../../_shared/img/strip-treats.jpg) calc(var(--p)*100%) 50%/auto 150% no-repeat;-webkit-background-clip:text;background-clip:text;transform:scale(var(--grow));filter:drop-shadow(0 calc(var(--u)*.6) calc(var(--u)*1.5) #0008)}
+.s05 .since{font:italic 400 calc(var(--u)*6.4)/1.1 Georgia,serif;text-align:center;opacity:clamp(0,calc((var(--p) - .72)*4),1);padding:0 calc(var(--u)*6)}
+.s05 .sub{font:calc(var(--u)*3.4)/1.35 system-ui;text-align:center;opacity:clamp(0,calc((var(--p) - .86)*7),1);padding:0 calc(var(--u)*8);max-width:100%}
+.s05 .go{opacity:clamp(0,calc((var(--p) - .95)*20),1)}
+@container (min-aspect-ratio:1){.s05 .num{font-size:calc(var(--u)*58)}.s05 .since{font-size:calc(var(--u)*5)}.s05 .sub{font-size:calc(var(--u)*2.4);max-width:60%}.s05 .wm{font-size:calc(var(--u)*2)}}
+</style></head><body><div id="app"></div>
+<script src="../../_shared/board.js"></script>
+<script>
+const scene=()=>`<div class="stack"><div class="wm">Roeser's Bakery</div><div class="num">1911</div><div class="since">Chicago's bakery since 1911</div><div class="sub">Custom cakes, coffee cakes, cupcakes, donuts and bread, made with high-quality ingredients.</div><div class="go"><span class="btn">Start your custom order</span></div></div>`;
+board({num:'05',title:'1911, baked',family:'(g) type-led (words are the object)',where:'Hero (replaces the first screen)',diff:2,visuals:'giant numerals filled with the bakery\'s own treat photos (p04, p06, p07, p08 in a strip, CSS text-clip)',
+north:"When the visitor scrolls, the year 1911 grows until it fills the screen and its digits are the bakery case, pastries, then donuts, then bread, then cupcakes, sliding through them, and it settles into the line: Chicago's bakery since 1911.",
+frames:[{p:0,cap:'Wordmark and a small 1911, pastries inside the digits.'},{p:.2,cap:'Digits swell; the fill slides toward donuts.'},{p:.45,cap:'Full size; bread passes through the numerals.'},{p:.7,cap:'Fill reaches cupcakes; digits open slightly and lift.'},{p:.9,cap:'The real headline and sub appear below.'},{p:1,cap:'End state = calm page: numerals, headline, order button.'}],
+scene,
+live:{title:'Try it: drag to grow the year',build(L){L.innerHTML='<div class="frame big"><div class="scene s05" id="lv" style="--p:0">'+scene()+'</div></div><div class="row sans"><input type="range" min="0" max="100" value="0" id="sl"></div>';sl.oninput=()=>lv.style.setProperty('--p',sl.value/100)}},
+why:"One fact is only this bakery's: 1911. Making the number itself the product shot means the first screen answers 'who are they and what do they sell' in one object, with the bakery's own photos inside it. It needs no photography beyond what exists, loads light, and is the safest of the six on phones.",
+better:"Photo-in-text is a known device, so it is the least surprising idea of the six. It depends on a very heavy typeface; Roeser's cursive is the soul of the brand but cannot fill with photos (thin strokes), so this idea leaves the cursive out. A custom 1911 drawn in the bakery's own hand-lettering would fix that and is a reshoot/commission ask. Accessibility: keep the real h1 as live text and the numerals as decoration."});
+</script></body></html>

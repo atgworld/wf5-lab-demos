@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Idea 06</title>
+<link rel="stylesheet" href="../../_shared/board.css">
+<style>
+.s06{background:linear-gradient(#2c211b,#1a120e)}
+.s06 .case{position:absolute;left:calc(var(--u)*4);right:calc(var(--u)*4);top:calc(var(--u)*13);bottom:calc(var(--u)*16);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr);gap:calc(var(--u)*2.4);border-bottom:calc(var(--u)*.6) solid #d9a44166}
+.s06 .tile{position:relative;overflow:hidden;background:#000;transition:transform .2s;border-bottom:calc(var(--u)*1) solid #8b6a4a}
+.s06 .tile img{width:100%;height:100%;object-fit:cover}
+.s06 .tile span{position:absolute;left:0;right:0;bottom:0;padding:calc(var(--u)*2) calc(var(--u)*2.4);background:linear-gradient(#0000,#000b);font:calc(var(--u)*3.2) system-ui}
+.s06 .tile.sel{outline:calc(var(--u)*.9) solid #a32b1b}
+.s06 .tile.hot{transform:scale(1.08);z-index:3;box-shadow:0 calc(var(--u)*2) calc(var(--u)*5) #000c}
+.s06 .dim .tile:not(.hot){opacity:.45}
+.s06 .bar{position:absolute;left:calc(var(--u)*4);right:calc(var(--u)*4);top:calc(var(--u)*4);display:flex;justify-content:space-between;align-items:center;font:600 calc(var(--u)*3) system-ui}
+.s06 .bar b{background:#a32b1b;padding:calc(var(--u)*1) calc(var(--u)*2.4);font-weight:600}
+.s06 .tray{position:absolute;left:calc(var(--u)*6);right:calc(var(--u)*6);top:calc(var(--u)*13);bottom:calc(var(--u)*16);z-index:5;background:#f5eee1;color:#2a1c16;box-shadow:0 calc(var(--u)*3) calc(var(--u)*8) #000d;display:grid;grid-template-rows:1fr auto}
+.s06 .tray img{width:100%;height:100%;object-fit:cover}.s06 .tray div{padding:calc(var(--u)*3);font:calc(var(--u)*5) Georgia,serif}.s06 .tray small{display:block;font:calc(var(--u)*3) system-ui;opacity:.7;margin-top:calc(var(--u)*1)}
+.s06 .drawer{position:absolute;left:calc(var(--u)*4);right:calc(var(--u)*4);bottom:calc(var(--u)*4);top:calc(var(--u)*13);z-index:6;background:#f5eee1;color:#2a1c16;padding:calc(var(--u)*5);font:calc(var(--u)*4) Georgia,serif}
+.s06 .drawer ul{margin:0;padding:0}.s06 .drawer li{list-style:none;padding:calc(var(--u)*2) 0;border-bottom:1px solid #2a1c1622}.s06 .drawer p{font:calc(var(--u)*3)/1.4 system-ui;margin:calc(var(--u)*3) 0}
+.s06 .foot{position:absolute;left:calc(var(--u)*4);bottom:calc(var(--u)*4);z-index:7}
+@container (min-aspect-ratio:1){.s06 .case{grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;top:calc(var(--u)*9);bottom:calc(var(--u)*12)}.s06 .tile span{font-size:calc(var(--u)*1.9)}.s06 .bar{font-size:calc(var(--u)*1.9)}.s06 .tray{top:calc(var(--u)*9);bottom:calc(var(--u)*12);grid-template-rows:none;grid-template-columns:1fr 1fr;left:20%;right:20%}.s06 .tray div{font-size:calc(var(--u)*3.4);align-self:end}.s06 .tray small{font-size:calc(var(--u)*1.8)}.s06 .drawer{font-size:calc(var(--u)*2.8);top:calc(var(--u)*9);left:50%}.s06 .drawer p{font-size:calc(var(--u)*1.9)}.s06 .foot{left:calc(var(--u)*4);bottom:calc(var(--u)*3)}}
+</style></head><body><div id="app"></div>
+<script src="../../_shared/board.js"></script>
+<script>
+const IT=[['p10','Coffee cake'],['p06','Donuts'],['p08','Cupcakes'],['p07','Bread'],['p12','Cookies'],['p25','Gingerbread cookies'],['p05','Cheesecake'],['p11','Cream pies']];
+const view=(o)=>{const sel=o.sel||[];let h=`<div class="bar"><span>From the bakery case</span><b>${sel.length?sel.length+' in my order':'My order'}</b></div><div class="case ${o.hot!=null?'dim':''}">`+IT.map((t,i)=>`<div class="tile ${sel.includes(i)?'sel':''} ${o.hot===i?'hot':''}" data-i="${i}"><img src="../../_shared/img/${t[0]}.jpg" alt=""><span>${t[1]}</span></div>`).join('')+'</div>';
+ if(o.tray!=null)h+=`<div class="tray"><img src="../../_shared/img/${IT[o.tray][0]}.jpg" alt=""><div>${IT[o.tray][1]}<small>Add to my order</small></div></div>`;
+ if(o.drawer)h+=`<div class="drawer">My order<ul>${sel.map(i=>`<li>${IT[i][1]}</li>`).join('')}</ul><p>Online orders are available for pickup and delivery.</p><span class="btn">Visit roeserscakes.com</span></div>`;
+ if(o.end)h+=`<div class="foot"><span class="btn">Open Tuesday to Sunday, 7am – 6pm</span></div>`;return h};
+const F=[{o:{},cap:'The page is the case: all eight real categories on glass shelves.'},{o:{hot:1},cap:'Finger or pointer on one: it lifts, the rest dim.'},{o:{tray:1,hot:1},cap:'Tap: the tray slides out, name and "Add to my order".'},{o:{sel:[1,2,3]},cap:'Three added; the counter ticks, the shelf stays put.'},{o:{sel:[1,2,3],drawer:true},cap:'My order opens: the list of names, then the hand-off.'},{o:{sel:[1,2,3],end:true},cap:'Hand-off to the bakery, with hours.'}];
+board({num:'06',title:'The bakery case',family:'(h) data / shop (the catalogue is the show)',where:'Non-hero: the "From the bakery case" section',diff:3,visuals:"the bakery's own product photos (p10, p06, p08, p07, p12, p25, p05, p11) in a CSS-built glass case",
+north:"When the visitor touches a shelf, the item lifts out of the bakery case and slides out as a tray; the items they keep become the list they carry to 'Visit roeserscakes.com'.",
+frames:F.map(f=>({p:0,cap:f.cap,o:f.o})),scene:(f)=>view(f.o),
+live:{title:'Try it: tap items to add them',build(L){L.innerHTML='<div class="frame big"><div class="scene s06" id="lv"></div></div>';let sel=[];const r=()=>{lv.innerHTML=view({sel,drawer:sel.length>0})};
+ r();lv.onclick=e=>{const t=e.target.closest('.tile');if(!t)return;const i=+t.dataset.i;sel=sel.includes(i)?sel.filter(x=>x!=i):[...sel,i];r()}}},
+why:"The bakery sells eight everyday categories next to its custom cakes, and today they sit as a flat grid of eight small thumbnails. A glass case is the object every customer already knows; letting the page behave like it makes the catalogue itself the moment. It is also the idea with the most obvious path to a working order flow.",
+better:"Only category names and no prices or descriptions exist on the bakery's own pages, so the tray has little to say yet. Real per-item facts (what is in it, whether it can be ordered ahead) are an owner decision. The 'my order' list can only hand off to the bakery's own ordering site; it must not look like it places an order itself. Calm twin: the existing grid."});
+</script></body></html>

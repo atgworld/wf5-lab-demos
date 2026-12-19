@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Idea 01</title>
+<link rel="stylesheet" href="../../_shared/board.css">
+<style>
+.s01 .loaf{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;transform:scale(calc(.9 + .12*var(--p)));
+ filter:sepia(calc(.1 + .75*var(--p))) saturate(calc(.15 + 1.5*var(--p))) brightness(calc(1.4 - .4*var(--p))) contrast(calc(.55 + .6*var(--p)))}
+.s01 .flour{position:absolute;inset:0;opacity:calc(1 - var(--p)*1.6);mix-blend-mode:screen;
+ background:radial-gradient(circle at 20% 30%,#fff9 0 1.5%,#0000 2%),radial-gradient(circle at 70% 60%,#fff8 0 1.2%,#0000 2%),radial-gradient(circle at 45% 80%,#fff7 0 1.8%,#0000 2.4%),radial-gradient(circle at 85% 20%,#fff8 0 1%,#0000 1.8%),radial-gradient(ellipse at 50% 55%,#fff6,#0000 60%)}
+.s01 .amber{position:absolute;inset:0;mix-blend-mode:multiply;opacity:calc(var(--p)*.4);background:radial-gradient(ellipse at 50% 60%,#e8a43c,#b8601c)}
+.s01 .steam{position:absolute;inset:0;opacity:calc((var(--p) - .6)*2.2);background:radial-gradient(ellipse 30% 40% at 35% 30%,#fff5,#0000 70%),radial-gradient(ellipse 25% 35% at 65% 25%,#fff4,#0000 70%)}
+.s01 .shade{position:absolute;inset:0;background:linear-gradient(#0000 40%,#1f1612dd)}
+.s01 .heat{position:absolute;left:calc(var(--u)*5);right:calc(var(--u)*5);top:calc(var(--u)*5);height:calc(var(--u)*1.2);background:#fff3}
+.s01 .heat i{display:block;height:100%;width:calc(var(--p)*100%);background:linear-gradient(90deg,#efe0bf,#d99a3c,#a32b1b)}
+.s01 .lab{position:absolute;left:calc(var(--u)*5);top:calc(var(--u)*8);font:700 calc(var(--u)*3) system-ui;letter-spacing:.12em;text-transform:uppercase;color:#fff;text-shadow:0 1px 3px #0008}
+.s01 .copy{position:absolute;left:calc(var(--u)*5);right:calc(var(--u)*5);bottom:calc(var(--u)*5);opacity:clamp(0,calc((var(--p) - .72)*4),1);transform:translateY(calc((1 - var(--p))*var(--u)*8))}
+.s01 h3{font:400 calc(var(--u)*9) / 1.05 Georgia,serif;margin-bottom:calc(var(--u)*2)}
+.s01 p{font:calc(var(--u)*3.6)/1.35 system-ui;margin-bottom:calc(var(--u)*3);max-width:80%}
+@container (min-aspect-ratio:1){.s01 h3{font-size:calc(var(--u)*6.4)}.s01 p{font-size:calc(var(--u)*2.6)}.s01 .copy{max-width:55%}}
+</style></head><body><div id="app"></div>
+<script src="../../_shared/board.js"></script>
+<script>
+const labs=['Raw dough','Proofing','Rising','Baking','Almost','Out of the oven'];
+board({num:'01',title:'Out of the oven',family:'(a) transform',where:'Hero (replaces the first screen)',diff:2,visuals:'real photo p07 regraded to pale dough (CSS filters) plus procedural flour and steam',
+north:"When the visitor scrolls, a pale, unbaked loaf rises and turns golden in front of them, and as it comes out of the oven the line appears: Chicago's bakery since 1911.",
+frames:[{p:0,cap:'First screen: pale, floury, nothing written yet.'},{p:.2,cap:'Scroll starts: the loaf begins to rise, colour creeps in.'},{p:.45,cap:'Mid-bake: warm tone, flour fades.'},{p:.7,cap:'Golden; steam begins.'},{p:.88,cap:'Headline and sub rise in from below.'},{p:1,cap:'End state = the calm page: finished loaf, real headline, order button.'}],
+scene:(f,i)=>`<img class="loaf" src="../../_shared/img/p07.jpg" alt=""><div class="flour"></div><div class="amber"></div><div class="steam"></div><div class="shade"></div><div class="heat"><i></i></div><div class="lab sans">${labs[i]}</div><div class="copy"><h3>Chicago's bakery since 1911</h3><p>Custom cakes, coffee cakes, cupcakes, donuts and bread, made with high-quality ingredients.</p><span class="btn">Start your custom order</span></div>`,
+live:{title:'Try it: drag to bake',build(L){L.innerHTML='<div class="frame big"><div class="scene s01" id="lv" style="--p:0"></div></div><div class="row sans"><input type="range" min="0" max="100" value="0" id="sl"><span id="pv"></span></div>';
+ const lv=document.getElementById('lv');const draw=()=>lv.innerHTML=board_scene(+sl.value/100);
+ window.board_scene=p=>`<img class="loaf" src="../../_shared/img/p07.jpg" alt=""><div class="flour"></div><div class="amber"></div><div class="steam"></div><div class="shade"></div><div class="heat"><i></i></div><div class="lab sans">${labs[Math.min(5,Math.floor(p*5.99))]}</div><div class="copy"><h3>Chicago's bakery since 1911</h3><p>Custom cakes, coffee cakes, cupcakes, donuts and bread, made with high-quality ingredients.</p><span class="btn">Start your custom order</span></div>`;
+ sl.oninput=()=>{lv.style.setProperty('--p',sl.value/100);lv.innerHTML=board_scene(sl.value/100)};lv.innerHTML=board_scene(0)}},
+why:"The bakery's whole promise is things that come out of an oven, and the oven is the one moment every customer has smelt but no website shows. A transform needs only one good loaf photo and CSS filters, so the asset ask is tiny. The finished frame is the calm page, so there is no accessibility fork.",
+better:"Regrading a finished photo into dough is a trick: highlights and crust texture still look baked in the first frames. A real raw-to-baked shoot (6 stills of one loaf, same camera, every 8 minutes) would be far more convincing and is the honest reshoot ask. Stand-in grading also drifts on the donut and pastry shots."});
+</script></body></html>

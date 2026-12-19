@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Idea 04: Plane the Board | Rockledge Farm concept board</title><style>*{box-sizing:border-box}body{margin:0;background:#171310;color:#efe7d8;font:16px/1.5 system-ui,sans-serif}a{color:#f3c26b}
+header{padding:28px clamp(16px,4vw,48px) 10px;max-width:1500px;margin:auto}.tag{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;border:1px solid #6a5a46;border-radius:99px;padding:3px 10px;margin:0 6px 6px 0;color:#d8cdb8}
+h1{font:600 clamp(28px,5vw,52px)/1.1 Georgia,serif;margin:10px 0}h2{font:600 22px Georgia,serif;margin:36px 0 10px;color:#f3c26b}
+.north{font:italic 600 clamp(18px,2.4vw,26px)/1.35 Georgia,serif;border-left:4px solid #f3c26b;padding:6px 16px;margin:14px 0;max-width:60ch}
+main{max-width:1500px;margin:auto;padding:0 clamp(16px,4vw,48px) 60px}.notice{background:#2a231d;border:1px solid #4a3d30;padding:10px 14px;font-size:14px;border-radius:6px;color:#d8cdb8}
+ul.facts{padding-left:20px;color:#d8cdb8;max-width:80ch}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.fr{margin:0}.fr canvas{width:100%;height:auto;display:block;border-radius:6px;background:#000}.fr figcaption{font-size:14px;color:#d8cdb8;margin-top:6px}.fr b{color:#f3c26b}
+.strip{display:flex;gap:14px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x mandatory}.strip .fr{flex:0 0 min(390px,86vw);scroll-snap-align:start}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}.cols p{margin:6px 0}nav.top{font-size:14px;margin-bottom:6px}
+.demo canvas{width:100%;height:auto;display:block;border-radius:6px;touch-action:pan-y;background:#000}.demo input[type=range]{width:100%}
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}.cols{grid-template-columns:1fr}}@media(max-width:560px){.grid{grid-template-columns:1fr}}</style><script src="kit.js"></script><script src="scene.js"></script></head><body>
+<header><nav class="top"><a href="../../index/site/index.html">All six ideas</a></nav><span class="tag">Rockledge Farm Woodworks</span><span class="tag">Idea 04 of 06</span><span class="tag">Family (e) interaction</span><span class="tag">Hero</span><span class="tag">Difficulty 3 of 5</span>
+<h1>Plane the Board</h1><p class="north">When the visitor drags a finger across a rough board, it is planed to finished Vermont hardwood under the finger, and the board becomes a cutting board with its price.</p></header>
+<main><p class="notice">CONCEPT board. Every picture below is a stand-in we drew with code (no photograph of the farm, no generated photo). Business text and prices are the farm's own, quoted from rockledgefarm.com; nothing here is a claim by the farm. Unofficial redesign concept.</p>
+<h2>From the farm's own words</h2><ul class="facts"><li>&quot;Birdseye and Curly Maple, Black Walnut, Cherry, Flame Birch.&quot; (About)</li><li>&quot;Single plank Cutting/Serving boards made from figured woods.&quot; (History)</li><li>8″ × 11″ Cutting Board $70.00 – $80.00 (Shop)</li></ul>
+<h2>Storyboard, desktop</h2><div class="grid" id="dg"></div>
+<h2>Storyboard, phone (390 wide)</h2><div class="strip" id="pg"></div>
+<div class="cols"><div><h2>Why a visitor feels it</h2><p>Touch is the one thing a brochure site cannot do. Planing is what these makers actually do, and the reveal teaches wood species without a spec list.</p></div><div><h2>Watch-outs</h2><p>Two textures per wood (rough and finished), ideally from real macro photographs of one board before and after planing (a 2-hour shoot). Phone: one canvas with a mask; test touch-action so the page still scrolls. Calm twin: static finished board with chips.</p></div></div>
+<h2>Try it (live, CONCEPT)</h2><p class="notice">A working stand-in of the interaction. Drag across the board with a finger or the mouse. Textures are procedural.</p>
+<div class="demo"><canvas id="live" width="900" height="360"></canvas></div>
+<script>(function(){const cv=document.getElementById('live'),c=cv.getContext('2d'),W=900,H=360;
+const rough=document.createElement('canvas');rough.width=W;rough.height=H;const r=rough.getContext('2d');K.grain(r,0,0,W,H,'oak',{seed:31,rough:1});r.fillStyle='rgba(40,25,14,.5)';r.fillRect(0,0,W,H);
+const fine=document.createElement('canvas');fine.width=W;fine.height=H;const f=fine.getContext('2d');K.grain(f,0,0,W,H,'curly',{seed:8});K.shade(f,0,0,W,H,.15);
+const mask=document.createElement('canvas');mask.width=W;mask.height=H;const m=mask.getContext('2d');m.lineCap='round';m.strokeStyle='#000';m.lineWidth=70;
+const tmp=document.createElement('canvas');tmp.width=W;tmp.height=H;const t=tmp.getContext('2d');
+function paint(){c.drawImage(rough,0,0);t.globalCompositeOperation='copy';t.drawImage(fine,0,0);t.globalCompositeOperation='destination-in';t.drawImage(mask,0,0);c.drawImage(tmp,0,0);K.txt(c,'Drag to plane the board',W/2,H-14,16,{al:'center',col:'#f3c26b',f:'system-ui,sans-serif'});}
+paint();let last=null;function pt(e){const b=cv.getBoundingClientRect();return[(e.clientX-b.left)/b.width*W,(e.clientY-b.top)/b.height*H]}
+cv.addEventListener('pointerdown',e=>{last=pt(e);cv.setPointerCapture(e.pointerId)});cv.addEventListener('pointerup',()=>last=null);
+cv.addEventListener('pointermove',e=>{if(!last)return;const p=pt(e);m.beginPath();m.moveTo(last[0],last[1]);m.lineTo(p[0],p[1]);m.stroke();last=p;paint()});})();</script>
+</main><script>
+const B=["The rough-sawn board in the dark. Hint: &quot;Drag across the board&quot;.", "The first pass: a stripe of finished grain and shaving curls ahead of the finger.", "Half planed: the plane sits at the edge; the reveal follows the pointer.", "Fully finished. The wood name appears, with chips for Birdseye Maple, Curly Maple, Black Walnut, Cherry and Flame Birch.", "Pick Birdseye Maple: the same board re-grains, eyes and all.", "The board lifts off as an 8\u2033 \u00d7 11\u2033 cutting board with its real price range and a shop link."];const dg=document.getElementById('dg'),pg=document.getElementById('pg');
+B.forEach((t,i)=>{const mk=(host,W,H)=>{const f=document.createElement('figure');f.className='fr';K.mount(f,W,H,SCENES['04'],i,host===pg?1.2:1.4);const cap=document.createElement('figcaption');cap.innerHTML='<b>Beat '+(i+1)+'.</b> '+t;f.appendChild(cap);host.appendChild(f)};mk(dg,800,500);mk(pg,390,760)});
+</script></body></html>

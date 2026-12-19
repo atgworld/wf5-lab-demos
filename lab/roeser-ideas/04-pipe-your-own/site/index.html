@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Idea 04</title>
+<link rel="stylesheet" href="../../_shared/board.css">
+<style>
+.s04{background:radial-gradient(ellipse at 50% 40%,#3b2b21,#150e0b)}
+.s04 .cvw{position:absolute;left:4%;top:12%;width:92%;aspect-ratio:1}
+.s04 canvas{width:100%;height:100%;display:block;touch-action:none}
+.s04 .chips2{position:absolute;left:calc(var(--u)*6);right:calc(var(--u)*6);top:calc(var(--u)*6);display:flex;gap:calc(var(--u)*2);align-items:center;font:600 calc(var(--u)*2.8) system-ui}
+.s04 .sw{width:calc(var(--u)*5);height:calc(var(--u)*5);border-radius:50%;border:calc(var(--u)*.5) solid #fff6}.s04 .sw.on{border-color:#fff;box-shadow:0 0 0 calc(var(--u)*.7) #a32b1b}
+.s04 .hint{position:absolute;left:calc(var(--u)*6);right:calc(var(--u)*6);bottom:calc(var(--u)*17);font:italic calc(var(--u)*5)/1.2 Georgia,serif}
+.s04 .cta{position:absolute;left:calc(var(--u)*6);bottom:calc(var(--u)*5)}
+@container (min-aspect-ratio:1){.s04 .cvw{left:3%;top:4%;width:auto;height:92%}.s04 .chips2{left:62%;top:12%;font-size:calc(var(--u)*1.8)}.s04 .sw{width:calc(var(--u)*3);height:calc(var(--u)*3)}.s04 .hint{left:62%;right:calc(var(--u)*6);bottom:auto;top:32%;font-size:calc(var(--u)*3.6)}.s04 .cta{left:62%;bottom:calc(var(--u)*14)}}
+.pal{display:flex;gap:10px;align-items:center}.pal button{width:34px;height:34px;border-radius:50%;border:3px solid #fff8;cursor:pointer}.pal button.on{border-color:#2a1c16;box-shadow:0 0 0 3px #a32b1b}
+.live button.t{font:600 14px system-ui;padding:8px 14px;border:1px solid #2a1c16;background:#fff;cursor:pointer}
+</style></head><body><div id="app"></div>
+<script src="../../_shared/board.js"></script>
+<script>
+const COL={w:'#fbf6ea',r:'#a32b1b',c:'#4a2c1e',g:'#d9a441'};
+// strokes in unit coords (0..1), generated: scalloped border, 5 rosettes, a wave line, dots
+const strokes=(()=>{const S=[];const b=[];for(let a=0;a<Math.PI*2;a+=.045){const r=.335+.012*Math.sin(a*36);b.push([.5+r*Math.cos(a-Math.PI/2),.5+r*Math.sin(a-Math.PI/2)])}S.push({c:'w',pts:b,r:.014});
+ [[.5,.5],[.36,.4],[.64,.4],[.4,.63],[.6,.63]].forEach(([x,y],k)=>{const p=[];for(let t=0;t<14;t+=.35){const r=.004+t*.0042;p.push([x+r*Math.cos(t),y+r*Math.sin(t)])}S.push({c:k%2?'g':'w',pts:p,r:.011})});
+ const w=[];for(let x=.22;x<=.78;x+=.012)w.push([x,.52+.035*Math.sin(x*38)]);S.push({c:'r',pts:w,r:.012});
+ const d=[];for(let a=0;a<Math.PI*2;a+=.5){d.push([.5+.25*Math.cos(a),.5+.25*Math.sin(a)])}S.push({c:'c',pts:d,r:.016});return S})();
+const NP=strokes.reduce((n,s)=>n+s.pts.length,0);
+function bead(x,ctx,px,py,r,col){const g=ctx.createRadialGradient(px-r*.35,py-r*.4,r*.1,px,py,r);g.addColorStop(0,'#fff');g.addColorStop(.25,col);g.addColorStop(1,shade(col));ctx.fillStyle=g;ctx.beginPath();ctx.arc(px,py,r,0,7);ctx.fill();ctx.strokeStyle='#0003';ctx.lineWidth=1;ctx.stroke()}
+function shade(h){const n=parseInt(h.slice(1),16);const f=.62;return `rgb(${(n>>16&255)*f|0},${(n>>8&255)*f|0},${(n&255)*f|0})`}
+function cake(ctx,S){ctx.clearRect(0,0,S,S);let g=ctx.createRadialGradient(S/2,S/2,S*.2,S/2,S/2,S*.5);g.addColorStop(0,'#ece4d4');g.addColorStop(1,'#c9bfae');ctx.fillStyle=g;ctx.beginPath();ctx.arc(S/2,S/2,S*.485,0,7);ctx.fill();
+ ctx.fillStyle='#0004';ctx.beginPath();ctx.arc(S/2+S*.01,S/2+S*.015,S*.4,0,7);ctx.fill();
+ g=ctx.createRadialGradient(S*.45,S*.42,S*.05,S/2,S/2,S*.4);g.addColorStop(0,'#fffaf0');g.addColorStop(1,'#eadfc9');ctx.fillStyle=g;ctx.beginPath();ctx.arc(S/2,S/2,S*.39,0,7);ctx.fill();ctx.strokeStyle='#d7c9ad';ctx.lineWidth=S*.004;ctx.stroke()}
+function paint(cv,p,finger){const S=cv.width,ctx=cv.getContext('2d');cake(ctx,S);let left=Math.round(p*NP),last=null;for(const s of strokes){for(const q of s.pts){if(left--<=0)break;bead(0,ctx,q[0]*S,q[1]*S,s.r*S,COL[s.c]);last=q}}
+ if(finger&&last){ctx.fillStyle='#fff8';ctx.beginPath();ctx.arc(last[0]*S+S*.02,last[1]*S+S*.03,S*.035,0,7);ctx.fill();ctx.strokeStyle='#a32b1b';ctx.lineWidth=S*.006;ctx.stroke()}}
+const chips=(on)=>['w','r','c','g'].map(k=>`<span class="sw ${k==on?'on':''}" style="background:${COL[k]}"></span>`).join('');
+const FR=[{p:0,on:'w',h:'Pick a colour, then pipe on the cake.'},{p:.18,on:'w',h:'The border pipes itself where your finger goes.'},{p:.4,on:'w',h:'Rosettes in one tap each.'},{p:.62,on:'r',h:'Switch to the Roeser red.'},{p:.9,on:'c',h:'Your design, done.'},{p:1,on:'c',h:'Send it to the bakery as the starting idea.'}];
+const scene=(f,i)=>`<div class="chips2">${chips(f.on)}</div><div class="cvw"><canvas class="cv" width="600" height="600" data-p="${f.p}" data-f="${i<4&&i>0?1:0}"></canvas></div><div class="hint">${f.h}</div>${i==5?'<div class="cta"><span class="btn">Start your custom order</span></div>':''}`;
+board({num:'04',title:'Pipe your own',family:'(e) interaction',where:'Non-hero: the "Custom cakes for every occasion" section',diff:4,visuals:'procedural canvas cake and piping beads (generated in code, nothing photographed)',
+north:"When the visitor touches, a bare iced cake takes their finger as the piping bag: beads of icing follow it, and the finished sketch goes straight into 'Start your custom order'.",
+frames:FR.map(f=>({...f,cap:f.h})),scene,
+after(){document.querySelectorAll('canvas.cv').forEach(c=>paint(c,+c.dataset.p,c.dataset.f=='1'))},
+live:{title:'Try it: pipe on the cake (works with mouse or finger)',build(L){L.innerHTML='<div class="frame big"><div class="scene s04"><div class="chips2"><span class="sans">Colour</span></div><div class="cvw"><canvas id="lc" width="900" height="900"></canvas></div></div></div><div class="row"><div class="pal" id="pal"></div><button class="t" id="und">Undo</button><button class="t" id="clr">Clear</button></div>';
+ const cv=lc,ctx=cv.getContext('2d'),S=cv.width;let col='w',st=[],cur=null;const redraw=()=>{cake(ctx,S);for(const s of st)for(const q of s.pts)bead(0,ctx,q[0]*S,q[1]*S,.014*S,COL[s.c])};
+ pal.innerHTML=Object.keys(COL).map(k=>`<button data-k="${k}" style="background:${COL[k]}" class="${k=='w'?'on':''}"></button>`).join('');pal.onclick=e=>{if(e.target.dataset.k){col=e.target.dataset.k;[...pal.children].forEach(b=>b.classList.toggle('on',b==e.target))}};
+ const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]};
+ cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);cur={c:col,pts:[pos(e)]};st.push(cur);redraw()};
+ cv.onpointermove=e=>{if(!cur)return;const q=pos(e),l=cur.pts.at(-1);if(Math.hypot(q[0]-l[0],q[1]-l[1])>.012){cur.pts.push(q);bead(0,ctx,q[0]*S,q[1]*S,.014*S,COL[cur.c])}};
+ cv.onpointerup=()=>cur=null;und.onclick=()=>{st.pop();redraw()};clr.onclick=()=>{st=[];redraw()};redraw()}},
+why:"The bakery's own offer is 'choose a previous design or ask for something unique'; the hard part for a customer is saying what they want. Letting them pipe a sketch on a bare cake is the first thing in the page that is theirs, and the sketch is a conversation starter, not an order.",
+better:"A finger sketch is crude beside real piping, so it must be labelled as an idea for the bakers, never a promise. The site already says the bakery does not copy other Chicago bakeries' original designs, so uploaded or drawn inspiration needs the owner's rule. Canvas piping is a 4/5 build (undo, colours, save as image, hand-off into the order form). Calm twin: the plain cake photo grid."});
+</script></body></html>
