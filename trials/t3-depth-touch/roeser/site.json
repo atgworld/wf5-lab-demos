@@ -1,0 +1,85 @@
+{
+ "name": "Roeser's Bakery",
+ "shortName": "Roeser's Bakery",
+ "disclaimer": "Unofficial redesign concept. Photographs and facts are from Roeser's Bakery's own website.",
+ "theme": {
+  "paper": "#f5eee1", "surface": "#eadfcb", "ink": "#2a1c16",
+  "deep": "#1f1612", "deep2": "#2c211b", "onDeep": "#f1e8d8",
+  "accent": "#a32b1b", "onAccent": "#ffffff",
+  "display": "'Young Serif',serif", "displayWeight": "400",
+  "body": "'Figtree',sans-serif", "radius": "0px", "scale": 0.95,
+  "fontsHref": "https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600&display=swap"
+ },
+ "nav": [
+  {"label": "Cakes", "href": "#cakes"},
+  {"label": "Bakery", "href": "#bakery"},
+  {"label": "Our story", "href": "#history"},
+  {"label": "Hours", "href": "#hours"},
+  {"label": "Contact", "href": "#talk"}
+ ],
+ "sections": [
+  {"type": "notice", "text": "Holiday hours: closed from December 25th through January 4th."},
+  {"type": "hero", "variant": "split", "image": "p09.jpg",
+   "alt": "An almond-covered cake with cherries on a glass cake stand",
+   "heading": "Chicago's bakery since 1911",
+   "sub": "Custom cakes, coffee cakes, cupcakes, donuts and bread, made with high-quality ingredients.",
+   "cta": {"label": "Start your custom order", "href": "#talk"}},
+  {"type": "reel", "id": "history", "heading": "A century at the oven",
+   "items": [
+    {"image": "p29.jpg", "alt": "The Roeser's Bakery shop front with staff outside", "title": "Out front", "text": "Roeser's Bakery was founded in 1911."},
+    {"image": "p31.jpg", "alt": "Staff behind the long bakery counter", "title": "Behind the counter", "text": "Friendly faces, then and now."},
+    {"image": "p35.jpg", "alt": "A baker loading trays into a large oven", "title": "At the oven", "text": "The care and quality are still the same ingredients."},
+    {"image": "p30.jpg", "alt": "A baker decorating a cake", "title": "Decorating by hand", "text": "Every cake is decorated to the customer's wishes."}
+   ]},
+  {"type": "statement", "heading": "The best things have stayed the same",
+   "text": "You will find more cake designs, a larger selection of fillings and even off-street parking. The care and quality that founded Roeser's Bakery are still here."},
+  {"type": "index", "id": "cakes", "cover": true, "heading": "Custom cakes for every occasion",
+   "text": "Choose a previous design or ask for something unique.",
+   "items": [
+    {"image": "p13.png", "title": "Wedding cakes", "text": "Designed with you, from the cake to the fillings."},
+    {"image": "p14.jpg", "title": "Birthday cakes", "text": "Lettered and decorated to order."},
+    {"image": "p19.jpg", "title": "Baby shower cakes", "text": "Soft shapes for a new arrival."},
+    {"image": "p16.jpg", "title": "Graduation cakes", "text": "Made to celebrate the day."}
+   ],
+   "cta": {"label": "Start your order", "href": "#talk"}},
+  {"type": "archive", "id": "bakery", "heading": "From the bakery case",
+   "text": "Coffee cakes, cupcakes, donuts, bread and much more.",
+   "items": [
+    {"image": "p10.jpg", "caption": "Coffee cake"},
+    {"image": "p06.png", "caption": "Donuts"},
+    {"image": "p08.png", "caption": "Cupcakes"},
+    {"image": "p07.jpg", "caption": "Bread"},
+    {"image": "p12.jpg", "caption": "Cookies"},
+    {"image": "p25.jpg", "caption": "Gingerbread cookies"},
+    {"image": "p05.jpg", "caption": "Cheesecake"},
+    {"image": "p11.jpg", "caption": "Cream pies"}
+   ]},
+  {"type": "details",
+   "images": [
+    {"image": "p23.jpg", "alt": "A tall black and white striped wedding cake with red flowers"},
+    {"image": "p17.jpg", "alt": "A gold animal figure on a green and white cake"},
+    {"image": "p15.jpg", "alt": "A tiered cake decorated with pressed flowers"}
+   ],
+   "quote": "Classic old world Chicago bakery. If you haven't been, you're missing out on a real Chicago classic.",
+   "cite": "James Kladis, Google review",
+   "figures": [{"value": "2244", "label": "Google reviews"}, {"value": "1911", "label": "Year founded"}]},
+  {"type": "week", "id": "hours", "heading": "Open Tuesday to Sunday",
+   "note": "Online orders are available for pickup and delivery.", "closedLabel": "Closed",
+   "days": [
+    {"day": "Monday", "dow": 1, "hours": ""},
+    {"day": "Tuesday", "dow": 2, "hours": "7am – 6pm"},
+    {"day": "Wednesday", "dow": 3, "hours": "7am – 6pm"},
+    {"day": "Thursday", "dow": 4, "hours": "7am – 6pm"},
+    {"day": "Friday", "dow": 5, "hours": "7am – 6pm"},
+    {"day": "Saturday", "dow": 6, "hours": "7am – 6pm"},
+    {"day": "Sunday", "dow": 0, "hours": "7am – 6pm"}
+   ]},
+  {"type": "contact", "id": "talk", "heading": "Order a cake",
+   "text": "Request a quote for your custom cake today.",
+   "cta": {"label": "Visit roeserscakes.com", "href": "https://roeserscakes.com/"},
+   "columns": [
+    {"big": "773-489-6900", "href": "tel:7734896900", "lines": ["Call the bakery"]},
+    {"big": "3216 W. North Ave.", "lines": ["Chicago, IL 60647"]}
+   ]}
+ ]
+}

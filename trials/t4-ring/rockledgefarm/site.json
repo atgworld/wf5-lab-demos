@@ -1,0 +1,76 @@
+{
+ "name": "Rockledge Farm Woodworks",
+ "shortName": "Rockledge Farm",
+ "disclaimer": "Unofficial redesign concept. Photographs and facts are from Rockledge Farm Woodworks's own website.",
+ "theme": {
+  "paper": "#f1ece2", "surface": "#e4dccb", "ink": "#231a14",
+  "deep": "#1c1814", "deep2": "#2a231d", "onDeep": "#efe7d8",
+  "accent": "#2f5d3a", "onAccent": "#ffffff",
+  "display": "'Literata',serif", "displayWeight": "600",
+  "body": "'Public Sans',sans-serif", "radius": "0px", "scale": 0.95,
+  "fontsHref": "https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,600;7..72,700&family=Public+Sans:wght@400;500;600&display=swap"
+ },
+ "nav": [
+  {"label": "Furniture", "href": "#gallery"},
+  {"label": "Gifts", "href": "#shop"},
+  {"label": "Visit", "href": "#farm"},
+  {"label": "Hours", "href": "#hours"},
+  {"label": "Contact", "href": "#talk"}
+ ],
+ "sections": [
+  {"type": "hero", "variant": "spotlight", "image": "p09.jpg",
+   "alt": "A wooden table and chairs on the lawn of a Vermont farm",
+   "heading": "Made one at a time in Vermont",
+   "sub": "A small, family owned Vermont farm crafting custom furniture from native wood for generations.",
+   "cta": {"label": "See the furniture", "href": "#gallery"}},
+  {"type": "statement", "heading": "Each project is a fresh start",
+   "text": "We work with our clients to develop the piece of furniture best suited to them. Every piece is a one-of-a-kind, one-at-a-time, handcrafted heirloom."},
+  {"type": "scene", "effect": "pull", "id": "wood", "image": "p29.jpg", "focus": "50% 35%",
+   "alt": "A live-edge walnut tabletop with deep, figured grain",
+   "heading": "Let the wood speak",
+   "text": "One of our barns is a storehouse of rare live-edge and figured woods. They may sit for years, waiting for the moment a piece speaks to us."},
+  {"type": "index", "id": "gallery", "cover": true, "heading": "Furniture made to order",
+   "text": "Choose a piece already made, or use our work as a starting point for your own design.",
+   "items": [
+    {"image": "p20.jpg", "title": "Tables", "text": "Long tables in native Vermont hardwood."},
+    {"image": "p25.jpg", "title": "Chairs", "text": "Dining chairs in walnut and maple."},
+    {"image": "p33.jpg", "title": "Counter stools", "text": "Made to fit your kitchen."},
+    {"image": "p38.jpg", "title": "Cabinets", "text": "Built from selected hardwood."}
+   ],
+   "cta": {"label": "Start a custom piece", "href": "#talk"}},
+  {"type": "archive", "id": "shop", "heading": "Gifts and accessories",
+   "text": "Cutting boards, bowls, utensils, game boards, clocks and more from the same woods.",
+   "items": [
+    {"image": "p14.jpg", "caption": "Serving board"},
+    {"image": "p05.png", "caption": "Bowls and utensils"},
+    {"image": "p11.jpg", "caption": "Chess board"},
+    {"image": "p12.jpg", "caption": "Burl clocks"},
+    {"image": "p43.jpg", "caption": "Walnut board"},
+    {"image": "p48.jpg", "caption": "Carved spoon"},
+    {"image": "p55.jpg", "caption": "Peg rack"},
+    {"image": "p46.jpg", "caption": "Maple board"}
+   ]},
+  {"type": "feature", "id": "farm", "image": "p03.jpg", "alt": "A red barn among trees at Rockledge Farm",
+   "heading": "Visit the farm",
+   "text": "Enjoy our beautiful 19th century farm and meet the artisans themselves in the hills of Vermont."},
+  {"type": "week", "id": "hours", "heading": "Gallery hours",
+   "note": "At the farm in Reading, Vermont.", "closedLabel": "Closed",
+   "days": [
+    {"day": "Monday", "dow": 1, "hours": ""},
+    {"day": "Tuesday", "dow": 2, "hours": "9 – 4"},
+    {"day": "Wednesday", "dow": 3, "hours": "9 – 4"},
+    {"day": "Thursday", "dow": 4, "hours": "9 – 4"},
+    {"day": "Friday", "dow": 5, "hours": "9 – 4"},
+    {"day": "Saturday", "dow": 6, "hours": "9 – 4"},
+    {"day": "Sunday", "dow": 0, "hours": "12 – 4"}
+   ]},
+  {"type": "contact", "id": "talk", "heading": "Start a custom piece",
+   "text": "We enjoy helping you realize your vision with our expertise.",
+   "cta": {"label": "Visit rockledgefarm.com", "href": "https://rockledgefarm.com/"},
+   "columns": [
+    {"big": "1-802-484-7240", "href": "tel:+18024847240", "lines": ["Call the farm"]},
+    {"big": "58 Ascutney Basin Road", "lines": ["Reading, VT 05062"]},
+    {"big": "artisans@rockledgefarm.com", "href": "mailto:artisans@rockledgefarm.com", "lines": ["Write to the artisans"]}
+   ]}
+ ]
+}
