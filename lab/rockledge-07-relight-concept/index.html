@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Rockledge Farm · relight concept (S7)</title>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0}body{background:#1c1814;color:#efe7d8;font:400 1rem/1.5 'Public Sans',system-ui,sans-serif;overflow-x:clip}
+.run{height:400svh;position:relative}.stage{position:sticky;top:0;height:100svh;overflow:hidden;--op:50% 34%}@media(max-width:700px){.stage{--op:30% 0%}}
+.fb,canvas{position:absolute;inset:0;width:100%;height:100%}.fb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--op)}canvas{opacity:0;transition:opacity .6s}canvas.on{opacity:1}
+h1{font:600 clamp(2rem,5.5vw,4rem)/1.04 Literata,Georgia,serif;position:absolute;left:clamp(1rem,5vw,4rem);bottom:clamp(5rem,14svh,9rem);right:1rem;text-shadow:0 2px 24px #000a;z-index:3;max-width:34rem}
+.tag{position:absolute;z-index:3;left:clamp(1rem,5vw,4rem);right:1rem;bottom:1.2rem;font-size:.74rem;line-height:1.4;max-width:46rem;background:#0d0906b0;padding:.5rem .7rem}
+.tag b{letter-spacing:.05em}button{position:absolute;z-index:3;right:clamp(1rem,5vw,4rem);top:1rem;min-height:44px;padding:.5rem .9rem;background:#0d0906b0;color:#efe7d8;border:1px solid #efe7d855;font:inherit;touch-action:none}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(14,10,7,0) 45%,rgba(14,10,7,.7))}
+</style></head><body><div class="run"><div class="stage" id="st"><div class="fb"><img src="img/plate.webp" alt=""><img src="img/slab.webp" alt="A live-edge walnut tabletop with deep, figured grain"></div><canvas id="c"></canvas>
+<button id="cmp" type="button">Hold: see the photo as is</button><h1>Made one at a time in&nbsp;Vermont</h1>
+<p class="tag"><b>CONCEPT (stand-in)</b>. Scroll, or drag a finger or mouse over the wood, to move the light. The relief is estimated from the photograph’s own brightness (a stand-in normal map); a real scan or a photographed light sweep would replace it.</p></div></div>
+<script>
+(()=>{const st=document.getElementById('st'),cv=document.getElementById('c');const gl=cv.getContext('webgl2',{premultipliedAlpha:false,antialias:false});if(!gl)return;
+const vs=`#version 300 es
+in vec2 p;out vec2 v;void main(){v=p*.5+.5;v.y=1.-v.y;gl_Position=vec4(p,0,1);}`;
+const fs=`#version 300 es
+precision highp float;in vec2 v;out vec4 o;uniform sampler2D P,S;uniform vec2 sc,off,px;uniform vec3 L;uniform float mode,asp;
+vec2 uv(vec2 q){return (q-.5)*sc+.5+off;}
+float lum(vec2 u){vec4 s=texture(S,u);return dot(s.rgb,vec3(.3,.59,.11))*s.a;}
+float hgt(vec2 u){float a=0.;for(int i=-2;i<=2;i++)for(int j=-2;j<=2;j++)a+=lum(u+vec2(i,j)*px*3.);return a/25.;}
+void main(){vec2 u=uv(v);vec4 pl=texture(P,u),s=texture(S,u);
+ if(mode>.5){o=vec4(mix(pl.rgb,s.rgb,s.a),1);return;}
+ float e=px.x*3.;float hx=hgt(u+vec2(e,0))-hgt(u-vec2(e,0)),hy=hgt(u+vec2(0,e))-hgt(u-vec2(0,e));
+ vec3 n=normalize(vec3(-hx*3.2,-hy*3.2,1.));
+ vec2 d=vec2((L.x-v.x)*asp,L.y-v.y);float z=.16;vec3 l=normalize(vec3(d,z));float dist=length(d);
+ float att=1./(1.+dist*dist*5.);float dif=max(dot(n,l),0.);vec3 h=normalize(l+vec3(0,0,1));float sp=pow(max(dot(n,h),0.),40.)*.35;
+ vec3 warm=vec3(1.,.72,.42);
+ vec3 lit=s.rgb*(.22+att*2.2*warm*(.35+.75*dif))+sp*att*warm*.6;
+ vec3 bg=pl.rgb*(.2+.5*att*warm);
+ o=vec4(mix(bg,lit,s.a),1);}`;
+const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(x);return x};
+const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
+const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const a=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+const U=n=>gl.getUniformLocation(pr,n);
+const load=(src,unit)=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>{try{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,i);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);res(i)}catch(e){rej(e)}};i.onerror=rej;i.src=src});
+let lx=-.2,ly=.45,mode=0,px0=null,IW=1280,IH=1707;
+const draw=()=>{const dpr=Math.min(devicePixelRatio,1.5),W=Math.round(st.clientWidth*dpr),H=Math.round(st.clientHeight*dpr);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}gl.viewport(0,0,W,H);
+ const ca=W/H,ia=IW/IH;let sx=1,sy=1;if(ca>ia){sy=ia/ca}else{sx=ca/ia} // cover: visible fraction of the image
+ const pos=getComputedStyle(st).getPropertyValue('--op').trim().split(/\s+/).map(x=>parseFloat(x)/100);
+ const offx=(pos[0]-.5)*(1-sx)*1,offy=(pos[1]-.5)*(1-sy)*1;
+ gl.uniform2f(U('sc'),sx,sy);gl.uniform2f(U('off'),offx,offy);gl.uniform2f(U('px'),1/IW,1/IH);gl.uniform3f(U('L'),lx,ly,0);gl.uniform1f(U('mode'),mode);gl.uniform1f(U('asp'),ca);gl.uniform1i(U('P'),0);gl.uniform1i(U('S'),1);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)};
+const fromScroll=()=>{if(calm){lx=.45;ly=.4;return}const r=document.querySelector('.run').getBoundingClientRect(),q=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight)));lx=-.2+1.4*q;ly=.35+.25*Math.sin(q*Math.PI*2)};
+let raf=0;const q=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(draw)};
+const calm=matchMedia('(prefers-reduced-motion: reduce) and (min-width: 99999px)').matches;if(!calm)addEventListener('scroll',()=>{if(px0===null){fromScroll();q()}},{passive:true});addEventListener('resize',q);
+st.addEventListener('pointermove',e=>{const r=st.getBoundingClientRect();lx=(e.clientX-r.left)/r.width;ly=(e.clientY-r.top)/r.height;px0=1;q()});
+const cmp=document.getElementById('cmp');cmp.addEventListener('pointerdown',()=>{mode=1;q()});['pointerup','pointerleave','pointercancel'].forEach(t=>cmp.addEventListener(t,()=>{mode=0;q()}));
+Promise.all([load('img/plate.webp',0),load('img/slab.webp',1)]).then(()=>{fromScroll();cv.classList.add('on');q();window.__ready=1}).catch(e=>{console.error('texture load failed (open over http, not file)',e)});
+})();
+</script><div style="position:fixed;left:8px;bottom:8px;z-index:2147483647;background:#000;color:#fff;font:12px/1.3 system-ui;padding:6px 9px;border-radius:6px;opacity:.85;pointer-events:none">LAB copy: motion forced ON for review</div></body></html>
