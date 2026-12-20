@@ -1,0 +1,123 @@
+/* v4: round-3 layer on top of v3.css. One block per section. */
+/* ---- hero: kit .fn-cutout carries the piece + its masked light; .pw lets the whole piece fade without fading the floor shadow ---- */
+.st .pw{display:block;position:relative;z-index:1;width:100%}
+.st .fn-cutout{--fn-cutout-shadow:0 0 0 transparent;--fn-light:rgb(255 238 200 / 1);--fn-light-blend:screen;--fn-light-op:.6;height:auto;width:100%}
+.st .fn-cutout[data-light=still]{--fn-lp:46%}
+.st .slot .fn-cutout>img.pc{position:absolute;inset:0;width:100%;height:100%;z-index:auto}   /* s.css gave .pc z-index:1, which lifted the piece above the light */
+
+/* ---- promo: four live slides as a staggered editorial spread (photo + overlapping paper plate), no overlay gradient ---- */
+.fn-world.list{padding-block:clamp(40px,5vw,72px) var(--fn-section)}
+.list ul{grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(56px,7vw,112px) clamp(16px,2vw,32px);align-items:start}
+.pr{overflow:visible;min-height:0;background:none;isolation:auto;display:block;animation:none}
+.pr::before{display:none}
+.pr .ph{position:relative;inset:auto;z-index:0;overflow:hidden;aspect-ratio:var(--pa,4/3);background:#161210}
+.pr0{grid-column:1/span 7;--pa:4/3}
+.pr1{grid-column:8/span 5;--pa:4/5;margin-top:clamp(48px,9vw,148px)}
+.pr2{grid-column:1/span 4;--pa:4/5;margin-top:calc(-1 * clamp(0px,3vw,48px))}
+.pr3{grid-column:5/span 8;--pa:16/9;margin-top:clamp(32px,6vw,96px)}
+.pr .ph img{object-position:50% 50%}
+.pr1 .ph img{object-position:50% 40%}
+.pr .t{position:relative;inset:auto;display:flex;flex-direction:column;gap:10px;align-items:flex-start;justify-content:flex-start;width:min(88%,25em);margin:calc(-1 * clamp(40px,5vw,84px)) 0 0 clamp(14px,3vw,48px);padding:clamp(18px,2.2vw,32px);background:#f1ede5;color:#1f1b18;box-shadow:0 18px 40px rgb(0 0 0/.28)}
+.pr1 .t,.pr3 .t{margin-left:auto;margin-right:clamp(14px,3vw,48px)}
+.pr .h{font-size:clamp(28px,2.7vw,44px);max-width:11em}
+.pr .s{font:600 13px/1.3 var(--b);letter-spacing:.14em;text-transform:uppercase;color:#5a4a3f}
+.pr .go:focus-visible{outline-color:#8a3b1e}
+.pr .go{background:none;color:inherit;padding:10px 0;border-bottom:1px solid currentColor;min-height:44px}
+.pr .go::before{display:none}
+.pr .go::after{content:"\2192";transition:translate .3s var(--ease)}
+.pr .go:hover{background:none;color:var(--accent)}.pr .go:hover::after{translate:6px 0}
+.pr .bt{gap:4px 22px;margin-top:0}
+.pr .t>.go::after{position:static;inset:auto}
+@media(min-width: 0px){@supports(animation-timeline:view()){
+ .pr .ph{animation:fn-pr-reveal linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+ .pr .ph img{scale:1.14;animation:fn-pr-drift linear both;animation-timeline:view();animation-range:entry 0% exit 60%}
+ .pr .t{animation:fn-pr-plate linear both;animation-timeline:view();animation-range:entry 30% entry 100%}
+ @keyframes fn-pr-reveal{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+ @keyframes fn-pr-drift{from{scale:1.14}to{scale:1}}
+ @keyframes fn-pr-plate{from{opacity:0;translate:0 28px}to{opacity:1;translate:0 0}}
+}}
+@media(max-width:860px){.list ul{grid-template-columns:1fr;gap:56px}.pr0,.pr1,.pr2,.pr3{grid-column:auto;margin-top:0}.pr2{--pa:4/5}.pr3{--pa:3/2}.pr .t{width:min(92%,25em)}.pr1 .t,.pr3 .t{margin-right:0}.pr1 .t,.pr3 .t{margin-left:auto}.pr0 .t,.pr2 .t{margin-left:0}}
+
+/* ---- catalogue: one large feature + a quiet rail, then a masonry of 42 whose frames follow each piece's own shape ---- */
+.feat{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);margin-bottom:clamp(48px,6vw,96px);align-items:stretch}
+.feat .fb{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;text-decoration:none;color:inherit;align-content:start}
+.feat .fp{position:relative;aspect-ratio:4/3;overflow:hidden;background:#c9cbca url(img/plate.webp) 50% 100%/cover no-repeat;display:grid;place-items:end center;padding:6% 0 7%}
+.feat .fp::after{content:"";position:absolute;left:30%;right:30%;bottom:10.4%;height:3.2%;background:radial-gradient(closest-side,rgb(30 22 16/.45),transparent);z-index:0}
+.feat .fn-cutout{--fn-cutout-h:100%;--fn-cutout-shadow:0 0 0 transparent;--fn-light:rgb(255 238 200 / 1);--fn-light-blend:screen;--fn-light-op:.6;height:100%;position:relative;z-index:1}
+.feat .fn-cutout[data-light=hover]{--fn-lp:52%}
+.feat .fp{--fn-cutout-h:100%}
+.feat .fp .fn-cutout{grid-area:1/1;align-self:stretch}
+.feat .fb-t{display:grid;gap:6px;align-content:start}
+.feat .fb-t>b{font:600 clamp(32px,3.6vw,56px)/1.02 var(--d)}
+.feat .pp{font-size:16px}
+.feat .fb-go{font:600 15px var(--b);letter-spacing:.06em;border-bottom:1px solid currentColor;width:fit-content;padding:10px 0;margin-top:8px;min-height:44px;display:inline-flex;align-items:center}
+.feat .fb:hover .fb-go,.feat .fb:focus-visible .fb-go{color:var(--accent)}
+.feat .fq{list-style:none;display:grid;align-content:center;border-top:1px solid var(--w-line)}
+.feat .fq li{border-bottom:1px solid var(--w-line)}
+.feat .fq a{display:grid;grid-template-columns:96px minmax(0,1fr);grid-template-rows:auto auto;column-gap:18px;row-gap:2px;align-items:center;padding:14px 0;text-decoration:none;color:inherit;min-height:88px}
+.feat .fq figure{grid-row:1/3;aspect-ratio:4/3;--fn-radius:0px;background:var(--fn-skel,#c9cbca)}
+.feat .fq b{font:600 clamp(20px,1.6vw,24px)/1.15 var(--d);align-self:end}
+.feat .fq .pp{font-size:15px;align-self:start}
+.feat .fq a:hover b,.feat .fq a:focus-visible b{color:var(--accent)}
+.feat small{font-size:13px;opacity:1}
+@media(max-width:860px){.feat{grid-template-columns:1fr}.feat .fp{aspect-ratio:1/1}}
+.fn-world.cat .wrap>.ctl{margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:8px;grid-auto-flow:dense;column-gap:clamp(12px,1.4vw,22px);row-gap:0}
+.grid li{align-self:start;padding-bottom:clamp(20px,2.4vw,36px)}   /* s.js sets grid-row:span from the measured height: a row-major masonry */
+.grid a{grid-template-rows:none}
+.grid figure.fn-figure{aspect-ratio:var(--fa,1.333)}
+.grid figure.fn-figure>picture img{object-position:var(--op,50% 50%);scale:var(--z,1);transform-origin:var(--to,50% 50%)}
+.grid .lit{background-position:var(--op,50% 50%);-webkit-mask-position:100% 0,var(--op,50% 50%);mask-position:100% 0,var(--op,50% 50%);scale:var(--z,1);transform-origin:var(--to,50% 50%)}
+@media(hover:hover){.grid a:hover .lit,.grid a:focus-visible .lit{-webkit-mask-position:0 0,var(--op,50% 50%);mask-position:0 0,var(--op,50% 50%)}}
+@keyframes tsweep{from{-webkit-mask-position:100% 0,var(--op,50% 50%);mask-position:100% 0,var(--op,50% 50%)}to{-webkit-mask-position:0 0,var(--op,50% 50%);mask-position:0 0,var(--op,50% 50%)}}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid li{padding-bottom:22px}}
+
+/* ---- Drop Leaf: two live photos, one movement. The open photo splits on its centre line and swings away on its outer hinges; the closed photo settles in underneath. ---- */
+.sizes .tg{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:start}
+.sizes .tg .pics{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px;aspect-ratio:auto;overflow:visible;background:none}   /* calm twin: both photos side by side */
+.sizes .pics figure{position:relative;inset:auto;aspect-ratio:4/3;background:color-mix(in oklab,var(--w-ink) 10%,var(--w-bg))}
+.sizes .pics img{object-fit:cover}
+.sizes .pics .dl-r,.sizes .dl-ctl{display:none}
+.sizes .pics .dl-l{order:-1}
+.sizes .spec .s{display:flex;flex-direction:column;gap:6px;margin-bottom:22px}
+.sizes .dl-ctl button{font:600 15px var(--b);min-height:44px;padding:0 20px;border:1px solid var(--w-ink);background:var(--w-bg);color:var(--w-ink);cursor:pointer}
+.sizes .dl-ctl button:hover{background:#fff;color:#1f1b18}
+@media(max-width:860px){.sizes .tg{grid-template-columns:1fr}.sizes .tg .pics{grid-template-columns:1fr}}
+@media(min-width: 0px){@supports(animation-timeline:view()){
+ .sizes .tg .pics{display:block;aspect-ratio:4/3;overflow:hidden;perspective:1600px;background:color-mix(in oklab,var(--w-ink) 10%,var(--w-bg));--dl-tl:view();--dl-r:cover 28% cover 62%}
+ .sizes .pics figure{position:absolute;inset:0;aspect-ratio:auto}
+ .sizes .pics .dl-r{display:block}
+ .sizes .pics .dl-l{clip-path:inset(0 50% 0 0);transform-origin:0 50%;animation:dl-swing-l linear both;animation-timeline:var(--dl-tl);animation-range:var(--dl-r)}
+ .sizes .pics .dl-r{clip-path:inset(0 0 0 50%);transform-origin:100% 50%;animation:dl-swing-r linear both;animation-timeline:var(--dl-tl);animation-range:var(--dl-r)}
+ .sizes .pics .c{animation:dl-settle linear both;animation-timeline:var(--dl-tl);animation-range:var(--dl-r)}
+ @keyframes dl-swing-l{to{transform:rotateY(-88deg);filter:brightness(.62)}}
+ @keyframes dl-swing-r{to{transform:rotateY(88deg);filter:brightness(.62)}}
+ @keyframes dl-settle{from{scale:1.1}to{scale:1}}
+ @keyframes dl-fade-in{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
+ @keyframes dl-fade-out{to{opacity:0;translate:0 -12px}}
+ @keyframes dl-rule{to{width:29.8%}}
+ @keyframes dl-on{from{background:var(--w-ink);color:var(--w-bg)}to{background:var(--w-bg);color:var(--w-ink)}}
+ @keyframes dl-off{from{background:var(--w-bg);color:var(--w-ink)}to{background:var(--w-ink);color:var(--w-bg)}}
+}}
+/* pinned (desktop-size screens): the kit pin carries the scene; the labels, dimensions and ruler follow the same timeline */
+@media(min-width: 0px) and (min-width:861px) and (min-height:640px){@supports(animation-timeline:view()){
+ .sizes .tg .pics{--dl-tl:--fn-pin;--dl-r:contain 18% contain 62%;max-width:calc((100svh - var(--navh) - 250px)*4/3)}
+ .sizes .dl-ctl{display:flex;position:absolute;left:14px;top:14px;z-index:4;gap:0}
+ .sizes .dl-ctl button:first-child{animation:dl-on linear both;animation-timeline:--fn-pin;animation-range:contain 14% contain 20%;animation-fill-mode:both;background:var(--w-ink);color:var(--w-bg)}
+ .sizes .dl-ctl button:last-child{animation:dl-off linear both;animation-timeline:--fn-pin;animation-range:contain 60% contain 66%}
+ .sizes .dl-ctl button:first-child{animation-name:dl-off}
+ .sizes .dl-ctl button:last-child{animation-name:dl-on}
+ .sizes .sw{display:grid}
+ .sizes .sw .s{grid-area:1/1;margin-bottom:22px}
+ .sizes .sw .s.o{animation:dl-fade-out linear both;animation-timeline:--fn-pin;animation-range:contain 22% contain 38%}
+ .sizes .sw .s.c{animation:dl-fade-in linear both;animation-timeline:--fn-pin;animation-range:contain 34% contain 52%}
+ .sizes .rule i{animation:dl-rule linear both;animation-timeline:--fn-pin;animation-range:contain 18% contain 62%}
+ .sizes .dl__stage{display:flex;flex-direction:column;justify-content:center}
+ .sizes .dl__stage .wrap{width:100%}
+ .sizes header{margin-bottom:clamp(14px,2vh,28px)}
+}}
+@media(min-width: 0px) and (max-width:860px),(min-width: 0px) and (max-height:639px){@supports(animation-timeline:view()){
+ .sizes .dl{height:auto;view-timeline:none}.sizes .dl__stage{position:static;height:auto;overflow:visible}
+}}
+@media(max-width:860px){.feat .fq li:nth-child(n+4){display:none}.feat .fq{align-content:start}}

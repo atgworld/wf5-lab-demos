@@ -1,0 +1,16 @@
+/* OWNER DECISION PENDING: Save feature styles (see save.js). Nothing else depends on this file. */
+.sv{position:absolute;top:10px;right:10px;z-index:3;min-height:44px;min-width:44px;padding:0 14px;border:1px solid rgb(31 27 24/.55);border-radius:999px;background:rgb(247 245 241/.9);color:#1f1b18;font:600 13px/1 var(--b);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(6px);transition:background .2s,color .2s}
+.sv:hover{background:#fff}.sv[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.sv[aria-pressed=true] span:first-child::before{content:"\2713\00a0"}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(hover:hover){.grid li:not(:hover):not(:focus-within) .sv[aria-pressed=false]{opacity:0;pointer-events:none}.grid li .sv:focus-visible{opacity:1}}
+@media(max-width:560px){.sv{top:6px;right:6px;padding:0 10px}}
+.tray{position:fixed;z-index:40;left:50%;bottom:max(14px,env(safe-area-inset-bottom));translate:-50% 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;max-width:min(560px,calc(100vw - 24px));padding:8px 8px 8px 20px;border-radius:26px;background:#1d1a17;color:#eeeae2;box-shadow:0 12px 40px rgb(0 0 0/.35)}
+.tray[hidden]{display:none}
+.tray button{font:600 14px/1 var(--b);color:inherit;background:none;border:0;cursor:pointer;min-height:44px;padding:0 14px;border-radius:22px}
+.tray .tr-h{display:flex;gap:10px;align-items:center;padding:0}.tray .tr-h b{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:14px;background:#fff;color:#1d1a17;font-size:14px}
+.tray .tr-c{margin-left:auto;text-decoration:underline;text-underline-offset:4px}
+.tray ol{flex:1 0 100%;display:grid;gap:2px;max-height:40svh;overflow:auto;padding:4px 0 8px;order:3}
+.tray ol[hidden]{display:none}
+.tray li a{display:flex;align-items:center;min-height:44px;color:inherit;font:600 18px var(--d);text-underline-offset:4px}
+.tray li a:hover{text-decoration:underline}
