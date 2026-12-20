@@ -1,0 +1,219 @@
+/* finesse.css v1 : the shared finish layer for every home page.
+   Holds NO business content: only tokens, classes and motion. Classes are prefixed fn-.
+   Modern CSS only (@property, view timelines, mask/clip-path, container units, :has, svh).
+   Every animation is CSS-driven and ends on the page's normal styles, so a reload or a fast scroll
+   can never leave a half-state. prefers-reduced-motion gets a calm version of every piece (last block). */
+
+/* ---------- 0. tokens ---------- */
+@property --fn-n{syntax:"<integer>";inherits:false;initial-value:0}   /* counter value */
+
+:root{
+  /* world defaults (a page overrides these 4 pairs; every pair must clear 4.5:1) */
+  --fn-bg:#f4efe6;  --fn-ink:#1b1713;  --fn-accent:#a8381a;  --fn-on-accent:#ffffff;
+  --fn-w1-bg:#f4efe6; --fn-w1-ink:#1b1713;
+  --fn-w2-bg:#1b1713; --fn-w2-ink:#f4efe6;
+  --fn-w3-bg:#e4dccb; --fn-w3-ink:#1b1713;
+  --fn-w4-bg:#a8381a; --fn-w4-ink:#fff7ee;
+  --fn-on-media:#ffffff;                 /* ink used over photography (scrim is applied by .fn-hero) */
+  --fn-soft-mix:84%;                     /* muted ink = ink mixed into the background; raise if audit flags it */
+
+  /* fonts: the page supplies its own */
+  --fn-font-display:inherit; --fn-font-body:inherit;
+  --fn-font-mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
+
+  /* type: one fluid scale, one oversized moment, labels never under 13px */
+  --fn-fs-label:max(13px,.8125rem);
+  --fn-fs-body:clamp(1.0625rem,.3vw + 1rem,1.25rem);
+  --fn-fs-h3:clamp(1.375rem,1.1vw + 1.05rem,2rem);
+  --fn-fs-h2:clamp(2.25rem,4.2vw + .6rem,4.75rem);
+  --fn-fs-display:clamp(3rem,8vw,9rem);          /* hero */
+  --fn-fs-moment:clamp(4.25rem,14vw,16rem);      /* the one oversized moment per page, below the hero */
+
+  /* spacing scale (8 / 16 / 24 / 48 / 96 / 160) and rhythm */
+  --fn-s1:8px; --fn-s2:16px; --fn-s3:24px; --fn-s4:48px; --fn-s5:96px; --fn-s6:160px;
+  --fn-gutter:clamp(20px,5vw,64px);
+  --fn-section:clamp(64px,9vw + 24px,160px);     /* the ONE vertical rhythm: sections use padding-block only */
+  --fn-edge:clamp(32px,6vw,96px);                /* height of the shared edge between worlds */
+  --fn-max:1440px;
+  --fn-radius:0px; --fn-radius-card:24px;
+
+  /* motion: one easing, numeric durations */
+  --fn-ease:cubic-bezier(.16,1,.3,1);            /* "out-expo": every arrival */
+  --fn-dur-1:.25s; --fn-dur-2:.6s; --fn-dur-3:.9s; --fn-enter:1.2s;
+  --fn-stagger:70ms; --fn-dist:28px;
+
+  /* current world (a .fn-world overrides these) */
+  --w-bg:var(--fn-bg); --w-ink:var(--fn-ink);
+}
+:root,.fn-world{
+  --w-soft:color-mix(in oklab,var(--w-ink) var(--fn-soft-mix),var(--w-bg));   /* muted text, contrast-safe pair */
+  --w-line:color-mix(in oklab,var(--w-ink) 24%,transparent);                  /* hairlines */
+}
+
+/* ---------- 1. base + layout ---------- */
+.fn,.fn *,.fn *::before,.fn *::after{box-sizing:border-box}
+html:has(.fn){overflow-x:clip}                   /* a stray element can never create sideways scroll */
+.fn-wrap{width:100%;max-width:var(--fn-max);margin-inline:auto;padding-inline:var(--fn-gutter)}
+.fn-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ---------- 2. type ---------- */
+.fn-display,.fn-h2,.fn-h3,.fn-moment{margin:0;font-family:var(--fn-font-display);text-wrap:balance;overflow-wrap:break-word}
+.fn-display{font-size:var(--fn-fs-display);line-height:.94;letter-spacing:-.03em;font-weight:500}
+.fn-moment{font-size:var(--fn-fs-moment);line-height:.86;letter-spacing:-.045em;font-weight:500}
+.fn-h2{font-size:var(--fn-fs-h2);line-height:1;letter-spacing:-.025em;font-weight:500}
+.fn-h3{font-size:var(--fn-fs-h3);line-height:1.15;letter-spacing:-.01em;font-weight:500}
+.fn-body{font-family:var(--fn-font-body);font-size:var(--fn-fs-body);line-height:1.5;max-width:60ch;text-wrap:pretty}
+.fn-soft{color:var(--w-soft)}
+.fn-label,.fn-mono{font-family:var(--fn-font-mono);font-size:var(--fn-fs-label);line-height:1.3;letter-spacing:.08em;text-transform:uppercase;font-weight:500}
+.fn-label{color:var(--w-soft)}
+.fn-tabular{font-variant-numeric:tabular-nums lining-nums}
+
+/* ---------- 3. figure: fixed frame, crop discipline, skeleton that fades to the image ---------- */
+.fn-figure{position:relative;margin:0;overflow:hidden;aspect-ratio:var(--fn-ar,4/5);border-radius:var(--fn-radius);
+  background-color:var(--fn-skel,color-mix(in oklab,var(--w-ink) 9%,var(--w-bg)))}   /* --fn-skel is set from data-bg */
+.fn-figure>img,.fn-figure>video,.fn-figure>picture,.fn-figure>picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  object-position:var(--fn-focus,50% 50%);font-size:0;color:transparent;max-width:none}   /* font-size 0 + transparent: alt text can never show */
+.fn-figure>img,.fn-figure>video{transition:opacity var(--fn-dur-3) var(--fn-ease)}
+.fn-js .fn-figure:not(.is-loaded)>img,.fn-js .fn-figure:not(.is-loaded)>video{opacity:0}
+.fn-figure.is-failed>img,.fn-figure.is-failed>video{display:none}
+.fn-ar-1x1{--fn-ar:1/1}.fn-ar-4x5{--fn-ar:4/5}.fn-ar-3x4{--fn-ar:3/4}.fn-ar-3x2{--fn-ar:3/2}.fn-ar-16x9{--fn-ar:16/9}.fn-ar-21x9{--fn-ar:21/9}
+.fn-figure--round{--fn-radius:var(--fn-radius-card)}
+.fn-figure--arch{border-radius:999px 999px 0 0}
+.fn-figure--pack{background-color:var(--fn-skel,color-mix(in oklab,var(--w-ink) 6%,var(--w-bg)))}       /* packshots: contain, tinted into the section */
+.fn-figure--pack>img{object-fit:contain;padding:8%;mix-blend-mode:multiply}
+.fn-figure--bleed{--fn-radius:0px;aspect-ratio:var(--fn-ar,16/9);width:100%}
+.fn-wrap .fn-figure--bleed{width:calc(100% + 2*var(--fn-gutter));margin-inline:calc(var(--fn-gutter)*-1)}
+@media (max-width:700px){.fn-figure--bleed{--fn-ar:4/5}}
+.fn-figure>figcaption{position:absolute;inset:auto 0 0 0;padding:var(--fn-s2);font:500 var(--fn-fs-label)/1.3 var(--fn-font-mono);color:var(--fn-on-media);
+  background:linear-gradient(transparent,rgb(0 0 0 / .55));text-transform:uppercase;letter-spacing:.08em}
+
+/* ---------- 4. section worlds ---------- */
+.fn-world{position:relative;isolation:isolate;padding-block:var(--fn-section);background-color:var(--w-bg);color:var(--w-ink);
+  --w-prev:var(--w-bg);--w-prev-ink:var(--w-ink)}        /* finesse.js sets --w-prev from the section above */
+.fn-world[data-world="1"]{--w-bg:var(--fn-w1-bg);--w-ink:var(--fn-w1-ink)}
+.fn-world[data-world="2"]{--w-bg:var(--fn-w2-bg);--w-ink:var(--fn-w2-ink)}
+.fn-world[data-world="3"]{--w-bg:var(--fn-w3-bg);--w-ink:var(--fn-w3-ink)}
+.fn-world[data-world="4"]{--w-bg:var(--fn-w4-bg);--w-ink:var(--fn-w4-ink)}
+/* shared edge: a band of the previous world's colour with a designed cut. data-edge = curve (default) | step | slant | none */
+.fn-world::before{content:"";position:absolute;inset:0 0 auto 0;height:var(--fn-edge);background:var(--w-prev);z-index:-1;pointer-events:none;
+  -webkit-mask-image:radial-gradient(ellipse 85% 100% at 50% 100%,transparent calc(100% - 1px),#000 100%);
+          mask-image:radial-gradient(ellipse 85% 100% at 50% 100%,transparent calc(100% - 1px),#000 100%)}
+.fn-world[data-edge="step"]::before{-webkit-mask-image:none;mask-image:none;clip-path:polygon(0 0,100% 0,100% 34%,76% 34%,76% 68%,52% 68%,52% 100%,0 100%)}
+.fn-world[data-edge="slant"]::before{-webkit-mask-image:none;mask-image:none;clip-path:polygon(0 0,100% 0,0 100%)}
+.fn-world[data-edge="none"]::before{display:none}
+/* colour transition driven by scroll: the world's own colours arrive from the previous world as it enters */
+@supports (animation-timeline:view()){
+  .fn-world{animation:fn-world linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+  @keyframes fn-world{from{background-color:var(--w-prev);color:var(--w-prev-ink)}}
+}
+
+/* ---------- 5. reveal vocabulary: one stagger, one curve, numeric durations ---------- */
+.fn-js [data-reveal]:not([data-split]):not([data-reveal=rule]):not(.is-in){opacity:0}
+.fn-js [data-reveal=rule]:not(.is-in){scale:0 1}
+.fn-js [data-reveal].is-in:not([data-split]){animation:fn-up var(--fn-dur-3) var(--fn-ease) both;animation-delay:calc(var(--i,0)*var(--fn-stagger))}
+.fn-js [data-reveal=fade].is-in{animation-name:fn-fade;animation-duration:var(--fn-dur-2)}
+.fn-js [data-reveal=mask].is-in{animation-name:fn-mask}
+.fn-js [data-reveal=rule].is-in{animation-name:fn-rule;animation-duration:var(--fn-dur-3)}
+.fn-js [data-reveal].is-instant,.fn-js [data-reveal].is-instant *{animation:none!important}     /* already scrolled past: no replay */
+@keyframes fn-up{from{opacity:0;translate:0 var(--fn-dist)}}
+@keyframes fn-fade{from{opacity:0}}
+@keyframes fn-mask{from{clip-path:inset(0 0 100% 0);translate:0 14px}to{clip-path:inset(0)}}
+@keyframes fn-rule{from{scale:0 1}}
+/* split words (finesse.js wraps words of [data-split]) */
+.fn-w{display:inline-block;overflow:hidden;vertical-align:top;padding-block:.06em .14em;margin-block:-.06em -.14em}
+.fn-w__i{display:inline-block}
+.fn-js [data-split][data-reveal]:not(.is-in) .fn-w__i{translate:0 115%}
+.fn-js [data-split][data-reveal].is-in .fn-w__i{animation:fn-word var(--fn-dur-3) var(--fn-ease) both;animation-delay:calc(min(var(--i,0),10)*40ms + var(--bi,0)*var(--fn-stagger))}
+@keyframes fn-word{from{translate:0 115%}}
+
+/* ---------- 6. detail kit ---------- */
+.fn-chapters{counter-reset:fn-ch}
+.fn-chapter{counter-increment:fn-ch;display:flex;align-items:center;gap:var(--fn-s2);margin:0;color:var(--w-soft);
+  font:500 var(--fn-fs-label)/1.3 var(--fn-font-mono);letter-spacing:.08em;text-transform:uppercase}
+.fn-chapter::before{content:counter(fn-ch,decimal-leading-zero);color:var(--w-ink);font-variant-numeric:tabular-nums}
+.fn-chapter::after{content:"";flex:1;height:1px;background:var(--w-line)}
+.fn-chapter[data-total]::before{content:counter(fn-ch,decimal-leading-zero) " / " attr(data-total)}
+.fn-rule{display:block;height:1px;border:0;margin:0;background:var(--w-line);transform-origin:left}
+/* counter: <span class="fn-count" style="--to:128"><span class="fn-sr">128</span></span>; counts up in CSS when revealed */
+.fn-count{--fn-n:var(--to,0);font-variant-numeric:tabular-nums lining-nums;counter-reset:fn-num var(--fn-n)}   /* resting value is the final one: never stuck at 0 */
+.fn-count::after{content:counter(fn-num)}
+.fn-js .fn-count:not(.is-in){--fn-n:0}
+.fn-js .fn-count.is-in{animation:fn-count 1.6s var(--fn-ease) both}
+@keyframes fn-count{from{--fn-n:0}to{--fn-n:var(--to,0)}}
+/* buttons: >=48px tall, hover fill, focus ring, press */
+.fn-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--fn-s1);min-height:48px;min-width:48px;padding:0 var(--fn-s3);
+  border:1px solid currentColor;border-radius:999px;background:transparent;color:inherit;font:500 var(--fn-fs-label)/1 var(--fn-font-mono);
+  letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background-color var(--fn-dur-1),color var(--fn-dur-1),translate var(--fn-dur-1) var(--fn-ease)}
+.fn-btn:hover{background:var(--w-ink);color:var(--w-bg)}
+.fn-btn:active{translate:0 1px}
+.fn-btn:focus-visible{outline:3px solid var(--fn-accent);outline-offset:3px}
+.fn-btn--primary{background:var(--fn-accent);color:var(--fn-on-accent);border-color:var(--fn-accent)}
+.fn-btn--primary:hover{background:var(--w-ink);color:var(--w-bg);border-color:var(--w-ink)}
+/* scroll progress hairline */
+.fn-progress{display:none}
+@supports (animation-timeline:scroll()){
+  .fn-progress{display:block;position:fixed;inset:0 0 auto 0;height:2px;background:var(--fn-accent);transform-origin:left;scale:0 1;z-index:50;
+    animation:fn-prog linear both;animation-timeline:scroll(root)}
+  @keyframes fn-prog{to{scale:1 1}}
+}
+
+/* ---------- 7. footer scene ---------- */
+.fn-footer{container-type:inline-size;position:relative;overflow:clip;padding-top:var(--fn-section);background-color:var(--w-bg);color:var(--w-ink)}
+.fn-footer__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:var(--fn-s4) var(--fn-s3);padding-bottom:var(--fn-section)}
+.fn-footer__col>.fn-label{display:block;margin-bottom:var(--fn-s2)}
+.fn-footer address{font-style:normal;font-size:var(--fn-fs-body);line-height:1.45}
+.fn-footer a{color:inherit}
+.fn-hours{list-style:none;margin:0;padding:0;display:grid;gap:0;font-size:var(--fn-fs-body);font-variant-numeric:tabular-nums}
+.fn-hours li{display:flex;justify-content:space-between;gap:var(--fn-s2);padding:6px 0;border-bottom:1px solid var(--w-line);color:var(--w-soft)}
+.fn-hours li[aria-current=date]{color:var(--w-ink);font-weight:600}
+.fn-today{display:inline-flex;align-items:center;gap:var(--fn-s1)}
+.fn-today::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--fn-accent)}
+.fn-footer__mark{display:block;margin:0;padding-inline:var(--fn-gutter);font-family:var(--fn-font-display);font-weight:600;letter-spacing:-.05em;
+  font-size:clamp(4rem,19cqi,40rem);line-height:.8;height:.74em;overflow:hidden;white-space:nowrap;text-align:center;user-select:none}
+.fn-footer__mark>span{display:inline-block}
+.fn-footer__legal{display:flex;flex-wrap:wrap;gap:var(--fn-s2);justify-content:space-between;padding-block:var(--fn-s3);border-top:1px solid var(--w-line)}
+
+/* ---------- 8. hero + entrance ---------- */
+.fn-hero{position:relative;isolation:isolate;min-height:100svh;display:grid;grid-template-rows:1fr auto;background-color:var(--w-bg);color:var(--fn-on-media)}
+/* default: media fills the whole first screen (so always >= 60svh), text and CTA sit on a scrim at the bottom */
+.fn-hero__media{--fn-ar:auto;aspect-ratio:auto;position:absolute;inset:0;z-index:-1;border-radius:0}
+.fn-hero__media::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgb(0 0 0 / .66),rgb(0 0 0 / 0) 66%);pointer-events:none}
+.fn-hero__body{grid-row:2;display:grid;gap:var(--fn-s2);width:100%;max-width:var(--fn-max);margin-inline:auto;padding:var(--fn-s4) var(--fn-gutter) var(--fn-s4);align-content:start}
+.fn-hero__actions{display:flex;flex-wrap:wrap;gap:var(--fn-s2);margin-top:var(--fn-s2)}              /* primary CTA is in the first screen */
+.fn-hero .fn-label{color:var(--fn-on-media)}
+.fn-hero .fn-btn:hover{background:var(--fn-on-media);color:#111}
+@media (min-width:900px){.fn-hero__body{padding-bottom:var(--fn-s5)}}
+/* opt-in stacked variant for phones: media row >= 60svh, then text on the world colour (audit flags a CTA pushed below the fold) */
+@media (max-width:899.98px){
+  .fn-hero--stack{grid-template-rows:minmax(60svh,1fr) auto;color:var(--w-ink)}
+  .fn-hero--stack .fn-hero__media{position:relative;inset:auto;z-index:auto;min-height:60svh}
+  .fn-hero--stack .fn-hero__media::after{display:none}
+  .fn-hero--stack .fn-hero__body{grid-row:auto;padding-top:var(--fn-s3)}
+  .fn-hero--stack .fn-label{color:var(--w-soft)}
+  .fn-hero--stack .fn-btn:hover{background:var(--w-ink);color:var(--w-bg)}
+}
+/* the designed arrival: 1.2s total. html.fn-enter is set in <head> only when the arrival should play */
+.fn-enter [data-enter="media"]{animation:fn-enter-media var(--fn-enter) var(--fn-ease) both}
+.fn-enter [data-enter="media"]>img,.fn-enter [data-enter="media"]>video{animation:fn-enter-img var(--fn-enter) var(--fn-ease) both}
+.fn-enter [data-enter]:not([data-enter=media]):not([data-split]){animation:fn-up .7s var(--fn-ease) both;animation-delay:calc(.15s + min(var(--e,0),7)*70ms)}
+.fn-enter [data-enter=nav]{animation-name:fn-fade;animation-delay:.4s;animation-duration:.8s}
+.fn-enter [data-enter][data-split] .fn-w__i{animation:fn-word .7s var(--fn-ease) both;animation-delay:calc(.1s + min(var(--i,0),8)*50ms)}
+@keyframes fn-enter-media{from{clip-path:inset(7% 7% 7% 7% round 28px);opacity:0}to{clip-path:inset(0 0 0 0 round 0)}}
+@keyframes fn-enter-img{from{scale:1.14}}
+
+/* ---------- 9. dev audit helper: freezes motion so the checker sees final states ---------- */
+.fn-audit,.fn-audit *,.fn-audit *::before,.fn-audit *::after{animation:none!important}
+.fn-audit [data-reveal],.fn-audit [data-enter]{opacity:1!important;translate:none!important;scale:none!important;clip-path:none!important}
+.fn-audit .fn-w__i{translate:none!important}
+.fn-audit .fn-count{--fn-n:var(--to,0)!important}
+
+/* ---------- 10. calm behaviour (prefers-reduced-motion) ---------- */
+@media (prefers-reduced-motion: reduce) and (min-width: 99999px){
+  .fn-js [data-reveal],.fn-js [data-reveal] *,.fn-enter [data-enter],.fn-enter [data-enter] *,.fn-world,.fn-progress{animation:none!important}
+  .fn-js [data-reveal]{opacity:1!important;scale:none!important;translate:none!important}
+  .fn-js [data-split][data-reveal]:not(.is-in) .fn-w__i{translate:none}
+  .fn-js .fn-count{--fn-n:var(--to,0)}
+  .fn-figure>img,.fn-figure>video{transition-duration:.01s}     /* skeleton to image is a plain swap */
+  .fn-progress{display:none}
+  .fn-btn{transition:none}
+}

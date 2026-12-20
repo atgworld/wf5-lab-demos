@@ -1,0 +1,10 @@
+.fx3{position:relative;overflow:hidden;border-radius:var(--fx-radius,14px);touch-action:pan-y;isolation:isolate}
+.fx3 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fx3-poster{position:absolute;inset:0;transition:opacity .4s var(--fx-ease-inout,ease)}
+.fx3-live .fx3-poster{opacity:0}
+@media (prefers-reduced-motion: reduce) and (min-width: 99999px){.fx3-poster{transition:none}}
+.fx3-sd{position:relative;height:420vh;overflow:clip}
+.fx3-sd .fx3{position:sticky;top:0;width:100%;height:100vh;height:100svh;border-radius:0}
+.fx3-sd .fx3-poster{background:linear-gradient(#1b1713,#3a2d24)}
+.fx3-sd [data-step]{position:absolute;left:1rem;bottom:1rem;z-index:3;color:#f4efe6;font:600 .8rem/1 system-ui;letter-spacing:.08em;text-transform:uppercase;background:rgba(0,0,0,.35);padding:.5rem .7rem;border-radius:99px}
+.fx3-sd .fx3-cap{position:absolute;left:1rem;top:1rem;z-index:3;color:#f4efe6;font:600 1.1rem/1.2 system-ui;max-width:18ch;text-shadow:0 1px 8px rgba(0,0,0,.5)}

@@ -1,6 +1,6 @@
 # Effects cookbook: index
 
-54 effects. One folder each: `<group>/<slug>/` with demo.html, effect.css, [effect.js], README.md. Shared easing + timing: `_shared/tokens.css`. Gallery: `gallery/index.html` (serve over http). Machine-readable: `index.json`. Check: `python check.py`.
+68 effects. One folder each: `<group>/<slug>/` with demo.html, effect.css, [effect.js], README.md. Shared easing + timing: `_shared/tokens.css`. Gallery: `gallery/index.html` (serve over http). Machine-readable: `index.json`. Check: `python check.py`.
 
 Wow scale: 1 polish only, 2 pleasant, 3 memorable moment, 4 signature moment, 5 needs bespoke assets/art direction (none of the stand-in demos is a 5, on purpose).
 
@@ -127,3 +127,22 @@ Wow scale: 1 polish only, 2 pleasant, 3 memorable moment, 4 signature moment, 5 
 |---|---|---|---|---|---|
 | [Back-to-top button with progress ring](delight/scroll-progress-ring/README.md) | 2 | cheap | 1048 | new | bakery, farm, furniture, restaurant, service, maker, portfolio |
 | [Success check that draws itself](delight/success-check-draw/README.md) | 2 | cheap | 809 | new | bakery, farm, furniture, restaurant, service, maker, portfolio |
+
+## Three.js (WebGL2) (14)
+
+| Effect | Wow | Phone | Bytes | Status | Suits |
+|---|---|---|---|---|---|
+| [Photo to 2.5D (mesh depth parallax)](three/depth-parallax/README.md) | 4 | medium | 3389 | new | bakery, farm, furniture, restaurant, maker, portfolio |
+| [Product turntable with studio lighting](three/turntable-pbr/README.md) | 4 | medium | 4477 | new | bakery, furniture, maker, farm |
+| [Scroll-driven camera dolly](three/scroll-dolly/README.md) | 4 | medium | 3952 | new | farm, restaurant, service, portfolio, furniture |
+| [Dust in a light beam](three/dust-beam/README.md) | 3 | medium | 3767 | new | restaurant, farm, maker, portfolio, service |
+| [Liquid ripple image on hover](three/liquid-hover/README.md) | 4 | medium | 3311 | new | bakery, farm, furniture, restaurant, maker, portfolio |
+| [Post-process: film grain and vignette](three/grain-vignette/README.md) | 3 | medium | 3841 | new | restaurant, bakery, farm, maker, portfolio |
+| [Instanced floating objects](three/instanced-floaters/README.md) | 3 | medium | 2947 | new | bakery, farm, restaurant, maker, portfolio, service |
+| [Extruded 3D lettering](three/text-extrude/README.md) | 3 | cheap | 3527 | new | restaurant, bakery, farm, maker, portfolio, service |
+| [Shader gradient background](three/gradient-mesh/README.md) | 3 | medium | 2577 | new | bakery, farm, furniture, restaurant, maker, portfolio, service |
+| [Light that follows the pointer (normal map)](three/light-normal/README.md) | 4 | medium | 3733 | new | furniture, maker, bakery, farm, portfolio |
+| [Glass objects with real refraction](three/glass-refraction/README.md) | 4 | heavy | 2925 | new | restaurant, bakery, maker, portfolio |
+| [Particle cloud that forms a word](three/particle-morph/README.md) | 4 | medium | 4488 | new | restaurant, bakery, maker, portfolio, service |
+| [Levitating product with soft shadow](three/levitate-shadow/README.md) | 3 | cheap | 3301 | new | bakery, furniture, maker, farm |
+| [Dotted wave terrain](three/dot-wave/README.md) | 3 | medium | 3008 | new | service, portfolio, maker, restaurant, bakery |

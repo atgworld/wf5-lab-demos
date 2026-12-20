@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home - Rockledge Farm Woodworks</title>
+<meta name="description" content="Rockledge Farm is family owned Vermont farm which has been crafting exquisite custom furniture from the finest native wood for generations.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#16120e">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/base.avif" type="image/avif" fetchpriority="high">
+<script src="finesse.js"></script>
+<link rel="stylesheet" href="finesse.css">
+<style>
+@font-face{font-family: 'Literata'; font-style: normal; font-weight: 500 700; font-display: swap; src: url(fonts/literata.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family: 'Public Sans'; font-style: normal; font-weight: 400 600; font-display: swap; src: url(fonts/publicsans.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+*{margin:0}
+:root{
+  /* palette read from the live site: blurb green #27371B, logo red and green, white photo grounds */
+  --paper:#f5f0e5;--sand:#e8e0cd;--ink:#1f1a12;--deep:#16120e;--deep2:#221c15;--ondeep:#f0e8d6;
+  --green:#27371B;--green2:#314725;--red:#98182f;--amber:#ffb36b;--boxwood:#e2bd55;
+  --ease:linear(0,.228,.414,.564,.684,.777,.847,.9,.938,.963,.98,.99,.996,.999,1,1,1);
+  --pad:clamp(1.15rem,5vw,4.5rem);--op:50% 34%;--navh:3.6rem;
+  --serif:'Literata',Georgia,'Times New Roman',serif;--sans:'Public Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  /* finesse kit tokens: four colour worlds from the farm's own palette; one small radius (cut wood, not pills) */
+  --fn-bg:var(--paper);--fn-ink:var(--ink);--fn-accent:var(--red);--fn-on-accent:#fff;
+  --fn-w1-bg:#f5f0e5;--fn-w1-ink:#1f1a12;
+  --fn-w2-bg:#16120e;--fn-w2-ink:#f0e8d6;
+  --fn-w3-bg:#e8e0cd;--fn-w3-ink:#1f1a12;
+  --fn-w4-bg:#27371B;--fn-w4-ink:#f4efe1;
+  --fn-font-display:var(--serif);--fn-font-body:var(--sans);--fn-font-mono:var(--sans);
+  --fn-radius-card:3px;--fn-soft-mix:78%;
+  scrollbar-color:#6b5a3f var(--deep);
+}
+@media(max-width:700px){:root{--op:30% 0%}}
+html{scroll-padding-top:var(--navh);-webkit-text-size-adjust:100%;background:var(--deep);overscroll-behavior-y:none}
+body{font:400 1.0625rem/1.6 var(--sans);color:var(--ink);background:var(--deep);overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.1;letter-spacing:-.012em;text-wrap:balance}
+h3{font-size:1.02rem;line-height:1.25;letter-spacing:0}
+p{max-width:40rem}img{display:block;max-width:100%}a{color:inherit}
+::selection{background:var(--red);color:#fff}
+:focus-visible{outline:3px solid var(--w-ink,#1f1a12);outline-offset:3px}
+nav.site :focus-visible,.run :focus-visible{outline-color:var(--amber)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.fn-progress{z-index:70}
+nav.site a{min-height:44px;display:flex;align-items:center}
+@media(min-width:960px){nav.site ul a{padding-inline:.35rem;margin-inline:-.35rem}}
+.fn-label{font-weight:600;letter-spacing:.14em}
+.fn-chapter{font-weight:600;letter-spacing:.14em}
+
+/* ---------- nav ---------- */
+nav.site{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;gap:1rem;min-height:var(--navh);padding:.45rem var(--pad);background:rgba(22,18,14,.88);backdrop-filter:blur(10px);color:var(--ondeep)}
+.brand{display:block;background:var(--paper);border-radius:999px;padding:2px 12px;line-height:0}.brand img{height:2.35rem;width:auto}
+nav.site ul{list-style:none;padding:0;display:flex;gap:.2rem 1.35rem;align-items:center}
+nav.site .links{margin-left:auto}
+nav.site a{text-decoration:none;font-size:.9rem;font-weight:500;display:block;padding:.35rem 0}
+nav.site a:hover{text-decoration:underline;text-underline-offset:.3em}
+nav.site .sub{display:none}
+nav.site .cart{display:grid;place-items:center;width:2.75rem;height:2.75rem}
+nav.site .cart svg{width:1.35rem;height:1.35rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.navbtn{display:none;margin-left:auto;background:none;border:1px solid #f0e8d655;color:inherit;font:500 .95rem var(--sans);padding:.5rem 1rem;min-height:44px;border-radius:2px}
+@media(min-width:960px){
+  nav.site li{position:relative}
+  nav.site .has>a::after{content:"";display:inline-block;margin-left:.45em;width:.38em;height:.38em;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-.15em) rotate(45deg)}
+  nav.site .has:hover>.sub,nav.site .has:focus-within>.sub{display:block}
+  nav.site .sub{position:absolute;top:100%;left:-1rem;min-width:15rem;padding:.6rem 1rem;background:var(--deep);box-shadow:0 14px 30px #0008}
+  nav.site .sub a{padding:.45rem 0}
+}
+@media(max-width:959px){
+  .navbtn{display:block}nav.site .cart{margin-left:.2rem}
+  .js nav.site .links{display:none;position:absolute;top:100%;left:0;right:0;max-height:calc(100svh - var(--navh));overflow:auto;background:var(--deep);padding:.4rem var(--pad) 1.2rem;flex-direction:column;align-items:stretch;gap:0}
+  .js nav.site.open .links{display:flex}
+  nav.site .links a{font-size:1.05rem;padding:.7rem 0;min-height:44px}
+  nav.site .sub{display:block;padding-left:1rem;border-left:1px solid #f0e8d633;margin-bottom:.4rem}nav.site .sub a{font-size:.97rem;padding:.5rem 0;opacity:.85}
+  .nojs nav.site .links{flex-wrap:wrap}
+}
+
+/* ---------- hero: the walnut slab, lit by a beam masked to the wood ---------- */
+.run{position:relative;background:var(--deep);color:var(--ondeep)}
+.stage{position:relative;display:grid}
+.art{position:relative;height:min(86svh,820px);min-height:520px;overflow:hidden;background:#17120e;container-type:size}
+.art picture,.art img{position:absolute;inset:0;width:100%;height:100%}
+.art img{object-fit:cover;object-position:var(--op)}
+.art::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:4;background:linear-gradient(180deg,rgba(14,10,7,.55),rgba(14,10,7,0) 24%,rgba(14,10,7,0) 34%,rgba(14,10,7,.9) 88%)}
+.lit,.shade,.beam{display:none}
+.c1{position:absolute;z-index:5;left:var(--pad);right:var(--pad);bottom:clamp(2.2rem,7svh,4rem)}
+.c1 h1{font-size:clamp(2.45rem,7vw,5.6rem);line-height:1;color:#fff;max-width:13ch}
+.c1 .sub{margin-top:1rem;max-width:34rem;font-size:clamp(1.02rem,2vw,1.28rem);line-height:1.45;color:#f0e8d6ee}
+.cue{display:none}
+.c2{padding:clamp(2.4rem,7vw,5rem) var(--pad) clamp(2.8rem,8vw,5.5rem);background:var(--deep)}
+.c2 p{font:500 clamp(1.25rem,2.9vw,2rem)/1.38 var(--serif);max-width:44rem;margin:0 auto;color:var(--ondeep);text-wrap:pretty}
+.c2 p::before{content:"\201C";display:block;font-size:3.2em;line-height:.6;color:var(--amber);margin-bottom:.15em}
+
+@media(min-width: 0px){@supports(animation-timeline:scroll()){
+  .run{height:calc(100svh + 210svh)}
+  .stage{position:sticky;top:0;height:100svh;overflow:clip;display:block}
+  .art{position:absolute;inset:0;height:auto;min-height:0}
+  .art::after{background:linear-gradient(180deg,rgba(14,10,7,.55),rgba(14,10,7,0) 24%,rgba(14,10,7,0) 30%,rgba(14,10,7,.92) 100%)}
+  .shade{display:block;position:absolute;inset:0;z-index:1;background:#0d0906;pointer-events:none;animation:shade linear both;animation-timeline:scroll(root);animation-range:0 130svh}
+  .lit{display:block;position:absolute;inset:0;z-index:2;-webkit-mask-image:url(img/slab.avif);mask-image:url(img/slab.avif);mask-size:cover;mask-position:var(--op);mask-repeat:no-repeat}
+  .beam{display:block;position:absolute;top:0;bottom:0;left:0;width:46cqw;overflow:hidden;transform:skewX(-16deg);translate:-34cqw 0;isolation:isolate;mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);animation:sweep linear both;animation-timeline:scroll(root);animation-range:0 125svh}
+  .beam .in{position:absolute;top:0;left:0;width:100cqw;height:100%;translate:34cqw 0;transform:skewX(16deg);animation:sweepin linear both;animation-timeline:scroll(root);animation-range:0 125svh}
+  .beam .in::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(255,170,80,0),rgba(255,176,96,.34) 50%,rgba(255,170,80,0));mix-blend-mode:screen}
+  .beam .in picture,.beam .in img{position:static;display:block;width:100cqw;height:100cqh;object-fit:cover;object-position:var(--op);filter:brightness(1.5) contrast(1.12) saturate(1.2) sepia(.15)}
+  .c1{animation:out linear both;animation-timeline:scroll(root);animation-range:70svh 115svh}
+  .c2{position:absolute;z-index:6;left:0;right:0;bottom:0;background:none;padding-bottom:clamp(2.2rem,7svh,4rem);opacity:0;animation:in linear both;animation-timeline:scroll(root);animation-range:135svh 190svh}
+  .c2 p{margin:0 0 0 0;max-width:40rem}.c2{padding-left:var(--pad);padding-right:var(--pad)}
+  .cue{display:block;position:absolute;z-index:6;left:50%;top:calc(var(--navh) + 1rem);translate:-50% 0;font-size:.8125rem;letter-spacing:.2em;text-transform:uppercase;color:#f0e8d6cc;animation:cue linear both;animation-timeline:scroll(root);animation-range:0 25svh}
+  @keyframes sweep{to{translate:132cqw 0}}@keyframes sweepin{to{translate:-132cqw 0}}
+  @keyframes shade{from{opacity:.66}to{opacity:.03}}
+  @keyframes out{to{opacity:0;translate:0 -2.5rem}}
+  @keyframes in{from{opacity:0;translate:0 1.4rem}to{opacity:1;translate:0 0}}
+  @keyframes cue{to{opacity:0}}
+}}
+
+
+
+/* ---------- hero additions ---------- */
+.c1 .acts{margin-top:1.5rem}
+.c1 .fn-btn{font-size:.9375rem;--w-ink:#fff;--w-bg:#16120e;border-radius:2px;border-color:var(--red);min-height:48px}
+.c1 .fn-btn:hover{background:#fff;color:#16120e;border-color:#fff}
+
+/* ---------- 01 about: lead sentence large, photos in one frame family ---------- */
+.intro .grid{display:grid;gap:2.4rem;align-items:start}
+@media(min-width:900px){.intro .grid{grid-template-columns:7fr 5fr;gap:4.5rem}}
+.intro .fn-chapter{margin-bottom:var(--fn-s4)}
+.intro .lead{font:500 clamp(1.45rem,2.7vw,2.35rem)/1.28 var(--serif);letter-spacing:-.01em;max-width:30ch;text-wrap:pretty}
+.intro p{margin-top:1.2rem;font-size:clamp(1.0625rem,.3vw + 1rem,1.2rem);max-width:38rem}
+.intro .lead+p{margin-top:2rem}
+.intro p a,.rv-link{text-decoration-thickness:1px;text-underline-offset:.22em}
+.intro .woods{--fn-ar:4/3}
+.intro .woods img{object-fit:contain;padding:4%}
+.strip{display:grid;gap:.9rem;margin-top:clamp(2.6rem,7vw,5rem);grid-template-columns:1fr 1fr}
+.strip .big{grid-column:1/-1;--fn-ar:3/2}.strip .sm{--fn-ar:1/1}
+@media(min-width:800px){.strip{grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;height:min(46vw,34rem)}.strip .big{grid-column:1;grid-row:1/3;aspect-ratio:auto}.strip .sm{aspect-ratio:auto}}
+
+/* ---------- 02 the woods: the one oversized moment ---------- */
+.woods-sec .fn-chapter{margin-bottom:var(--fn-s4)}
+.wl{list-style:none;padding:0}
+.wl li{display:flex;align-items:baseline;gap:clamp(.8rem,2vw,2rem);padding:.04em 0 .1em;border-top:1px solid var(--w-line)}
+.wl li:last-child{border-bottom:1px solid var(--w-line)}
+.wl .n{flex:none;width:2.2rem;font:600 .8125rem var(--sans);letter-spacing:.12em;color:var(--w-soft);font-variant-numeric:tabular-nums}
+.wl .w{font:500 clamp(2.7rem,10.6vw,9.6rem)/1.02 var(--serif);letter-spacing:-.035em;white-space:nowrap}
+@supports(animation-timeline:view()){@media(min-width: 0px){
+  .wl .w{animation:lit linear both;animation-timeline:view();animation-range:cover 8% cover 46%}
+  @keyframes lit{from{color:color-mix(in oklab,var(--w-ink) 34%,var(--w-bg))}to{color:var(--w-ink)}}
+}}
+
+/* ---------- 03 shop: the folding rule ---------- */
+.shop h2 a{text-decoration:none}.shop h2 a:hover{text-decoration:underline;text-underline-offset:.15em;text-decoration-thickness:2px}
+.shop .fn-chapter{margin-bottom:var(--fn-s3)}
+.rulebar{display:flex;flex-wrap:wrap;gap:.3rem 1.5rem;align-items:baseline;justify-content:space-between;margin:2.2rem 0 .8rem}
+.rulebar label{font:600 .8125rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--w-soft)}
+.rulebar output{font:600 clamp(2.4rem,6vw,4.2rem)/1 var(--serif);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.rulebar .n{font:500 1rem var(--sans);color:var(--w-soft);font-variant-numeric:tabular-nums;flex-basis:100%}
+@media(min-width:700px){.rulebar .n{flex-basis:auto;margin-left:auto}}
+.rulewrap{--tw:8px;position:relative;height:7.6rem;margin:.4rem 0 clamp(2.2rem,5vw,3.4rem);touch-action:pan-y}
+.face{position:absolute;inset:.9rem 0 1.3rem;border-radius:3px;background:linear-gradient(180deg,#ecc962,#dcb347 55%,#cfa23a);box-shadow:inset 0 1px 0 #fff6,inset 0 -2px 0 #0002,0 8px 18px -8px #3a2a0a99;overflow:hidden}
+.face::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 6px,#8a6a1c10 6px 7px)}
+.hinges{position:absolute;inset:0 calc(var(--tw)/2);background:repeating-linear-gradient(90deg,transparent 0 calc(12.5% - 2px),#3b2c0f55 calc(12.5% - 2px) 12.5%),radial-gradient(circle at calc(100% - 7px) 78%,#6b5320 0 2.6px,#fff5 3px 3.6px,transparent 4px) 0 0/12.5% 100% repeat-x,radial-gradient(circle at calc(100% - 7px) 94%,#6b5320 0 2.6px,#fff5 3px 3.6px,transparent 4px) 0 0/12.5% 100% repeat-x}
+.ticks{position:absolute;left:calc(var(--tw)/2);right:calc(var(--tw)/2);top:0;height:30%;background:repeating-linear-gradient(90deg,#2a1f0c 0 1px,transparent 1px 2.5%)}
+.ticks::after{content:"";position:absolute;right:-1px;top:0;bottom:0;width:1px;background:#2a1f0c}
+.ticks.maj{height:50%;background:repeating-linear-gradient(90deg,#2a1f0c 0 2px,transparent 2px 12.5%)}.ticks.maj::after{width:2px;right:-2px}
+@media(max-width:599px){.num.alt{display:none}}
+.num.e0{translate:-.2rem 0}.num.e1{translate:calc(-100% + .2rem) 0}
+.num:first-of-type{translate:0 0}.num{position:absolute;top:50%;translate:-50% 0;left:calc(var(--tw)/2 + var(--p)*1% - var(--p)*var(--tw)/100);font:600 .8125rem var(--sans);color:#2a1f0c;font-variant-numeric:tabular-nums}
+.shut{position:absolute;inset:0;background:rgba(232,224,205,.52);left:calc(var(--tw)/2 + var(--v,57.5)*1% - var(--v,57.5)*var(--tw)/100);transition:left .25s var(--ease)}
+.pin{position:absolute;bottom:.55rem;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#e8e0cd;border:2px solid #2a1f0c;left:calc(var(--tw)/2 + var(--p)*1% - var(--p)*var(--tw)/100);transition:background .2s,scale .3s var(--ease)}
+.pin.on{background:var(--red);border-color:var(--red);scale:1.25}
+.rulewrap input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:1;background:none;-webkit-appearance:none;appearance:none;cursor:grab;z-index:3}
+.rulewrap input::-webkit-slider-runnable-track{height:100%;background:none}
+.rulewrap input::-moz-range-track{height:100%;background:none}
+.rulewrap input::-webkit-slider-thumb{-webkit-appearance:none;width:var(--tw);height:7.6rem;border-radius:2px;background:var(--red);box-shadow:0 0 0 2px var(--sand),0 6px 14px #0006}
+.rulewrap input::-moz-range-thumb{border:0;width:var(--tw);height:7.6rem;border-radius:2px;background:var(--red);box-shadow:0 0 0 2px var(--sand),0 6px 14px #0006}
+.rulewrap input:hover::-webkit-slider-thumb{box-shadow:0 0 0 2px var(--sand),0 0 0 5px #98182f55,0 6px 14px #0006}
+.rulewrap input:focus-visible{outline:none}
+.rulewrap input:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 2px var(--sand),0 0 0 5px var(--ink),0 6px 14px #0006}
+.rulewrap input:focus-visible::-moz-range-thumb{box-shadow:0 0 0 2px var(--sand),0 0 0 5px var(--ink),0 6px 14px #0006}
+.rulewrap input:active{cursor:grabbing}
+.cards{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:1.6rem .9rem}
+@media(min-width:760px){.cards{grid-template-columns:repeat(4,1fr);gap:2.4rem 1.4rem}}
+.card{display:block;text-decoration:none;transition:opacity .35s var(--ease),translate .45s var(--ease),filter .35s var(--ease)}
+.card .fn-figure{--fn-ar:4/3;box-shadow:inset 0 0 0 1px var(--w-line)}
+.card .fn-figure picture img{object-fit:contain;padding:3%;mix-blend-mode:multiply;transition:opacity var(--fn-dur-3) var(--fn-ease),scale .6s var(--ease)}
+.card:hover .fn-figure picture img{scale:1.05}
+.card h3{margin:.8rem 0 .25rem;font-size:clamp(1.05rem,1.4vw,1.25rem);line-height:1.2;font-weight:600}
+.card .price{display:block;white-space:nowrap;font:600 1rem var(--sans);font-variant-numeric:tabular-nums;color:var(--green)}
+.card .fn-figure{transition:opacity .35s var(--ease),filter .35s var(--ease)}
+.card[data-in=false] .fn-figure{opacity:.38;filter:saturate(.3)}
+.card[data-in=false] .price{color:var(--ink)}
+.card[data-in=false]:hover .fn-figure,.card[data-in=false]:focus-visible .fn-figure{opacity:.85}
+.card:focus-visible{outline-offset:6px}
+.shop .more{display:inline-flex;align-items:center;margin-top:3rem;background:var(--green);color:#fff;text-decoration:none;font-weight:600;padding:.95rem 1.8rem;min-height:52px;font-size:1.0625rem;border-radius:2px;transition:background .2s,translate .2s var(--ease)}
+.shop .more:hover{background:var(--green2)}.shop .more:active{translate:0 1px}
+
+/* ---------- doors ---------- */
+.doors ul{list-style:none;padding:0;display:grid;gap:1.4rem}
+@media(min-width:800px){.doors ul{grid-template-columns:repeat(3,1fr);gap:1.6rem}}
+.door{display:block;text-decoration:none;color:var(--w-ink)}
+.door .fn-figure{--fn-ar:3/2}
+.door span.l{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 0 .9rem;border-bottom:2px solid var(--green);font:600 clamp(1.45rem,2.6vw,2rem)/1.15 var(--serif);transition:padding .35s var(--ease)}
+.door span.l::after{content:"\2192";font-family:var(--sans);font-weight:400;transition:translate .35s var(--ease)}
+.door:hover span.l::after,.door:focus-visible span.l::after{translate:.45rem 0}
+.door:hover span.l{border-bottom-color:var(--red)}
+
+/* ---------- press ---------- */
+.press ul{list-style:none;padding:0;display:grid;gap:1.6rem}
+@media(min-width:800px){.press ul{grid-template-columns:1fr 1fr;gap:1.6rem}}
+.press a{display:block;text-decoration:none}
+.press .fn-figure{--fn-ar:2.1/1;background:#000}
+.press .fn-figure picture img{object-position:50% 0%}
+.press .src{display:flex;justify-content:space-between;margin-top:.8rem;font:600 .8125rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--w-soft)}
+.press .src::after{content:"\2197"}
+
+/* ---------- visit: contact + hours, then the last scene ---------- */
+.fn-footer.fn-world{padding-bottom:0}
+.visit .fn-chapter{counter-set:fn-ch 4}  /* the footer is a size container, which scopes counters: continue the numbering by hand */
+.visit .grid{display:grid;gap:3.2rem}
+@media(min-width:880px){.visit .grid{grid-template-columns:1fr 1fr;gap:5rem}}
+.visit dl{display:grid;gap:1.6rem}
+.visit dt{font:600 .8125rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--w-soft);margin-bottom:.2rem}
+.visit dd{font:500 clamp(1.35rem,2.8vw,2rem)/1.25 var(--serif);overflow-wrap:anywhere}
+.visit dd a{display:inline-block;padding:.6rem 0;text-decoration-thickness:1px;text-underline-offset:.2em}
+.social{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:.3rem}
+.social a{display:inline-flex;align-items:center;gap:.55rem;min-height:48px;padding:.4rem 1.1rem .4rem .9rem;border:1px solid var(--w-line);border-radius:2px;text-decoration:none;font:500 1rem var(--sans);transition:background .2s}
+.social a:hover{background:#f4efe126}.social svg{width:1.2rem;height:1.2rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.visit h2{font-size:clamp(1.9rem,3.6vw,3rem);margin-bottom:1.2rem;font-weight:600}
+.hours .fn-hours{max-width:28rem;font-size:1.125rem}
+.hours .fn-hours li{padding:.7rem 0;color:var(--w-soft)}
+.hours .fn-hours li[aria-current=date]{color:var(--w-ink)}
+.hours .fn-hours li[aria-current=date] span:first-child::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--amber);margin-right:.7rem;vertical-align:.12em}
+.hours .fn-hours .closed{opacity:.8}
+.fn-footer__legal{margin-top:clamp(2.6rem,6vw,4.5rem);font-size:.875rem;font-weight:500;letter-spacing:.04em;text-transform:none}
+.fn-footer__legal ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.2rem 1.6rem}
+.fn-footer__legal p{max-width:none}
+.fn-footer__legal a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:.2em}
+.fn-footer__mark{color:#f4efe1;opacity:.96;font-weight:600}
+
+/* ---------- reveals: the kit's one vocabulary; pans are compositor-only, motion twin only ---------- */
+@media(min-width: 0px){@supports(animation-timeline:view()){
+  .strip .fn-figure picture img,.door .fn-figure picture img,.press .fn-figure picture img{animation:pan linear both;animation-timeline:view();animation-range:cover 0% cover 100%;scale:1.08}
+  @keyframes pan{from{translate:0 -3%}to{translate:0 3%}}
+}}
+@media(prefers-reduced-motion: reduce) and (min-width: 99999px){.card,.card .fn-figure,.card img,.press img,.shut,.pin,.door span.l,.shop .more{transition:none}.card[data-in=false]{translate:none}html{scroll-behavior:auto}}
+@media print{nav.site,.fn-progress,.rulewrap,.cue{display:none}body{background:#fff;color:#000}.run{height:auto}.stage{position:static}.shade,.lit,.beam{display:none}.fn-world{background:#fff!important;color:#000!important}}
+</style></head>
+<body class="fn fn-chapters nojs">
+<script>document.documentElement.classList.add('js');document.body.classList.remove('nojs')</script>
+<div class="fn-progress" aria-hidden="true"></div>
+<nav class="site" data-enter="nav" aria-label="Main">
+  <a class="brand" href="https://rockledgefarm.com/"><img src="img/logo.webp" width="560" height="407" alt="Rockledge Farm Woodworks"></a>
+  <button class="navbtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <ul class="links" id="menu">
+    <li><a href="https://rockledgefarm.com/">Home</a></li>
+    <li class="has"><a href="https://rockledgefarm.com/about/">About</a><ul class="sub"><li><a href="https://rockledgefarm.com/about/">About Us</a></li><li><a href="https://rockledgefarm.com/history/">Our History</a></li></ul></li>
+    <li><a href="https://rockledgefarm.com/contact/">Contact</a></li>
+    <li><a href="https://rockledgefarm.com/visit-us/">Visit Us</a></li>
+    <li><a href="https://rockledgefarm.com/custom-work/">Custom Work</a></li>
+    <li><a href="https://rockledgefarm.com/furniture-gallery/">Furniture Gallery</a></li>
+    <li><a href="https://rockledgefarm.com/wholesale-inquiry/">Wholesale Inquiry</a></li>
+    <li class="has"><a href="https://rockledgefarm.com/shop/">Shop</a><ul class="sub">
+      <li><a href="https://rockledgefarm.com/kitchen-tools/">Kitchen Tools &amp; Utensils</a></li>
+      <li><a href="https://rockledgefarm.com/cutting-boards/">Cutting Boards</a></li>
+      <li><a href="https://rockledgefarm.com/bowls/">Serving Bowls &amp; Trays</a></li>
+      <li><a href="https://rockledgefarm.com/burl-lazy-susans/">Burl Lazy Susans</a></li>
+      <li><a href="https://rockledgefarm.com/chess-boards/">Chess Boards</a></li>
+      <li><a href="https://rockledgefarm.com/peg-boards/">Peg Racks</a></li>
+      <li><a href="https://rockledgefarm.com/clocks/">Clocks</a></li>
+      <li><a href="https://rockledgefarm.com/furniture/">Furniture</a></li></ul></li>
+  </ul>
+  <a class="cart" href="https://rockledgefarm.com/cart/" aria-label="Cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.2l2.1 10.2a1 1 0 0 0 1 .8h8.6a1 1 0 0 0 1-.8L19.5 8H6.1"/><circle cx="9.5" cy="19" r="1.3"/><circle cx="16.5" cy="19" r="1.3"/></svg></a>
+</nav>
+
+
+
+<main>
+<section class="run" id="top">
+ <div class="stage">
+  <div class="art" data-enter="media">
+   <picture><source srcset="img/base.avif" type="image/avif"><img src="img/base.webp" alt="" width="1280" height="1707" fetchpriority="high"></picture>
+   <div class="shade" aria-hidden="true"></div>
+   <div class="lit" aria-hidden="true"><div class="beam"><div class="in"><picture><source srcset="img/slab.avif" type="image/avif"><img src="img/slab.webp" alt="" width="1280" height="1707"></picture></div></div></div>
+   <div class="c1"><h1 data-split data-enter>Rockledge Farm Woodworks</h1><p class="sub" data-enter>Unlocking the beauty of Vermont Hardwoods, For Those Seeking the Road Less Traveled</p><div class="acts" data-enter><a class="fn-btn fn-btn--primary" data-fn-cta href="#shop">Shop Accessories</a></div></div>
+   <span class="cue" aria-hidden="true">Scroll</span>
+  </div>
+  <div class="c2"><p>One of our barns is a storehouse of these rare pieces of wood, where they may sit for years, waiting for the moment when a piece “speaks” to us, when suddenly the proper use for that wood becomes apparent.</p></div>
+ </div>
+</section>
+
+<section class="intro fn-world" data-world="1" data-edge="curve" style="--w-prev:#16120e;--w-prev-ink:#f0e8d6">
+ <div class="fn-wrap">
+  <p class="fn-chapter">About Us</p>
+  <div class="grid">
+   <div data-reveal>
+    <p class="lead" style="margin-top:0">We are a small, family owned Vermont farm which has been crafting exquisite <a href="https://rockledgefarm.com/furniture-gallery/">custom furniture</a> from the finest native wood for generations.</p>
+    <p>Sustainably harvested, meticulously selected, and uniquely designed for you. Choose from the finest selection of Vermont and Northern New England woods, including Birdseye Maple, Curly Maple, Black Walnut, Cherry, and Oak just to name a few.</p>
+    <p><a href="https://rockledgefarm.com/visit-us/">Visit our gallery</a> to view the wide selection of unique, one-of-a-kind Furniture, and artisan gifts including handcrafted utensils, cutting and serving boards, bowls, and more. Enjoy our beautiful 19th century farm and meet the artisans themselves on our scenic location in the hills of Vermont.</p>
+   </div>
+   <figure class="fn-figure woods" data-bg="#efe6d3" data-reveal><picture><source srcset="img/woodwares.avif" type="image/avif"><img src="img/woodwares.webp" alt="" width="600" height="451" loading="lazy"></picture></figure>
+  </div>
+  <div class="strip">
+   <figure class="fn-figure big" data-bg="#566545" data-reveal="fade"><picture><source srcset="img/h2.avif" type="image/avif"><img src="img/h2.webp" alt="" width="1400" height="933" loading="lazy"></picture></figure>
+   <figure class="fn-figure sm" data-bg="#3a291c" data-reveal="fade"><picture><source srcset="img/h1.avif" type="image/avif"><img src="img/h1.webp" alt="" width="800" height="533" loading="lazy"></picture></figure>
+   <figure class="fn-figure sm" data-bg="#746a4b" data-reveal="fade"><picture><source srcset="img/h3.avif" type="image/avif"><img src="img/h3.webp" alt="" width="800" height="533" loading="lazy"></picture></figure>
+  </div>
+ </div>
+</section>
+
+<section class="woods-sec fn-world" data-world="2" data-edge="slant" aria-labelledby="woods-h">
+ <div class="fn-wrap">
+  <p class="fn-chapter" id="woods-h">Vermont and Northern New England woods</p>
+  <ul class="wl">
+   <li data-reveal="mask"><span class="n" aria-hidden="true">01</span><span class="w">Birdseye Maple</span></li>
+   <li data-reveal="mask"><span class="n" aria-hidden="true">02</span><span class="w">Curly Maple</span></li>
+   <li data-reveal="mask"><span class="n" aria-hidden="true">03</span><span class="w">Black Walnut</span></li>
+   <li data-reveal="mask"><span class="n" aria-hidden="true">04</span><span class="w">Cherry</span></li>
+   <li data-reveal="mask"><span class="n" aria-hidden="true">05</span><span class="w">Oak</span></li>
+  </ul>
+ </div>
+</section>
+
+<section class="shop fn-world" data-world="3" data-edge="curve" id="shop" aria-labelledby="shop-h">
+ <div class="fn-wrap">
+  <p class="fn-chapter">Shop</p>
+  <h2 id="shop-h" class="fn-h2" data-reveal><a href="https://rockledgefarm.com/shop/">Shop Accessories</a></h2>
+  <div class="rulebar">
+   <label for="budget">Slide to set a budget</label>
+   <output id="bout" for="budget" aria-live="polite">Up to $130</output>
+   <span class="n" id="bcount" aria-live="polite"></span>
+  </div>
+  <div class="rulewrap" id="rw" style="--v:57.5">
+   <div class="face" aria-hidden="true"><i class="hinges"></i><i class="ticks"></i><i class="ticks maj"></i><span class="num e0" style="--p:0.00">$0</span><span class="num alt" style="--p:12.50">$25</span><span class="num" style="--p:25.00">$50</span><span class="num alt" style="--p:37.50">$75</span><span class="num" style="--p:50.00">$100</span><span class="num alt" style="--p:62.50">$150</span><span class="num" style="--p:75.00">$200</span><span class="num alt" style="--p:87.50">$300</span><span class="num e1" style="--p:100.00">$400</span><i class="shut"></i><i class="pin on" data-min="16" style="--p:8.00"></i><i class="pin on" data-min="29" style="--p:14.50"></i><i class="pin on" data-min="32" style="--p:16.00"></i><i class="pin on" data-min="40" style="--p:20.00"></i><i class="pin on" data-min="45" style="--p:22.50"></i><i class="pin on" data-min="50" style="--p:25.00"></i><i class="pin on" data-min="55" style="--p:27.50"></i><i class="pin on" data-min="60" style="--p:30.00"></i><i class="pin on" data-min="70" style="--p:35.00"></i><i class="pin on" data-min="120" style="--p:55.00"></i><i class="pin on" data-min="195" style="--p:73.75"></i><i class="pin on" data-min="375" style="--p:96.88"></i></div>
+   <input id="budget" type="range" min="0" max="1000" step="5" value="575" aria-describedby="bcount" aria-valuetext="Up to $130">
+  </div>
+  <ul class="cards">
+<li data-reveal><a class="card" href="https://rockledgefarm.com/product/cherry-cheese-spreader/" data-min="16" data-in="true"><figure class="fn-figure fn-figure--pack" data-bg="#efe8d8"><picture><source srcset="img/p-cherry-cheese-spreader.avif" type="image/avif"><img src="img/p-cherry-cheese-spreader.webp" alt="" width="560" height="373" loading="lazy"></picture></figure><h3>Cherry Cheese Spreader</h3><span class="price">$16.00</span></a></li>
+<li data-reveal><a class="card" href="https://rockledgefarm.com/product/cheese-spreader/" data-min="29" data-in="true"><figure class="fn-figure fn-figure--pack" data-bg="#efe8d8"><picture><source srcset="img/p-cheese-spreader.avif" type="image/avif"><img src="img/p-cheese-spreader.webp" alt="" width="560" height="373" loading="lazy"></picture></figure><h3>Cheese Spreader</h3><span class="price">$29.00 – $32.00</span></a></li>
+<li data-reveal><a class="card" href="https://rockledgefarm.com/product/small-cheese-knife/" data-min="32" data-in="true"><figure class="fn-figure fn-figure--pack" data-bg="#efe8d8"><picture><source srcset="img/p-small-cheese-knife.avif" type="image/avif"><img src="img/p-small-cheese-knife.webp" alt="" width="560" height="373" loading="lazy"></picture></figure><h3>Small Cheese Knife</h3><span class="price">$32.00 – $35.00</span></a></li>
+<li data-reveal><a class="card" href="https://rockledgefarm.com/product/cherry-coffee-spoon/" data-min="40" data-in="true"><figure class="fn-figure fn-figure--pack" data-bg="#efe8d8"><picture><source srcset="img/p-cherry-coffee-spoon.avif" type="image/avif"><img src="img/p-cherry-coffee-spoon.webp" alt="" width="560" height="373" loading="lazy"></picture></figure><h3>Cherry Coffee Spoon</h3><span class="price">$40.00</span></a></li>
+<li data-reveal><a class="card" href="https://rockledgefarm.com/product/cherry-serving-bowl/" data-min="45" data-in="true"><figure class="fn-figure fn-figure--pack" data-bg="#efe8d8"><picture><source srcset="img/p-cherry-serving-bowl.avif" type="image/avif"><img src="img/p-cherry-serving-bowl.webp" alt="" width="560" height="373" loading="lazy"></picture></figure><h3>Cherry Serving Bowl</h3><span class="price">$45.00 – $260.00</span></a></li>
+<li data-reveal><a class="card" href="https://rockledgefarm.com/product/french-rolling-pin/" data-min="50" data-in="true"><figure class="fn-figure fn-figure--pack" data-bg="#efe8d8"><picture><source srcset="img/p-french-rolling-pin.avif" type="image/avif"><img src="img/p-french-rolling-pin.webp" alt="" width="560" height="373" loading="lazy"></picture></figure><h3>French Rolling Pin</h3><span class="price">$50.00 – $65.00</span></a></li>
+<li data-reveal><a class="card" href="https://rockledgefarm.com/product/6-x-9-cutting-board/" data-min="55" data-in="true"><figure class="fn-figure fn-figure--pack" data-bg="#efe8d8"><picture><source srcset="img/p-6-x-9-cutting-board.avif" type="image/avif"><img src="img/p-6-x-9-cutting-board.webp" alt="" width="560" height="373" loading="lazy"></picture></figure><h3>6″ X 9″ Cutting Board</h3><span class="price">$55.00 – $60.00</span></a></li>
+<li data-reveal><a class="card" href="https://rockledgefarm.com/product/12-cherry-server-set/" data-min="60" data-in="true"><figure class="fn-figure fn-figure--pack" data-bg="#efe8d8"><picture><source srcset="img/p-12-cherry-server-set.avif" type="image/avif"><img src="img/p-12-cherry-server-set.webp" alt="" width="560" height="373" loading="lazy"></picture></figure><h3>12″ Cherry Server Set</h3><span class="price">$60.00</span></a></li>
+<li data-reveal><a class="card" href="https://rockledgefarm.com/product/oval-9-x-12-cutting-board/" data-min="70" data-in="true"><figure class="fn-figure fn-figure--pack" data-bg="#efe8d8"><picture><source srcset="img/p-oval-9-x-12-cutting-board.avif" type="image/avif"><img src="img/p-oval-9-x-12-cutting-board.webp" alt="" width="560" height="373" loading="lazy"></picture></figure><h3>Oval 9″ X 12″ Cutting Board</h3><span class="price">$70.00 – $80.00</span></a></li>
+<li data-reveal><a class="card" href="https://rockledgefarm.com/product/long-handled-8-x-24-cutting-board/" data-min="120" data-in="true"><figure class="fn-figure fn-figure--pack" data-bg="#efe8d8"><picture><source srcset="img/p-long-handled-8-x-24-cutting-board.avif" type="image/avif"><img src="img/p-long-handled-8-x-24-cutting-board.webp" alt="" width="560" height="373" loading="lazy"></picture></figure><h3>Long, Handled, 8″ X 24″ Cutting Board</h3><span class="price">$120.00 – $135.00</span></a></li>
+<li data-reveal><a class="card" href="https://rockledgefarm.com/product/divided-carrier-cherry-and-birdseye-maple/" data-min="195" data-in="true"><figure class="fn-figure fn-figure--pack" data-bg="#efe8d8"><picture><source srcset="img/p-divided-carrier-cherry-and-birdseye-maple.avif" type="image/avif"><img src="img/p-divided-carrier-cherry-and-birdseye-maple.webp" alt="" width="560" height="373" loading="lazy"></picture></figure><h3>Divided Carrier</h3><span class="price">$195.00 – $215.00</span></a></li>
+<li data-reveal><a class="card" href="https://rockledgefarm.com/product/chess-board/" data-min="375" data-in="true"><figure class="fn-figure fn-figure--pack" data-bg="#efe8d8"><picture><source srcset="img/p-chess-board.avif" type="image/avif"><img src="img/p-chess-board.webp" alt="" width="560" height="373" loading="lazy"></picture></figure><h3>Chess Board</h3><span class="price">$375.00 – $400.00</span></a></li>
+  </ul>
+  <a class="more" href="https://rockledgefarm.com/shop/">Shop Accessories</a>
+ </div>
+</section>
+
+<section class="doors fn-world" data-world="1" data-edge="step">
+ <div class="fn-wrap">
+ <ul>
+  <li data-reveal><a class="door" href="https://rockledgefarm.com/visit-us/"><figure class="fn-figure" data-bg="#676454"><picture><source srcset="img/b0.avif" type="image/avif"><img src="img/b0.webp" alt="" width="445" height="296" loading="lazy"></picture></figure><span class="l">Visit Our Gallery</span></a></li>
+  <li data-reveal><a class="door" href="https://rockledgefarm.com/furniture/"><figure class="fn-figure" data-bg="#72854a"><picture><source srcset="img/b2.avif" type="image/avif"><img src="img/b2.webp" alt="" width="600" height="400" loading="lazy"></picture></figure><span class="l">Shop Furniture</span></a></li>
+  <li data-reveal><a class="door" href="https://rockledgefarm.com/custom-work/"><figure class="fn-figure" data-bg="#836564"><picture><source srcset="img/b3.avif" type="image/avif"><img src="img/b3.webp" alt="" width="1200" height="800" loading="lazy"></picture></figure><span class="l">Custom Work</span></a></li>
+ </ul>
+ </div>
+</section>
+
+<section class="press fn-world" data-world="2" data-edge="slant">
+ <div class="fn-wrap">
+ <ul>
+  <li data-reveal><a href="https://www.wcvb.com/article/reading-vt-is-home-to-farmers-artists-and-spectacular-fall-foliage/41957570" target="_blank" rel="noopener" aria-label="Video: wcvb.com"><figure class="fn-figure" data-bg="#8e7967"><picture><source srcset="img/tv1.avif" type="image/avif"><img src="img/tv1.webp" alt="" width="1000" height="563" loading="lazy"></picture></figure><span class="src" aria-hidden="true">wcvb.com</span></a></li>
+  <li data-reveal><a href="https://www.wcax.com/video/2021/09/06/mivt-rockledge-farm-woodworks/" target="_blank" rel="noopener" aria-label="Video: wcax.com"><figure class="fn-figure" data-bg="#99a68e"><picture><source srcset="img/tv2.avif" type="image/avif"><img src="img/tv2.webp" alt="" width="1000" height="562" loading="lazy"></picture></figure><span class="src" aria-hidden="true">wcax.com</span></a></li>
+ </ul>
+ </div>
+</section>
+</main>
+
+<footer class="visit fn-footer fn-world" data-world="4" data-edge="curve" id="visit">
+ <div class="fn-wrap">
+  <p class="fn-chapter" style="margin-bottom:var(--fn-s4)">Visit Us</p>
+  <div class="grid">
+   <div>
+    <dl>
+     <div data-reveal><dt>Mail:</dt><dd>58 Ascutney Basin Road<br>Reading, VT 05062</dd></div>
+     <div data-reveal><dt>Phone:</dt><dd><a href="tel:+18024847240">1-802-484-7240</a></dd></div>
+     <div data-reveal><dt>E-mail:</dt><dd><a href="mailto:artisans@rockledgefarm.com">artisans@rockledgefarm.com</a></dd></div>
+     <div data-reveal><dt>Follow us on Social Media</dt><dd class="social">
+      <a href="https://www.facebook.com/rockledgefarmwoodworks/" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h2.5V4.5H14a3.5 3.5 0 0 0-3.5 3.5v2H8V13.5h2.5V21H14v-7.5h2.5l.5-3.5H14V8.6c0-.4.3-.6.6-.6z"/></svg>Follow</a>
+      <a href="https://www.instagram.com/rockledgefarmwoodworks/" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.9"/><circle cx="17.2" cy="6.8" r=".6"/></svg>Follow</a></dd></div>
+    </dl>
+   </div>
+   <div class="hours" data-reveal>
+    <h2>Gallery Hours:</h2>
+    <ul class="fn-hours" data-fn-hours data-tz="America/New_York">
+     <li class="closed" data-day="1"><span>Monday</span><span data-hours-value>Closed</span></li>
+     <li data-day="2"><span>Tuesday</span><span data-hours-value>9-4</span></li>
+     <li data-day="3"><span>Wednesday</span><span data-hours-value>9-4</span></li>
+     <li data-day="4"><span>Thursday</span><span data-hours-value>9-4</span></li>
+     <li data-day="5"><span>Friday</span><span data-hours-value>9-4</span></li>
+     <li data-day="6"><span>Saturday</span><span data-hours-value>9-4</span></li>
+     <li data-day="0"><span>Sunday</span><span data-hours-value>12-4</span></li>
+    </ul>
+   </div>
+  </div>
+  <div class="fn-footer__legal">
+   <div><p>Rockledge Farm Woodworks</p>
+   <ul><li><a href="https://rockledgefarm.com/ordering-info-2/">Ordering Info</a></li><li><a href="https://rockledgefarm.com/refund_returns/">Refund and Returns Policy</a></li><li><a href="https://rockledgefarm.com/my-account/">Wholesale Account</a></li></ul></div>
+   <p>© 2022 Rockledge Farm Woodworks | Web design by <a href="https://jennarice.net">Jenna Rice Creative</a></p>
+  </div>
+ </div>
+ <div class="fn-footer__mark" aria-hidden="true"><span>Rockledge</span></div>
+</footer>
+<script>
+(function(){
+var nav=document.querySelector('nav.site'),b=nav.querySelector('.navbtn');
+b.addEventListener('click',function(){var o=nav.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+nav.addEventListener('click',function(e){if(e.target.closest('.links a')&&nav.classList.contains('open')){nav.classList.remove('open');b.setAttribute('aria-expanded',false)}});
+/* the rule is not linear: $0-100 takes half its length, $100-200 a quarter, $200-400 a quarter (11 of 12 pieces sit under $200) */
+var S=[[0,0],[.5,100],[.75,200],[1,400]];
+function p2v(p){for(var i=1;i<S.length;i++){if(p<=S[i][0]||i==S.length-1){var a=S[i-1],c=S[i];return a[1]+(p-a[0])/(c[0]-a[0])*(c[1]-a[1])}}}
+var r=document.getElementById('budget'),w=document.getElementById('rw'),o=document.getElementById('bout'),c=document.getElementById('bcount'),
+cards=[].slice.call(document.querySelectorAll('.card')),pins=[].slice.call(document.querySelectorAll('.pin'));
+function u(){var p=+r.value/+r.max,v=Math.round(p2v(p)/5)*5,n=0;w.style.setProperty('--v',p*100);
+cards.forEach(function(k){var ok=+k.dataset.min<=v;k.dataset.in=ok;n+=ok});
+pins.forEach(function(q){q.classList.toggle('on',+q.dataset.min<=v)});
+o.textContent='Up to $'+v;r.setAttribute('aria-valuetext','Up to $'+v+', '+n+' of '+cards.length+' within budget');c.textContent=n+' of '+cards.length+' within budget'}
+r.addEventListener('input',u);u();
+})();
+</script>
+<div style="position:fixed;left:8px;bottom:8px;z-index:2147483647;background:#000;color:#fff;font:12px/1.3 system-ui;padding:6px 9px;border-radius:6px;opacity:.85;pointer-events:none">LAB copy: motion forced ON for review</div></body></html>

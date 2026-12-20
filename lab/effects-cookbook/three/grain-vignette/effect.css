@@ -1,0 +1,8 @@
+.fx3{position:relative;overflow:hidden;border-radius:var(--fx-radius,14px);touch-action:pan-y;isolation:isolate}
+.fx3 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fx3-poster{position:absolute;inset:0;transition:opacity .4s var(--fx-ease-inout,ease)}
+.fx3-live .fx3-poster{opacity:0}
+@media (prefers-reduced-motion: reduce) and (min-width: 99999px){.fx3-poster{transition:none}}
+.fx3-gv{width:min(100%,720px);aspect-ratio:8/5}
+.fx3-gv .fx3-poster{background:radial-gradient(circle at 50% 50%,#6b4a38,#1a120d 90%)}
+.demo-btn[data-toggle]{margin-top:.75rem}

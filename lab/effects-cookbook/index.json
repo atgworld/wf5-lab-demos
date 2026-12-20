@@ -1,7 +1,8 @@
 {
- "generated": "2026-12-19",
- "count": 54,
+ "generated": "2026-12-20",
+ "count": 68,
  "groups": {
+  "three": "Three.js (WebGL2)",
   "micro": "Micro-interactions",
   "text": "Text",
   "scroll-reveal": "Scroll reveals",
@@ -3466,6 +3467,1078 @@
     },
     "errors_total": 0,
     "motion": "@1440: style delta 2, pixel diff 1.42% | @390: style delta 2, pixel diff 2.56%",
+    "calm": "@1440: style delta 0, pixel diff 0% | @390: style delta 0, pixel diff 0%",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "depth-parallax",
+   "group": "three",
+   "group_name": "Three.js (WebGL2)",
+   "title": "Photo to 2.5D (mesh depth parallax)",
+   "path": "three/depth-parallax/",
+   "demo": "three/depth-parallax/demo.html",
+   "what": "A photo and a grey depth map drive a subdivided plane: each vertex is pushed toward the camera by its depth value, and the camera sways with the pointer, so near objects slide more than far ones. Demo draws its own picture and depth map in code.",
+   "wow": 4,
+   "wow_reason": "A flat picture becomes a shallow 3D diorama with real perspective parallax. The strongest cheap hero for any business that has one good photograph.",
+   "how_to_use": [
+    "Replace `scene(false)` with your photo texture and `scene(true)` with its depth map (white = near), same size; keep the host `.fx3-dp`.",
+    "Tune `uDepth` (default .34) and the camera sway (.16 / .1) for strength.",
+    "Copy the demo folder and `_shared/three/`; the page loads `effect.js` as a module."
+   ],
+   "weight_bytes": {
+    "css": 515,
+    "js": 2874,
+    "total": 3389,
+    "gzip": 1690
+   },
+   "phone_cost": "medium",
+   "phone_why": "10k-vertex plane and one texture lookup per pixel; redraws only while the pointer is moving, sleeps otherwise. DPR capped at 1.5.",
+   "reduced_motion_twin": "One still frame, centred. No sway, no pointer response; the picture alone carries the page. No WebGL2 (or a lost GPU context): the canvas is never created and the CSS poster stays; the page is complete without the 3D.",
+   "accessibility": "Host has role=img and a label; the real photo with proper alt text should also exist in the page content if it carries meaning. Keyboard users get the still frame.",
+   "suits": [
+    "bakery / product",
+    "farm / place",
+    "furniture / catalogue",
+    "restaurant",
+    "maker / jewellery",
+    "portfolio"
+   ],
+   "needs": "One photo and one depth map of identical size (AI depth models work; edges halo, so keep depth low).",
+   "limits": "Large depth values stretch pixels at silhouettes. Touch: pointer sway only while dragging a finger; no gyroscope.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs WebGL2. Checked only under software rendering (SwiftShader).",
+   "sources": [
+    "https://threejs.org/docs/#api/en/geometries/PlaneGeometry",
+    "https://threejs.org/docs/#api/en/materials/ShaderMaterial"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "pointer",
+   "test": {
+    "date": "2026-12-20",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": null,
+     "motion@1440": {
+      "mode": "pointer",
+      "styleDelta": 0,
+      "pixelPct": 6.38,
+      "navigated": null
+     },
+     "calm@390": null,
+     "calm@1440": {
+      "mode": "pointer",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 0, pixel diff 6.38% | @390: n/a (touch width, pointer probe)",
+    "calm": "@1440: style delta 0, pixel diff 0% | @390: n/a (touch width, pointer probe)",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "turntable-pbr",
+   "group": "three",
+   "group_name": "Three.js (WebGL2)",
+   "title": "Product turntable with studio lighting",
+   "path": "three/turntable-pbr/",
+   "demo": "three/turntable-pbr/demo.html",
+   "what": "A jar built from a lathe profile with a physically based glaze (clearcoat, sheen) and a metal band, lit by a generated softbox environment (prefiltered once), spinning slowly on a shadowed floor. Drag or arrow keys turn it.",
+   "wow": 4,
+   "wow_reason": "A product that looks photographed: glossy clearcoat, real reflections, soft contact shadow, drag to turn. People remember products they have turned in their hands.",
+   "how_to_use": [
+    "Replace the lathe meshes with your GLB (GLTFLoader is a separate 40 KB file in three.js examples/jsm; vendor it the same way).",
+    "Change `color`, `roughness`, `clearcoat` on the material to match the product.",
+    "Copy the demo folder and `_shared/three/`; the page loads `effect.js` as a module."
+   ],
+   "weight_bytes": {
+    "css": 741,
+    "js": 3736,
+    "total": 4477,
+    "gzip": 1944
+   },
+   "phone_cost": "medium",
+   "phone_why": "One draw per mesh, MSAA, no shadows maps (fake blob). Environment is prefiltered once at load. DPR capped at 1.75.",
+   "reduced_motion_twin": "One still frame at a flattering angle. No auto-spin; dragging or arrow keys still turn it (that is the visitor acting). No WebGL2 (or a lost GPU context): the canvas is never created and the CSS poster stays; the page is complete without the 3D.",
+   "accessibility": "Focusable host with arrow-key rotation and a text label naming the product; provide the product facts in normal HTML next to it.",
+   "suits": [
+    "bakery / product",
+    "furniture / catalogue",
+    "maker / jewellery",
+    "farm / place"
+   ],
+   "needs": "A real model (GLB, ideally under 1 MB with Draco/meshopt) or a product scanned/modelled; correct PBR textures. Without a model this stays a showpiece, not a product page.",
+   "limits": "Stand-in geometry only. No HDRI file is used; for exact brand reflections load a small .hdr/.exr (about 1 MB).",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs WebGL2.",
+   "sources": [
+    "https://threejs.org/docs/#api/en/materials/MeshPhysicalMaterial",
+    "https://threejs.org/docs/#api/en/extras/PMREMGenerator",
+    "https://threejs.org/docs/#api/en/geometries/LatheGeometry"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "time",
+   "test": {
+    "date": "2026-12-20",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": {
+      "mode": "time",
+      "styleDelta": 1,
+      "pixelPct": 4.64,
+      "navigated": null
+     },
+     "motion@1440": {
+      "mode": "time",
+      "styleDelta": 0,
+      "pixelPct": 0.48,
+      "navigated": null
+     },
+     "calm@390": {
+      "mode": "time",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     },
+     "calm@1440": {
+      "mode": "time",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 0, pixel diff 0.48% | @390: style delta 1, pixel diff 4.64%",
+    "calm": "@1440: style delta 0, pixel diff 0% | @390: style delta 0, pixel diff 0%",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "scroll-dolly",
+   "group": "three",
+   "group_name": "Three.js (WebGL2)",
+   "title": "Scroll-driven camera dolly",
+   "path": "three/scroll-dolly/",
+   "demo": "three/scroll-dolly/demo.html",
+   "what": "A tall section with a sticky full-height canvas. Scroll progress picks a point on a CatmullRom spline for the camera and another for where it looks; motion is eased so it glides.",
+   "wow": 4,
+   "wow_reason": "The page becomes a walk through a space: scrolling moves the camera along a rail past five objects. Reads as an immersive tour with only a scroll bar for UI.",
+   "how_to_use": [
+    "Replace the five stand-in forms with your scene (models or planes carrying photos).",
+    "Edit the `stops` array to place camera stations; section height (`420vh`) sets scroll length.",
+    "Copy the demo folder and `_shared/three/`; the page loads `effect.js` as a module."
+   ],
+   "weight_bytes": {
+    "css": 972,
+    "js": 2980,
+    "total": 3952,
+    "gzip": 1861
+   },
+   "phone_cost": "medium",
+   "phone_why": "Light scene (15 meshes). Cost is the full-viewport canvas; DPR capped at 1.5. Pause when off-screen.",
+   "reduced_motion_twin": "The camera jumps station to station (five snapped positions), no gliding. No WebGL2 (or a lost GPU context): the canvas is never created and the CSS poster stays; the page is complete without the 3D.",
+   "accessibility": "Page remains normally scrollable and readable; captions are real HTML. Canvas is decorative.",
+   "suits": [
+    "farm / place",
+    "restaurant",
+    "service",
+    "portfolio",
+    "furniture / catalogue"
+   ],
+   "needs": "A designed set: venue, workshop or showroom as a small scene or a series of photo planes; caption copy per stop.",
+   "limits": "Needs a tall scroll section; hijack-free (native scroll) so safe for touch. Do not stack with other full-screen WebGL.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs WebGL2; uses position: sticky.",
+   "sources": [
+    "https://threejs.org/docs/#api/en/extras/curves/CatmullRomCurve3",
+    "https://threejs.org/docs/#api/en/cameras/PerspectiveCamera"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "pin",
+   "test": {
+    "date": "2026-12-20",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": {
+      "mode": "pin",
+      "styleDelta": 2,
+      "pixelPct": 31.55,
+      "navigated": null
+     },
+     "motion@1440": {
+      "mode": "pin",
+      "styleDelta": 2,
+      "pixelPct": 21.2,
+      "navigated": null
+     },
+     "calm@390": {
+      "mode": "pin",
+      "styleDelta": 2,
+      "pixelPct": 31.12,
+      "navigated": null
+     },
+     "calm@1440": {
+      "mode": "pin",
+      "styleDelta": 2,
+      "pixelPct": 20.14,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 2, pixel diff 21.2% | @390: style delta 2, pixel diff 31.55%",
+    "calm": "@1440: style delta 2, pixel diff 20.14% | @390: style delta 2, pixel diff 31.12%",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "dust-beam",
+   "group": "three",
+   "group_name": "Three.js (WebGL2)",
+   "title": "Dust in a light beam",
+   "path": "three/dust-beam/",
+   "demo": "three/dust-beam/demo.html",
+   "what": "1,600 soft points drift in the vertex shader (sine paths, wrap-around) and brighten only while inside an angled cone; an additive cone mesh fakes the volumetric beam.",
+   "wow": 3,
+   "wow_reason": "Atmosphere in one glance: a warm shaft of light with specks that only glow inside it. Moody, cheap, and costs nothing per frame on the CPU.",
+   "how_to_use": [
+    "Move the beam by changing the points `A` and `B`; tint with the two RGB triples.",
+    "Lower `N` for phones (already 700 under 600px).",
+    "Copy the demo folder and `_shared/three/`; the page loads `effect.js` as a module."
+   ],
+   "weight_bytes": {
+    "css": 567,
+    "js": 3200,
+    "total": 3767,
+    "gzip": 1785
+   },
+   "phone_cost": "medium",
+   "phone_why": "Additive points are fill-rate bound at large sizes; 700 points on phones. DPR capped at 1.5.",
+   "reduced_motion_twin": "A single frozen frame of the same beam and dust; nothing drifts. No WebGL2 (or a lost GPU context): the canvas is never created and the CSS poster stays; the page is complete without the 3D.",
+   "accessibility": "Decorative; keep text contrast checked against the brightest beam area.",
+   "suits": [
+    "restaurant",
+    "farm / place",
+    "maker / jewellery",
+    "portfolio",
+    "service"
+   ],
+   "needs": "Nothing except colours. Pairs well with a dark hero and a headline.",
+   "limits": "Not real volumetric lighting (no shadows, no depth). The beam will look flat over very busy backgrounds.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs WebGL2.",
+   "sources": [
+    "https://threejs.org/docs/#api/en/objects/Points",
+    "https://threejs.org/docs/#api/en/materials/ShaderMaterial"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "time",
+   "test": {
+    "date": "2026-12-20",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": {
+      "mode": "time",
+      "styleDelta": 0,
+      "pixelPct": 0.69,
+      "navigated": null
+     },
+     "motion@1440": {
+      "mode": "time",
+      "styleDelta": 0,
+      "pixelPct": 1.32,
+      "navigated": null
+     },
+     "calm@390": {
+      "mode": "time",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     },
+     "calm@1440": {
+      "mode": "time",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 0, pixel diff 1.32% | @390: style delta 0, pixel diff 0.69%",
+    "calm": "@1440: style delta 0, pixel diff 0% | @390: style delta 0, pixel diff 0%",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "liquid-hover",
+   "group": "three",
+   "group_name": "Three.js (WebGL2)",
+   "title": "Liquid ripple image on hover",
+   "path": "three/liquid-hover/",
+   "demo": "three/liquid-hover/demo.html",
+   "what": "The pointer drops up to 14 expanding ripples; a fragment shader bends the image along each ring and fades it out over three seconds. Everything happens on one full-screen quad.",
+   "wow": 4,
+   "wow_reason": "A picture that behaves like water under the pointer. Instantly understood, instantly tactile, and it gives a gallery tile a reason to be touched.",
+   "how_to_use": [
+    "Replace the drawn artwork with your photo texture.",
+    "Strength is the `.03` in the shader; ring speed is `.32`.",
+    "Copy the demo folder and `_shared/three/`; the page loads `effect.js` as a module."
+   ],
+   "weight_bytes": {
+    "css": 593,
+    "js": 2718,
+    "total": 3311,
+    "gzip": 1705
+   },
+   "phone_cost": "medium",
+   "phone_why": "One full-screen shader with a 14-step loop; sleeps once ripples have faded, so idle cost is zero.",
+   "reduced_motion_twin": "The still picture only: no ripples are ever started. No WebGL2 (or a lost GPU context): the canvas is never created and the CSS poster stays; the page is complete without the 3D.",
+   "accessibility": "Decorative treatment of an image: keep the real image with alt text for screen readers when it carries meaning.",
+   "suits": [
+    "bakery / product",
+    "farm / place",
+    "furniture / catalogue",
+    "restaurant",
+    "maker / jewellery",
+    "portfolio"
+   ],
+   "needs": "One strong, high-contrast photo (soft photos hide the effect).",
+   "limits": "Distorts any text inside the image. On touch it only ripples where the finger drags or taps.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs WebGL2.",
+   "sources": [
+    "https://threejs.org/docs/#api/en/materials/ShaderMaterial",
+    "https://threejs.org/docs/#api/en/cameras/OrthographicCamera"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "hover",
+   "test": {
+    "date": "2026-12-20",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": null,
+     "motion@1440": {
+      "mode": "hover",
+      "styleDelta": 0,
+      "pixelPct": 13.07,
+      "navigated": null
+     },
+     "calm@390": null,
+     "calm@1440": {
+      "mode": "hover",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 0, pixel diff 13.07% | @390: n/a (touch width, pointer probe)",
+    "calm": "@1440: style delta 0, pixel diff 0% | @390: n/a (touch width, pointer probe)",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "grain-vignette",
+   "group": "three",
+   "group_name": "Three.js (WebGL2)",
+   "title": "Post-process: film grain and vignette",
+   "path": "three/grain-vignette/",
+   "demo": "three/grain-vignette/demo.html",
+   "what": "The scene renders into a half-float target (MSAA), then one full-screen pass adds vignette, animated grain and a slight edge colour fringe before tone mapping and colour conversion. No post-processing library needed.",
+   "wow": 3,
+   "wow_reason": "Takes a clean 3D render and gives it a photographic, warm finish. Subtle, but it is what separates a tech demo from a styled scene.",
+   "how_to_use": [
+    "Keep the `post` ShaderMaterial and render pipeline; swap the scene group for your own.",
+    "Tune `.09` (grain), `.78` (vignette), `.012` (fringe) in the shader.",
+    "Copy the demo folder and `_shared/three/`; the page loads `effect.js` as a module."
+   ],
+   "weight_bytes": {
+    "css": 555,
+    "js": 3286,
+    "total": 3841,
+    "gzip": 1936
+   },
+   "phone_cost": "medium",
+   "phone_why": "Doubles pixel work (render target + screen pass). DPR capped at 1.5; antialiasing is done by the target samples.",
+   "reduced_motion_twin": "One still frame, grain frozen out (no flicker), vignette kept. No WebGL2 (or a lost GPU context): the canvas is never created and the CSS poster stays; the page is complete without the 3D. The button toggles the effect for comparison.",
+   "accessibility": "Button is a native button with aria-pressed; scene is decorative. Grain never flickers in the calm twin.",
+   "suits": [
+    "restaurant",
+    "bakery / product",
+    "farm / place",
+    "maker / jewellery",
+    "portfolio"
+   ],
+   "needs": "A scene worth finishing; brand warmth can be tuned in the shader.",
+   "limits": "Custom pass only does what is coded; bloom, depth of field and SSAO need the larger postprocessing library or three/examples EffectComposer.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs WebGL2 and half-float render targets (all WebGL2 browsers).",
+   "sources": [
+    "https://threejs.org/docs/#api/en/renderers/WebGLRenderTarget",
+    "https://github.com/pmndrs/postprocessing"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "time",
+   "test": {
+    "date": "2026-12-20",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": {
+      "mode": "time",
+      "styleDelta": 1,
+      "pixelPct": 88.36,
+      "navigated": null
+     },
+     "motion@1440": {
+      "mode": "time",
+      "styleDelta": 0,
+      "pixelPct": 87.02,
+      "navigated": null
+     },
+     "calm@390": {
+      "mode": "time",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     },
+     "calm@1440": {
+      "mode": "time",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 0, pixel diff 87.02% | @390: style delta 1, pixel diff 88.36%",
+    "calm": "@1440: style delta 0, pixel diff 0% | @390: style delta 0, pixel diff 0%",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "instanced-floaters",
+   "group": "three",
+   "group_name": "Three.js (WebGL2)",
+   "title": "Instanced floating objects",
+   "path": "three/instanced-floaters/",
+   "demo": "three/instanced-floaters/demo.html",
+   "what": "An InstancedMesh holds 260 low-poly pebbles with per-instance colour; each bobs on its own phase and is pushed away from the pointer. All matrices update in one buffer upload.",
+   "wow": 3,
+   "wow_reason": "A drift of objects that parts around the pointer: lively and brand-colourful, and 260 objects cost one draw call.",
+   "how_to_use": [
+    "Swap `IcosahedronGeometry` for your own shape (a leaf, a bean, a tile).",
+    "Change the five colours in `pal`; `N` sets the count (140 under 600px).",
+    "Copy the demo folder and `_shared/three/`; the page loads `effect.js` as a module."
+   ],
+   "weight_bytes": {
+    "css": 745,
+    "js": 2202,
+    "total": 2947,
+    "gzip": 1451
+   },
+   "phone_cost": "medium",
+   "phone_why": "One draw call; CPU updates 260 matrices per frame (cheap). 140 on phones.",
+   "reduced_motion_twin": "A single frozen arrangement. No drift and no pointer push. No WebGL2 (or a lost GPU context): the canvas is never created and the CSS poster stays; the page is complete without the 3D.",
+   "accessibility": "Decorative; keep headline text contrast over the busiest frame.",
+   "suits": [
+    "bakery / product",
+    "farm / place",
+    "restaurant",
+    "maker / jewellery",
+    "portfolio",
+    "service"
+   ],
+   "needs": "A simple recognisable shape from the business (menu icon, leaf, tile) to replace the pebbles.",
+   "limits": "Objects are small and simple; high counts of complex meshes need LOD or GPU-driven animation.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs WebGL2.",
+   "sources": [
+    "https://threejs.org/docs/#api/en/objects/InstancedMesh"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "time",
+   "test": {
+    "date": "2026-12-20",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": {
+      "mode": "time",
+      "styleDelta": 1,
+      "pixelPct": 48.6,
+      "navigated": null
+     },
+     "motion@1440": {
+      "mode": "time",
+      "styleDelta": 1,
+      "pixelPct": 68.77,
+      "navigated": null
+     },
+     "calm@390": {
+      "mode": "time",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     },
+     "calm@1440": {
+      "mode": "time",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 1, pixel diff 68.77% | @390: style delta 1, pixel diff 48.6%",
+    "calm": "@1440: style delta 0, pixel diff 0% | @390: style delta 0, pixel diff 0%",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "text-extrude",
+   "group": "three",
+   "group_name": "Three.js (WebGL2)",
+   "title": "Extruded 3D lettering",
+   "path": "three/text-extrude/",
+   "demo": "three/text-extrude/demo.html",
+   "what": "Text is drawn to a hidden canvas, scanned into horizontal runs, and each run becomes one stretched box in an InstancedMesh, giving block lettering in any installed font with no font file. The group tilts with the pointer.",
+   "wow": 3,
+   "wow_reason": "A word with real thickness that turns toward the pointer: sign-painter energy for shop names and openings.",
+   "how_to_use": [
+    "Set `data-text` on the host to your short word (3 to 8 letters work best).",
+    "Change the font stack in effect.js, or colour in the material.",
+    "Copy the demo folder and `_shared/three/`; the page loads `effect.js` as a module."
+   ],
+   "weight_bytes": {
+    "css": 684,
+    "js": 2843,
+    "total": 3527,
+    "gzip": 1758
+   },
+   "phone_cost": "cheap",
+   "phone_why": "A few hundred boxes in one draw call.",
+   "reduced_motion_twin": "One still, slightly turned view. No tilt response, no sway. No WebGL2 (or a lost GPU context): the canvas is never created and the CSS poster stays; the page is complete without the 3D.",
+   "accessibility": "The visible poster and aria-label carry the word; for the page heading keep a real heading element nearby.",
+   "suits": [
+    "restaurant",
+    "bakery / product",
+    "farm / place",
+    "maker / jewellery",
+    "portfolio",
+    "service"
+   ],
+   "needs": "A short word or name; brand font if a pixel-style look is acceptable.",
+   "limits": "Pixel-block look, not smooth curves. TextGeometry with a typeface JSON font gives crisp outlines but needs a font file and about 200 KB of geometry code.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs WebGL2.",
+   "sources": [
+    "https://threejs.org/docs/#api/en/objects/InstancedMesh",
+    "https://threejs.org/docs/#examples/en/geometries/TextGeometry"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "pointer",
+   "test": {
+    "date": "2026-12-20",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": null,
+     "motion@1440": {
+      "mode": "pointer",
+      "styleDelta": 0,
+      "pixelPct": 26.45,
+      "navigated": null
+     },
+     "calm@390": null,
+     "calm@1440": {
+      "mode": "pointer",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 0, pixel diff 26.45% | @390: n/a (touch width, pointer probe)",
+    "calm": "@1440: style delta 0, pixel diff 0% | @390: n/a (touch width, pointer probe)",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "gradient-mesh",
+   "group": "three",
+   "group_name": "Three.js (WebGL2)",
+   "title": "Shader gradient background",
+   "path": "three/gradient-mesh/",
+   "demo": "three/gradient-mesh/demo.html",
+   "what": "A full-screen fragment shader blends four colours through domain-warped fractal noise and adds a trace of grain; the pointer nudges the field. Text sits on top as normal HTML.",
+   "wow": 3,
+   "wow_reason": "A live colour field in your brand palette that slowly warps like silk. One shader, nothing to load, dramatically richer than a CSS gradient.",
+   "how_to_use": [
+    "Set `data-colors` on the host to four brand hex colours.",
+    "Move the HTML copy block inside the host as you like.",
+    "Copy the demo folder and `_shared/three/`; the page loads `effect.js` as a module."
+   ],
+   "weight_bytes": {
+    "css": 894,
+    "js": 1683,
+    "total": 2577,
+    "gzip": 1409
+   },
+   "phone_cost": "medium",
+   "phone_why": "Four noise octaves times three layers per pixel; rendered at 1x DPR on purpose (a gradient needs no extra pixels) and scaled by the browser.",
+   "reduced_motion_twin": "One frozen frame of the field; no drift, no pointer. No WebGL2 (or a lost GPU context): the canvas is never created and the CSS poster stays; the page is complete without the 3D.",
+   "accessibility": "Text contrast must be checked against the lightest part of the field; the poster gradient is a close static match.",
+   "suits": [
+    "bakery / product",
+    "farm / place",
+    "furniture / catalogue",
+    "restaurant",
+    "maker / jewellery",
+    "portfolio",
+    "service"
+   ],
+   "needs": "Four brand colours (include one light and one dark so text stays readable).",
+   "limits": "Colours are mixed in linear light, so mid-tones look brighter than CSS gradients; check contrast.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs WebGL2.",
+   "sources": [
+    "https://threejs.org/docs/#api/en/materials/ShaderMaterial",
+    "https://thebookofshaders.com/13/"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "time",
+   "test": {
+    "date": "2026-12-20",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": {
+      "mode": "time",
+      "styleDelta": 0,
+      "pixelPct": 89.01,
+      "navigated": null
+     },
+     "motion@1440": {
+      "mode": "time",
+      "styleDelta": 0,
+      "pixelPct": 88.24,
+      "navigated": null
+     },
+     "calm@390": {
+      "mode": "time",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     },
+     "calm@1440": {
+      "mode": "time",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 0, pixel diff 88.24% | @390: style delta 0, pixel diff 89.01%",
+    "calm": "@1440: style delta 0, pixel diff 0% | @390: style delta 0, pixel diff 0%",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "light-normal",
+   "group": "three",
+   "group_name": "Three.js (WebGL2)",
+   "title": "Light that follows the pointer (normal map)",
+   "path": "three/light-normal/",
+   "demo": "three/light-normal/demo.html",
+   "what": "A height pattern is converted once to a normal map in JavaScript; a point light under the pointer relights a flat plane each frame, so every dimple shades correctly. Roughness and metalness shape the highlight.",
+   "wow": 4,
+   "wow_reason": "A flat surface that suddenly has texture: hammered copper, plaster or linen catching a small light as it moves. Tactile in a way a photo never is.",
+   "how_to_use": [
+    "Replace the generated dimples with a real height or normal texture of the material you sell (leather, wood, stone, fabric).",
+    "Adjust `normalScale`, `roughness`, `metalness` and the light intensity.",
+    "Copy the demo folder and `_shared/three/`; the page loads `effect.js` as a module."
+   ],
+   "weight_bytes": {
+    "css": 621,
+    "js": 3112,
+    "total": 3733,
+    "gzip": 1744
+   },
+   "phone_cost": "medium",
+   "phone_why": "One lit plane; the normal map is generated once (512px, about 20 ms). Redraws only while the light moves.",
+   "reduced_motion_twin": "The light rests at a fixed, flattering position; no tracking. No WebGL2 (or a lost GPU context): the canvas is never created and the CSS poster stays; the page is complete without the 3D.",
+   "accessibility": "Decorative texture; put any real content in HTML above or beside it.",
+   "suits": [
+    "furniture / catalogue",
+    "maker / jewellery",
+    "bakery / product",
+    "farm / place",
+    "portfolio"
+   ],
+   "needs": "A seamless texture of the real material (colour + normal or height). Without it the effect is generic.",
+   "limits": "Pure relighting of one surface; no cast shadows. On touch it tracks the finger while dragging.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs WebGL2.",
+   "sources": [
+    "https://threejs.org/docs/#api/en/materials/MeshStandardMaterial.normalMap",
+    "https://threejs.org/docs/#api/en/lights/PointLight"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "pointer",
+   "test": {
+    "date": "2026-12-20",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": null,
+     "motion@1440": {
+      "mode": "pointer",
+      "styleDelta": 0,
+      "pixelPct": 97.92,
+      "navigated": null
+     },
+     "calm@390": null,
+     "calm@1440": {
+      "mode": "pointer",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 0, pixel diff 97.92% | @390: n/a (touch width, pointer probe)",
+    "calm": "@1440: style delta 0, pixel diff 0% | @390: n/a (touch width, pointer probe)",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "glass-refraction",
+   "group": "three",
+   "group_name": "Three.js (WebGL2)",
+   "title": "Glass objects with real refraction",
+   "path": "three/glass-refraction/",
+   "demo": "three/glass-refraction/demo.html",
+   "what": "MeshPhysicalMaterial with transmission, thickness and index of refraction renders a bottle, a sphere and a ring in glass over a striped wall that slowly shifts, so the bending is obvious.",
+   "wow": 4,
+   "wow_reason": "Clear glass that actually bends what is behind it. Reads as expensive and material; ideal for drinks, perfumery, jewellery or a signature object.",
+   "how_to_use": [
+    "Swap the three stand-in meshes for your own model.",
+    "Tune `thickness`, `ior`, `attenuationColor` on the glass material.",
+    "Copy the demo folder and `_shared/three/`; the page loads `effect.js` as a module."
+   ],
+   "weight_bytes": {
+    "css": 549,
+    "js": 2376,
+    "total": 2925,
+    "gzip": 1445
+   },
+   "phone_cost": "heavy",
+   "phone_why": "Three.js renders the opaque scene a second time into a buffer for transmission. Use on one hero only, DPR capped at 1.25, and prefer the poster on low-end phones.",
+   "reduced_motion_twin": "One still frame; nothing rotates or shifts. No WebGL2 (or a lost GPU context): the canvas is never created and the CSS poster stays; the page is complete without the 3D.",
+   "accessibility": "Decorative; do not carry key information inside the glass.",
+   "suits": [
+    "restaurant",
+    "bakery / product",
+    "maker / jewellery",
+    "portfolio"
+   ],
+   "needs": "A proper model of the product or object; a colourful backdrop to refract.",
+   "limits": "Slowest effect here. Rough glass (frosted) needs a higher-cost blur chain; avoid many transmissive objects.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs WebGL2.",
+   "sources": [
+    "https://threejs.org/docs/#api/en/materials/MeshPhysicalMaterial.transmission"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "time",
+   "test": {
+    "date": "2026-12-20",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": {
+      "mode": "time",
+      "styleDelta": 0,
+      "pixelPct": 76.73,
+      "navigated": null
+     },
+     "motion@1440": {
+      "mode": "time",
+      "styleDelta": 1,
+      "pixelPct": 51.81,
+      "navigated": null
+     },
+     "calm@390": {
+      "mode": "time",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     },
+     "calm@1440": {
+      "mode": "time",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 1, pixel diff 51.81% | @390: style delta 0, pixel diff 76.73%",
+    "calm": "@1440: style delta 0, pixel diff 0% | @390: style delta 0, pixel diff 0%",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "particle-morph",
+   "group": "three",
+   "group_name": "Three.js (WebGL2)",
+   "title": "Particle cloud that forms a word",
+   "path": "three/particle-morph/",
+   "demo": "three/particle-morph/demo.html",
+   "what": "5,000 points have two stored positions (cloud and word, sampled from a hidden text canvas). A single mix value, eased on hover, tap or Enter, blends them with a swirl in between. All of it is a vertex shader.",
+   "wow": 4,
+   "wow_reason": "Thousands of points drift as a cloud, then gather into your name when hovered. A memorable logo or greeting moment.",
+   "how_to_use": [
+    "Set `data-text` to your short word or brand name.",
+    "The cloud shape and colours are in the first lines of effect.js.",
+    "Copy the demo folder and `_shared/three/`; the page loads `effect.js` as a module."
+   ],
+   "weight_bytes": {
+    "css": 696,
+    "js": 3792,
+    "total": 4488,
+    "gzip": 2154
+   },
+   "phone_cost": "medium",
+   "phone_why": "2,600 points on phones. One draw call; fill-rate bound only when points are large.",
+   "reduced_motion_twin": "The word is shown formed and still. No cloud, no motion. No WebGL2 (or a lost GPU context): the canvas is never created and the CSS poster stays; the page is complete without the 3D.",
+   "accessibility": "Keyboard: focus the host and press Enter or Space to toggle. The poster text and label state the word.",
+   "suits": [
+    "restaurant",
+    "bakery / product",
+    "maker / jewellery",
+    "portfolio",
+    "service"
+   ],
+   "needs": "A short word, name or a logo as a bitmap if you want a logo shape (sample its alpha instead of text).",
+   "limits": "Fine text needs enough points; words over about 10 letters blur.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs WebGL2.",
+   "sources": [
+    "https://threejs.org/docs/#api/en/objects/Points",
+    "https://threejs.org/docs/#api/en/core/BufferGeometry"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "hover",
+   "test": {
+    "date": "2026-12-20",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": null,
+     "motion@1440": {
+      "mode": "hover",
+      "styleDelta": 0,
+      "pixelPct": 9.44,
+      "navigated": null
+     },
+     "calm@390": null,
+     "calm@1440": {
+      "mode": "hover",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 0, pixel diff 9.44% | @390: n/a (touch width, pointer probe)",
+    "calm": "@1440: style delta 0, pixel diff 0% | @390: n/a (touch width, pointer probe)",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "levitate-shadow",
+   "group": "three",
+   "group_name": "Three.js (WebGL2)",
+   "title": "Levitating product with soft shadow",
+   "path": "three/levitate-shadow/",
+   "demo": "three/levitate-shadow/demo.html",
+   "what": "A bottle built from a lathe profile bobs and turns toward the pointer; a blurred shadow disc on the floor scales and fades with the height, faking contact shadow without any shadow maps.",
+   "wow": 3,
+   "wow_reason": "A product that floats and breathes, with a shadow that tightens as it rises. Calm, premium, and the shadow trick is the part people forget.",
+   "how_to_use": [
+    "Replace the lathe meshes with your product model.",
+    "Shadow softness is the radial gradient in effect.js; scale link is `k`.",
+    "Copy the demo folder and `_shared/three/`; the page loads `effect.js` as a module."
+   ],
+   "weight_bytes": {
+    "css": 633,
+    "js": 2668,
+    "total": 3301,
+    "gzip": 1544
+   },
+   "phone_cost": "cheap",
+   "phone_why": "No shadow maps, a few meshes, reflections from a prefiltered environment.",
+   "reduced_motion_twin": "One still frame with the object resting slightly lifted. No bobbing, no pointer tilt. No WebGL2 (or a lost GPU context): the canvas is never created and the CSS poster stays; the page is complete without the 3D.",
+   "accessibility": "Decorative; product details belong in HTML.",
+   "suits": [
+    "bakery / product",
+    "furniture / catalogue",
+    "maker / jewellery",
+    "farm / place"
+   ],
+   "needs": "A product model or at least a clean cut-out in 3D form.",
+   "limits": "Fake shadow assumes a flat floor and overhead light; fine for a plain studio backdrop only.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs WebGL2.",
+   "sources": [
+    "https://threejs.org/docs/#api/en/materials/MeshBasicMaterial",
+    "https://threejs.org/docs/#api/en/geometries/LatheGeometry"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "time",
+   "test": {
+    "date": "2026-12-20",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": {
+      "mode": "time",
+      "styleDelta": 1,
+      "pixelPct": 16.98,
+      "navigated": null
+     },
+     "motion@1440": {
+      "mode": "time",
+      "styleDelta": 1,
+      "pixelPct": 13.51,
+      "navigated": null
+     },
+     "calm@390": {
+      "mode": "time",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     },
+     "calm@1440": {
+      "mode": "time",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 1, pixel diff 13.51% | @390: style delta 1, pixel diff 16.98%",
+    "calm": "@1440: style delta 0, pixel diff 0% | @390: style delta 0, pixel diff 0%",
+    "motion_ok": true,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "slug": "dot-wave",
+   "group": "three",
+   "group_name": "Three.js (WebGL2)",
+   "title": "Dotted wave terrain",
+   "path": "three/dot-wave/",
+   "demo": "three/dot-wave/demo.html",
+   "what": "A 150 x 70 grid of points is lifted by layered sine waves in the vertex shader and tinted by height; the pointer is ray-cast to the ground plane and sends a ring through the grid.",
+   "wow": 3,
+   "wow_reason": "A field of dots rolling like swell, with a ripple under the pointer. A quiet hero background for service, studio and tech-leaning brands.",
+   "how_to_use": [
+    "Change the two colours in the fragment shader to the brand.",
+    "Wave height and speed are the constants at the top of the vertex shader.",
+    "Copy the demo folder and `_shared/three/`; the page loads `effect.js` as a module."
+   ],
+   "weight_bytes": {
+    "css": 637,
+    "js": 2371,
+    "total": 3008,
+    "gzip": 1620
+   },
+   "phone_cost": "medium",
+   "phone_why": "10,500 points (3,960 on phones), one draw call, additive blending. DPR capped at 1.5.",
+   "reduced_motion_twin": "One frozen wave shape, no movement, no pointer ripple. No WebGL2 (or a lost GPU context): the canvas is never created and the CSS poster stays; the page is complete without the 3D.",
+   "accessibility": "Decorative; text over it needs a contrast check against the brightest crest.",
+   "suits": [
+    "service",
+    "portfolio",
+    "maker / jewellery",
+    "restaurant",
+    "bakery / product"
+   ],
+   "needs": "Two brand colours; nothing else.",
+   "limits": "Cool, abstract look: less suited to warm hospitality unless tinted amber. Sparse points on large 4K screens.",
+   "browser_support": "Verified in headless Chrome (Windows) only. Safari and Firefox UNVERIFIED. Needs WebGL2.",
+   "sources": [
+    "https://threejs.org/docs/#api/en/objects/Points",
+    "https://threejs.org/docs/#api/en/core/Raycaster"
+   ],
+   "status": "new",
+   "proven_in": null,
+   "probe": "time",
+   "test": {
+    "date": "2026-12-20",
+    "errors": [],
+    "overflow390": false,
+    "overflow1440": false,
+    "runs": {
+     "motion@390": {
+      "mode": "time",
+      "styleDelta": 0,
+      "pixelPct": 14.61,
+      "navigated": null
+     },
+     "motion@1440": {
+      "mode": "time",
+      "styleDelta": 0,
+      "pixelPct": 23.77,
+      "navigated": null
+     },
+     "calm@390": {
+      "mode": "time",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     },
+     "calm@1440": {
+      "mode": "time",
+      "styleDelta": 0,
+      "pixelPct": 0,
+      "navigated": null
+     }
+    },
+    "errors_total": 0,
+    "motion": "@1440: style delta 0, pixel diff 23.77% | @390: style delta 0, pixel diff 14.61%",
     "calm": "@1440: style delta 0, pixel diff 0% | @390: style delta 0, pixel diff 0%",
     "motion_ok": true,
     "verdict": "PASS"
