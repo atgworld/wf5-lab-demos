@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cote Hill Farm</title>
+<meta name="description" content="Welcome to Cote Hill Cheese, home to award-winning cheeses made with love by three generations of our family.">
+<meta property="og:title" content="Cote Hill Farm">
+<meta property="og:description" content="Welcome to Cote Hill Cheese, home to award-winning cheeses made with love by three generations of our family.">
+<meta name="theme-color" content="#1d1611">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="img/hero-1280.avif" imagesrcset="img/hero-800.avif 800w, img/hero-1280.avif 1280w" imagesizes="(min-width:900px) 640px, 100vw" type="image/avif">
+<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<script src="finesse.js"></script>
+<link rel="stylesheet" href="finesse.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="fn">
+<a class="fn-skip" href="#main">Skip to content</a>
+<div class="fn-progress" aria-hidden="true"></div>
+
+<details class="notice" id="notice" aria-label="Notice">
+  <summary class="notice__t">We are now closed for Christmas.</summary>
+  <div class="notice__in">
+    <p class="notice__b">Christmas orders have now been suspended until January 2026. Any orders placed will be sent out or can be collected in the new year.</p>
+    <button class="notice__ok" type="button" data-dismiss="notice">I understand</button>
+  </div>
+</details>
+
+<header class="bar" data-enter="nav">
+  <a class="bar__logo" href="https://www.cotehill.com/" aria-label="Cote Hill Cheese"><img src="img/logo-cream.svg" width="322" height="198" alt="Cote Hill cheese"></a>
+  <nav class="bar__nav" aria-label="Main">
+    <a href="https://www.cotehill.com/shop">Shop</a>
+    <a href="https://www.cotehill.com/cote-hill-story">Cote Hill Story</a>
+    <a href="https://www.cotehill.com/cheese-shed">The Cheese Shed</a>
+  </nav>
+  <button class="bar__menu" popovertarget="sheet" aria-label="Open Menu"><span>Menu</span><i aria-hidden="true"></i></button>
+</header>
+<div class="sheet" id="sheet" popover>
+  <button class="sheet__x" popovertarget="sheet" popovertargetaction="hide">Close Menu</button>
+  <nav aria-label="Main (menu sheet)">
+    <a href="https://www.cotehill.com/shop">Shop</a>
+    <a href="https://www.cotehill.com/cote-hill-story">Cote Hill Story</a>
+    <a href="https://www.cotehill.com/cheese-shed">The Cheese Shed</a>
+  </nav>
+</div>
+
+<!-- 1. HERO: split, cheese in an arch (photo is 1280 px wide, so it is shown at <= 0.75 x native) -->
+<header class="fn-hero fn-world hero" data-world="1" data-edge="none">
+  <div class="hero__grid">
+    <div class="hero__copy">
+      <h1 class="fn-display" data-split data-enter>Family Crafted, Award Winning Cheeses since <em>2004</em></h1>
+      <p class="hero__sub" data-enter>Welcome to Cote Hill Cheese, home to award winning cheeses made with loving care by the family at Cote Hill Farm.</p>
+      <div class="fn-hero__actions" data-enter>
+        <a class="fn-btn fn-btn--primary" href="https://www.cotehill.com/shop">Shop Online</a>
+        <a class="fn-btn" href="https://www.cotehill.com/cote-hill-story">About Us</a>
+      </div>
+    </div>
+    <figure class="fn-figure fn-hero__media hero__fig" data-bg="#857e79" data-eager data-enter="media" style="--fn-focus:30% 50%">
+      <img src="img/hero-1280.avif" srcset="img/hero-800.avif 800w, img/hero-1280.avif 1280w" sizes="(min-width:900px) 640px, 100vw" width="1280" height="853" alt="Wedges of Cote Hill blue cheese with walnuts, dried fruit and lavender">
+    </figure>
+  </div>
+</header>
+
+<div class="fn-chapters">
+<main id="main" tabindex="-1">
+
+<!-- 2. THE MOMENT: Supreme Champion 2024 (the live words, one oversized word) -->
+<section class="fn-world champ" data-world="3" data-edge="curve" aria-labelledby="champ-h">
+  <div class="fn-wrap">
+    <div class="champ__top">
+      <img class="champ__ribbon" src="img/ribbon.webp" width="309" height="439" alt="Bath and West British Cheese Awards 2024" data-reveal>
+      <p class="fn-chapter" data-reveal>Supreme Champion 2024</p>
+    </div>
+    <h2 class="fn-moment champ__word" id="champ-h" data-split data-reveal>Cote Hill Snowdrop</h2>
+    <div class="champ__grid">
+      <figure class="fn-figure fn-ar-1x1 champ__fig" data-bg="#a38f7b" data-reveal="mask"><img src="img/snowdrop-1080.avif" srcset="img/snowdrop-640.avif 640w, img/snowdrop-1080.avif 1080w" sizes="(min-width:900px) 560px, 100vw" width="1080" height="1080" loading="lazy" alt="Cote Hill Snowdrop, a small round white-rinded cheese on a wooden board"></figure>
+      <div class="champ__copy">
+        <p class="fn-h3" data-reveal>Cote Hill Snowdrop has been awarded Supreme Champion at the 2024 British Cheese Awards!</p>
+        <p class="fn-body" data-reveal>Named in honour of Cynthia, the Davenport matriarch who started the Dairy at Cote Hill farm in the 50s, it was her favourite flower, growing and thriving across the farm, in the hedgerows and verges.</p>
+        <p class="fn-body fn-soft" data-reveal>A fresh cheese matured and mould ripened with geotrichum candidum, it&rsquo;s soft smooth and rich, with a savoury nose. <span class="fn-label champ__ing">Ingredients</span> Pasteurised milk, salt, animal rennet</p>
+        <p data-reveal><a class="fn-btn fn-btn--primary beam" href="https://www.cotehill.com/product/snowdrop">Buy Snowdrop</a> <a class="champ__src fn-label" href="https://www.cotehill.com/product/snowdrop">&pound;6.70</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. DOORSTEP (valley, red wax world) -->
+<section class="fn-world door" data-world="2" data-edge="step" aria-labelledby="door-h">
+  <div class="fn-wrap door__grid">
+    <div class="door__copy">
+      <span class="door__icon" aria-hidden="true" data-reveal></span>
+      <p class="fn-chapter" data-reveal>Shop Online</p>
+      <h2 class="fn-h2" id="door-h" data-split data-reveal>Cheese on your doorstep</h2>
+      <p class="fn-body" data-reveal>Need a present, thank you or just cheese for yourself? Enjoy next day delivery to UK mainland from our online store.</p>
+      <p data-reveal><a class="fn-btn fn-btn--primary" href="https://www.cotehill.com/shop">Visit Shop</a></p>
+    </div>
+    <figure class="fn-figure fn-ar-3x2 door__fig" data-bg="#735f53" data-reveal="mask"><img src="img/shelves-1024.avif" srcset="img/shelves-800.avif 800w, img/shelves-1024.avif 1024w" sizes="(min-width:900px) 640px, 100vw" width="1024" height="683" loading="lazy" alt="Rows of Cote Hill cheeses in red wax maturing on shelves"></figure>
+  </div>
+</section>
+
+<!-- 4. OUR BEST SELECTIONS: eight boxes and singles, then the six cheeses on a pinned stage -->
+<section class="fn-world picks" data-world="3" data-edge="slant" aria-labelledby="picks-h">
+  <div class="fn-wrap">
+    <p class="fn-chapter" data-reveal>Our best selections</p>
+    <h2 class="fn-h2" id="picks-h" data-split data-reveal>Some of our favourites</h2>
+    <ul class="picks__grid" aria-label="Some of our favourites">
+<li><a class="prod" href="https://www.cotehill.com/product/christmas-cheese-feast"><figure class="fn-figure fn-ar-4x3 prod__fig" data-bg="#9c8a6f"><img src="img/b-feast-1000.avif" srcset="img/b-feast-600.avif 600w, img/b-feast-1000.avif 1000w" sizes="(min-width:900px) 330px, 46vw" width="1000" height="750" loading="lazy" alt="A Christmas cheese box with cheeses and festive decoration"></figure>
+<span class="prod__name">Christmas Cheese Feast</span><span class="prod__price fn-tabular">&pound;29.00</span></a></li>
+<li><a class="prod" href="https://www.cotehill.com/product/cote-hill-yellow-mini"><figure class="fn-figure fn-ar-4x3 prod__fig" data-bg="#b8852e"><img src="img/b-ymini-1000.avif" srcset="img/b-ymini-600.avif 600w, img/b-ymini-1000.avif 1000w" sizes="(min-width:900px) 330px, 46vw" width="1000" height="1021" loading="lazy" alt="A small yellow-waxed Cote Hill Yellow Mini cheese"></figure>
+<span class="prod__name">Cote Hill Yellow Mini</span><span class="prod__price fn-tabular">&pound;7.00</span></a></li>
+<li><a class="prod" href="https://www.cotehill.com/product/a-taste-of-our-complete-range"><figure class="fn-figure fn-ar-4x3 prod__fig" data-bg="#a8967b"><img src="img/b-taste-1000.avif" srcset="img/b-taste-600.avif 600w, img/b-taste-1000.avif 1000w" sizes="(min-width:900px) 330px, 46vw" width="1000" height="750" loading="lazy" alt="A selection of Cote Hill cheeses on a board with figs and grapes"></figure>
+<span class="prod__name">A Taste of Our Complete range</span><span class="prod__price fn-tabular">&pound;27.00</span></a></li>
+<li><a class="prod" href="https://www.cotehill.com/product/the-cote-hill-hamper"><figure class="fn-figure fn-ar-4x3 prod__fig" data-bg="#90775a"><img src="img/b-hamper-1000.avif" srcset="img/b-hamper-600.avif 600w, img/b-hamper-1000.avif 1000w" sizes="(min-width:900px) 330px, 46vw" width="1000" height="672" loading="lazy" alt="A hamper box of Cote Hill cheeses with chutney, crackers and honey"></figure>
+<span class="prod__name">The Cote Hill Hamper</span><span class="prod__price fn-tabular">&pound;57.00</span></a></li>
+<li><a class="prod" href="https://www.cotehill.com/product/tasting-selection"><figure class="fn-figure fn-ar-4x3 prod__fig" data-bg="#432a1e"><img src="img/b-tasting-1000.avif" srcset="img/b-tasting-600.avif 600w, img/b-tasting-1000.avif 1000w" sizes="(min-width:900px) 330px, 46vw" width="1000" height="1000" loading="lazy" alt="A tasting selection of cheeses on a wooden board"></figure>
+<span class="prod__name">Tasting Selection</span><span class="prod__price fn-tabular">&pound;17.50</span></a></li>
+<li><a class="prod" href="https://www.cotehill.com/product/the-cheese-board"><figure class="fn-figure fn-ar-4x3 prod__fig" data-bg="#917e63"><img src="img/b-board-1000.avif" srcset="img/b-board-600.avif 600w, img/b-board-1000.avif 1000w" sizes="(min-width:900px) 330px, 46vw" width="1000" height="531" loading="lazy" alt="Cheeses on a wooden cheese board"></figure>
+<span class="prod__name">The Cheese Board</span><span class="prod__price fn-tabular">&pound;29.50</span></a></li>
+<li><a class="prod" href="https://www.cotehill.com/product/blue-lovers-selection"><figure class="fn-figure fn-ar-4x3 prod__fig" data-bg="#907d66"><img src="img/b-bluelovers-1000.avif" srcset="img/b-bluelovers-600.avif 600w, img/b-bluelovers-1000.avif 1000w" sizes="(min-width:900px) 330px, 46vw" width="1000" height="568" loading="lazy" alt="Blue cheeses and a wheel of Cote Hill Blue on a wooden board"></figure>
+<span class="prod__name">Blue Lovers Selection</span><span class="prod__price fn-tabular">&pound;37.00</span></a></li>
+<li><a class="prod" href="https://www.cotehill.com/product/four-cheese-selection"><figure class="fn-figure fn-ar-4x3 prod__fig" data-bg="#907b67"><img src="img/b-four-1000.avif" srcset="img/b-four-600.avif 600w, img/b-four-1000.avif 1000w" sizes="(min-width:900px) 330px, 46vw" width="1000" height="714" loading="lazy" alt="Four Cote Hill cheeses in a presentation box"></figure>
+<span class="prod__name">Four Cheese Selection</span><span class="prod__price fn-tabular">&pound;25.00</span></a></li>
+    </ul>
+    <p class="picks__more" data-reveal><a class="fn-btn" href="https://www.cotehill.com/shop">Visit the Shop</a></p>
+  </div>
+</section>
+
+<section class="cw" id="cheeses" data-fn-audit-ignore aria-labelledby="cw-h">
+  <div class="cw__stage">
+    <div class="cw__head"><p class="fn-chapter" aria-hidden="true">Our best selections</p><h2 class="cw__title" id="cw-h">Some of our favourites</h2></div>
+    <div class="cw__cards">
+<article class="cw-card" id="c-snowdrop" style="--i:0;--bg:#2b1b14;--acc:#e9e2cf" aria-label="Cote Hill Snowdrop"><div class="cw-card__bg" aria-hidden="true"></div><div class="cw-card__in">
+<figure class="fn-figure cw-card__fig" data-bg="#2b1b14" style="--fn-focus:50% 50%"><img src="img/snowdrop-1080.avif" srcset="img/snowdrop-640.avif 640w, img/snowdrop-1080.avif 1080w" sizes="(min-width:900px) 560px, 80vw" width="1080" height="1080" loading="lazy" alt="Cote Hill Snowdrop, a small round white-rinded cheese on a wooden board"></figure>
+<div class="cw-card__text"><p class="fn-label fn-tabular cw-card__n" aria-hidden="true">01 / 06</p><p class="fn-label cw-card__brand">Cote Hill</p><h3 class="cw-name"><a href="https://www.cotehill.com/product/snowdrop">Snowdrop</a></h3>
+<p class="cw-price fn-tabular">&pound;6.70</p><a class="fn-btn cw-buy" href="https://www.cotehill.com/product/snowdrop">Buy Snowdrop</a></div></div></article>
+<article class="cw-card" id="c-white" style="--i:1;--bg:#472a15;--acc:#e6d3a8" aria-label="Cote Hill White"><div class="cw-card__bg" aria-hidden="true"></div><div class="cw-card__in">
+<figure class="fn-figure cw-card__fig" data-bg="#472a15" style="--fn-focus:50% 50%"><img src="img/white-1080.avif" srcset="img/white-640.avif 640w, img/white-1080.avif 1080w" sizes="(min-width:900px) 560px, 80vw" width="1080" height="1080" loading="lazy" alt="Cote Hill White, a soft white cheese on a wooden board"></figure>
+<div class="cw-card__text"><p class="fn-label fn-tabular cw-card__n" aria-hidden="true">02 / 06</p><p class="fn-label cw-card__brand">Cote Hill</p><h3 class="cw-name"><a href="https://www.cotehill.com/product/white">White</a></h3>
+<p class="cw-price fn-tabular">&pound;4.00</p><a class="fn-btn cw-buy" href="https://www.cotehill.com/product/white">Buy White</a></div></div></article>
+<article class="cw-card" id="c-red" style="--i:2;--bg:#37202b;--acc:#f08aa6" aria-label="Cote Hill Red"><div class="cw-card__bg" aria-hidden="true"></div><div class="cw-card__in">
+<figure class="fn-figure cw-card__fig" data-bg="#37202b" style="--fn-focus:50% 50%"><img src="img/red-1080.avif" srcset="img/red-640.avif 640w, img/red-1080.avif 1080w" sizes="(min-width:900px) 560px, 80vw" width="1080" height="1080" loading="lazy" alt="A wedge of Cote Hill Red with its red wax rind"></figure>
+<div class="cw-card__text"><p class="fn-label fn-tabular cw-card__n" aria-hidden="true">03 / 06</p><p class="fn-label cw-card__brand">Cote Hill</p><h3 class="cw-name"><a href="https://www.cotehill.com/product/red">Red</a></h3>
+<p class="cw-price fn-tabular">&pound;11.50</p><a class="fn-btn cw-buy" href="https://www.cotehill.com/product/red">Buy Red</a></div></div></article>
+<article class="cw-card" id="c-yellow" style="--i:3;--bg:#38270f;--acc:#f2c53d" aria-label="Cote Hill Yellow"><div class="cw-card__bg" aria-hidden="true"></div><div class="cw-card__in">
+<figure class="fn-figure cw-card__fig" data-bg="#38270f" style="--fn-focus:50% 50%"><img src="img/yellow-1080.avif" srcset="img/yellow-640.avif 640w, img/yellow-1080.avif 1080w" sizes="(min-width:900px) 560px, 80vw" width="1080" height="1080" loading="lazy" alt="Cote Hill Yellow, a yellow-waxed round cut open"></figure>
+<div class="cw-card__text"><p class="fn-label fn-tabular cw-card__n" aria-hidden="true">04 / 06</p><p class="fn-label cw-card__brand">Cote Hill</p><h3 class="cw-name"><a href="https://www.cotehill.com/product/yellow">Yellow</a></h3>
+<p class="cw-price fn-tabular">&pound;9.00</p><a class="fn-btn cw-buy" href="https://www.cotehill.com/product/yellow">Buy Yellow</a></div></div></article>
+<article class="cw-card" id="c-lindum" style="--i:4;--bg:#3e2f26;--acc:#e3c9a0" aria-label="Cote Hill Lindum"><div class="cw-card__bg" aria-hidden="true"></div><div class="cw-card__in">
+<figure class="fn-figure cw-card__fig" data-bg="#3e2f26" style="--fn-focus:50% 50%"><img src="img/lindum-1080.avif" srcset="img/lindum-640.avif 640w, img/lindum-1080.avif 1080w" sizes="(min-width:900px) 560px, 80vw" width="1080" height="1080" loading="lazy" alt="A wedge of Cote Hill Lindum"></figure>
+<div class="cw-card__text"><p class="fn-label fn-tabular cw-card__n" aria-hidden="true">05 / 06</p><p class="fn-label cw-card__brand">Cote Hill</p><h3 class="cw-name"><a href="https://www.cotehill.com/product/lindum">Lindum</a></h3>
+<p class="cw-price fn-tabular">&pound;13.00</p><a class="fn-btn cw-buy" href="https://www.cotehill.com/product/lindum">Buy Lindum</a></div></div></article>
+<article class="cw-card" id="c-blue" style="--i:5;--bg:#232c45;--acc:#8fa8f0" aria-label="Cote Hill Blue"><div class="cw-card__bg" aria-hidden="true"></div><div class="cw-card__in">
+<figure class="fn-figure cw-card__fig" data-bg="#232c45" style="--fn-focus:64% 50%"><img src="img/blue-1200.avif" srcset="img/blue-640.avif 640w, img/blue-1200.avif 1200w" sizes="(min-width:900px) 560px, 80vw" width="1200" height="930" loading="lazy" alt="Cote Hill Blue, a blue-veined cheese cut open beside its label"></figure>
+<div class="cw-card__text"><p class="fn-label fn-tabular cw-card__n" aria-hidden="true">06 / 06</p><p class="fn-label cw-card__brand">Cote Hill</p><h3 class="cw-name"><a href="https://www.cotehill.com/product/blue">Blue</a></h3>
+<p class="cw-price fn-tabular">&pound;8.00</p><a class="fn-btn cw-buy" href="https://www.cotehill.com/product/blue">Buy Blue</a></div></div></article>
+    </div>
+    <nav class="cw__chips" aria-label="Cheeses"><a href="#c-snowdrop" class="cw-chip" style="--i:0;--acc:#e9e2cf" aria-label="Cote Hill Snowdrop"><span></span></a><a href="#c-white" class="cw-chip" style="--i:1;--acc:#e6d3a8" aria-label="Cote Hill White"><span></span></a><a href="#c-red" class="cw-chip" style="--i:2;--acc:#f08aa6" aria-label="Cote Hill Red"><span></span></a><a href="#c-yellow" class="cw-chip" style="--i:3;--acc:#f2c53d" aria-label="Cote Hill Yellow"><span></span></a><a href="#c-lindum" class="cw-chip" style="--i:4;--acc:#e3c9a0" aria-label="Cote Hill Lindum"><span></span></a><a href="#c-blue" class="cw-chip" style="--i:5;--acc:#8fa8f0" aria-label="Cote Hill Blue"><span></span></a></nav>
+  </div>
+</section>
+
+<!-- 5. THE CHEESE SHED -->
+<section class="fn-world shed" data-world="4" data-edge="curve" aria-labelledby="shed-h">
+  <div class="fn-wrap shed__grid">
+    <figure class="fn-figure fn-ar-3x2 shed__fig" data-bg="#776850" data-reveal="mask"><img src="img/shed-1024.avif" srcset="img/shed-800.avif 800w, img/shed-1024.avif 1024w" sizes="(min-width:900px) 620px, 100vw" width="1024" height="683" loading="lazy" alt="The Cheese Shed, a wooden farm shop with chairs outside"></figure>
+    <div class="shed__copy">
+      <p class="fn-chapter" data-reveal>Come say hello</p>
+      <h2 class="fn-h2" id="shed-h" data-split data-reveal>The Cheese Shed @ Cote Hill</h2>
+      <p class="fn-body" data-reveal>Our self service farm shop stocks all our wonderful award winning cheese, local provisions and so much more.</p>
+      <p class="fn-label shed__k" data-reveal>Opening Times</p>
+      <dl class="shed__hours" data-reveal>
+        <div data-season="summer"><dt class="fn-label">April - October</dt><dd class="fn-tabular">7am - 7pm</dd></div>
+        <div data-season="winter"><dt class="fn-label">November - March</dt><dd class="fn-tabular">8am - 6pm</dd></div>
+      </dl>
+      <p class="fn-body shed__small" data-reveal><span class="fn-label">Parking</span> Parking is available on-site. Please drive carefully on the farm as there are dogs and children playing. Thank you!</p>
+      <p class="fn-body shed__small" data-reveal><span class="fn-label">Location</span> Lincoln Ln, Osgodby, Market Rasen LN8 3PD</p>
+      <p data-reveal><a class="fn-btn fn-btn--primary" href="https://www.cotehill.com/cheese-shed">Visit Us</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- 6. FAMILY HISTORY (donor: /cote-hill-story, verbatim sentences on a drawing line) -->
+<section class="fn-world fam" data-world="1" data-edge="slant" aria-labelledby="fam-h">
+  <div class="fn-wrap">
+    <p class="fn-chapter" data-reveal>Behind the scenes</p>
+    <h2 class="fn-h2" id="fam-h" data-split data-reveal>Family History</h2>
+    <div class="fam__grid">
+      <p class="fn-h3 fam__lead" data-reveal>The Davenport Family moved to Cote Hill Farm in 1963, Michael and Mary started the cheese business in 2004 and now their son Joe continues making the award winning cheeses.</p>
+      <figure class="fn-figure fn-ar-3x2 fam__fig" data-bg="#827158" data-reveal="mask"><img src="img/family-800.avif" width="800" height="534" loading="lazy" alt="Michael and Mary holding Cote Hill cheeses outside a brick farmhouse"></figure>
+      <div class="fam__rest">
+    <ol class="line" aria-label="Family history">
+      <li class="line__row" data-reveal><span class="line__y fn-tabular">1962</span><p class="fn-body">Michael&rsquo;s parents moved to Cote Hill Farm in 1962 and established a dairy herd in 1963.</p></li>
+      <li class="line__row" data-reveal><span class="line__y fn-tabular">1973</span><p class="fn-body">Michael joined the business in 1973, growing the herd and expanding the milking herd to one hundred milkers.</p></li>
+      <li class="line__row" data-reveal><span class="line__y fn-tabular">2004</span><p class="fn-body">Due to the continual low milk price Michael and Mary decided to add value to their milk by making cheese. Cote Hill Blue and Cote Hill Yellow were launched in 2004.</p></li>
+      <li class="line__row" data-reveal><span class="line__y fn-tabular">2010</span><p class="fn-body">Their son Joe joined the business in 2010 and he created and developed Cote Hill Lindum and Cote Hill Red. Recently Cote Hill White and Cote Hill Snowdrop have been added to the range.</p></li>
+      <li class="line__row" data-reveal><span class="line__y fn-tabular">2024</span><p class="fn-body">Over the last twenty years our cheese have achieved many successes including a Gold at the World Cheese Awards, The British Cheese Awards, The Great Yorkshire Show, The Artisan Cheese Awards and in 2024 The Supreme Champion at the British Cheese Awards for the Snowdrop.</p></li>
+    </ol>
+    <p class="fam__now fn-body" data-reveal>Due to economic factors the Cote Hill dairy herd was sold recently and our cheese is now made with locally sourced Lincolnshire milk. The good news is our cheeses are just as delicious as when we started making them 20 years ago.</p>
+    <p data-reveal><a class="fn-btn fn-btn--primary" href="https://www.cotehill.com/cote-hill-story">Read Our Story</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+</div>
+
+<footer class="fn-footer fn-world" data-world="2" data-edge="curve">
+  <div class="fn-wrap"><div class="fn-footer__grid">
+    <div class="fn-footer__col"><span class="fn-label">The Cheese Shed @ Cote Hill</span>
+      <address>Cote Hill Farm,<br>Osgodby,<br>Market Rasen,<br>Lincolnshire,<br>LN8 3PD</address></div>
+    <div class="fn-footer__col"><span class="fn-label">Contact Us</span>
+      <p class="foot__c"><a href="tel:+441673828481">01673 828481</a></p>
+      <p class="foot__c"><a href="mailto:info@cotehill.com">info@cotehill.com</a></p></div>
+    <div class="fn-footer__col"><span class="fn-label">Shop</span>
+      <ul class="foot__links"><li><a href="https://www.cotehill.com/shop">Shop</a></li><li><a href="https://www.cotehill.com/cote-hill-story">Cote Hill Story</a></li><li><a href="https://www.cotehill.com/cheese-shed">The Cheese Shed</a></li></ul></div>
+  </div></div>
+  <div class="fn-footer__mark" aria-hidden="true"><span>Cote Hill</span></div>
+</footer>
+<script>
+if(matchMedia("(min-width:900px)").matches)document.getElementById("notice").open=true;
+document.querySelectorAll('[data-dismiss]').forEach(function(b){b.addEventListener('click',function(){var n=document.getElementById(b.dataset.dismiss);if(n)n.hidden=true;});});
+(function(){var m=new Date().toLocaleString('en-GB',{month:'numeric',timeZone:'Europe/London'});m=+m;var s=(m>=4&&m<=10)?'summer':'winter';var r=document.querySelector('[data-season="'+s+'"]');if(r)r.setAttribute('aria-current','true');})();
+</script>
+<div style="position:fixed;left:8px;bottom:8px;z-index:2147483647;background:#000;color:#fff;font:12px/1.3 system-ui;padding:6px 9px;border-radius:6px;opacity:.85;pointer-events:none">LAB copy: motion forced ON for review</div></body>
+</html>
