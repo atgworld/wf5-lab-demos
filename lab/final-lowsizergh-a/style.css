@@ -178,3 +178,4 @@ a:hover{text-decoration-thickness:2px}
 
 /* "proposed" copy is ours: invisible in the page, findable in the DOM (ADDITIONS.md lists each) */
 [data-proposed]{}
+html:has(dialog[open]){overflow:hidden}
