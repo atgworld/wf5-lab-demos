@@ -229,3 +229,9 @@ dialog[open]{animation:mc-in var(--fn-dur-2) var(--fn-ease)}
 .mc-list li,.mc-note,.fn-body{text-wrap:pretty}
 .mc-licence{max-width:72ch}
 .mc-licence{max-width:56ch}
+
+/* finesse round 2 */
+html:has(dialog[open]){overflow:hidden}                       /* no scrolling the page behind an open sheet or the age check */
+.mc-footer address a,.mc-footer .fn-footer__col .fn-body a{display:inline-flex;align-items:center;min-height:44px}
+.mc-footer address{line-height:1.2}
+dialog:not([open]){display:none}                              /* a closed sheet must leave the page: its own display:flex was beating the browser default, leaving 9 invisible tab stops */

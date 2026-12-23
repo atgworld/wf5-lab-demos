@@ -111,3 +111,6 @@ details p{padding-bottom:1.5rem;font-size:1.05rem;max-width:70ch}
 .titleblock a,.contact__big a,.foot a,.top__tel{display:inline-block;padding-block:.7rem;line-height:1.2}
 .titleblock a,.contact__big a,.foot a,.top__tel,.divs a,.row a,.rail__more a,.lb__cap a,.sheet__live a{display:inline-flex;align-items:center;min-height:2.75rem;padding-block:0}
 .top__tel{white-space:nowrap}@media(max-width:699px){.top__tel{display:none}}
+
+/* finesse2: lock page scroll behind modal dialogs */
+html:has(dialog[open]){overflow:hidden}

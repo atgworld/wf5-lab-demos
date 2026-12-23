@@ -125,7 +125,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .call .phone:hover{color:#ffd24d}
 .call .grid{display:grid;gap:2rem 4rem;margin-top:2rem}
 .call address{font-style:normal;font-size:1.1875rem;line-height:1.55}
-.call .mail{font:800 clamp(1.6rem,4vw,2.6rem)/1 var(--fd);letter-spacing:.02em;word-break:break-all}
+.call .mail{display:inline-flex;align-items:center;min-height:48px;font:800 clamp(1.6rem,4vw,2.6rem)/1 var(--fd);letter-spacing:.02em;word-break:break-all}
 .hours{font:600 1.125rem var(--fb);margin:0}
 .status{display:inline-flex;align-items:center;gap:.5rem;font:600 .9375rem var(--fb);margin:.4rem 0 0;color:var(--soft)}
 .status::before{content:"";width:.7rem;height:.7rem;border-radius:50%;background:#8a949a}

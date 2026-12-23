@@ -19,3 +19,6 @@
     st.textContent=open?'Open now, until 17:00':(wk&&mins<450?'Closed, opens today at 07:30':(day===5&&mins>=1020||day===6||day===0?'Closed, opens Monday at 07:30':'Closed, opens tomorrow at 07:30'));
   }catch(e){}}
 })();
+
+/* exclusive accordions: keep the tapped row where the finger is when the open panel above it closes */
+(function(){document.querySelectorAll('details[name] > summary').forEach(function(s){s.addEventListener('click',function(){var t=s.getBoundingClientRect().top;requestAnimationFrame(function(){requestAnimationFrame(function(){var d=s.getBoundingClientRect().top-t;if(Math.abs(d)>2)scrollBy({top:d,behavior:'instant'})})})})})})();

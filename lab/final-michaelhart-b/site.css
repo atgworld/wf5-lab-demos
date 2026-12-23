@@ -92,3 +92,4 @@ h1 span{animation:rise 1s var(--ease) both}h1 span:nth-child(2){animation-delay:
 [data-r]:not(.in){opacity:0;translate:0 28px}[data-r]{transition:opacity .8s var(--ease),translate .8s var(--ease)}
 @keyframes rise{from{translate:0 60%;opacity:0}to{translate:0 0;opacity:1}}@keyframes unclip{from{scale:1.18}to{scale:1}}}
 .cred dd,.card p,.facts span{text-wrap:balance}
+html:has(dialog[open]){overflow:hidden}   /* no scrolling the page behind the open menu */

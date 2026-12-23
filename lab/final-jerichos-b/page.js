@@ -1,4 +1,4 @@
-/* Jerichos A: menu sheet, date guard, live breakfast line, one-shot reveal. No library. */
+/* Jerichos B: menu sheet, date guard, live breakfast line, one-shot reveal. No library. */
 (()=>{
   const menu=document.getElementById('menu');
   document.querySelectorAll('[data-open=menu]').forEach(b=>b.addEventListener('click',()=>menu.showModal()));
@@ -7,8 +7,12 @@
 
   // booking bar: today onwards, depart after arrive
   const a=document.querySelector('input[name=arrive]'),d=document.querySelector('input[name=depart]');
-  if(a&&d){const iso=x=>x.toISOString().slice(0,10);a.min=iso(new Date());d.min=a.min;
-    a.addEventListener('change',()=>{const n=new Date(a.value);n.setDate(n.getDate()+1);d.min=iso(n);if(d.value&&d.value<d.min)d.value=''})}
+  if(a&&d){const iso=x=>x.toLocaleDateString('en-CA');a.min=iso(new Date());d.min=a.min;
+    a.addEventListener('change',()=>{const n=new Date(a.value+'T12:00');n.setDate(n.getDate()+1);d.min=iso(n);if(d.value&&d.value<d.min)d.value=''})}
+
+  // price ladder: the photo stays on the last room opened, even if the row is closed
+  const lad=document.querySelector('.ladder');
+  if(lad)lad.addEventListener('toggle',e=>{if(e.target.open)lad.dataset.last=e.target.id.slice(1)},true);
 
   // breakfast hours (08:00 to 09:30 daily) in the house's own time zone
   const s=document.getElementById('bf-status');

@@ -17,6 +17,8 @@ h3{font-weight:800;font-size:1.35rem;line-height:1.2;letter-spacing:-.01em}
 .lbl{font:800 .8125rem/1.3 var(--f-d);letter-spacing:.12em;text-transform:uppercase}
 .measure{max-width:58ch}.soft{opacity:.85}
 :focus-visible{outline:3px solid var(--flame);outline-offset:3px}
+.ledger :focus-visible,.qa :focus-visible,.book :focus-visible,.direct :focus-visible,.sheet :focus-visible{outline-color:var(--ink)}
+html:has(dialog[open]){overflow:hidden}
 .skip{position:absolute;left:1rem;top:-4rem;background:var(--bone);color:var(--ink);padding:.9rem 1.2rem;z-index:99;min-height:48px}.skip:focus{top:1rem}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:.7rem 1.6rem;border:0;background:var(--flame);color:var(--ink);font:800 .9375rem/1 var(--f-d);letter-spacing:.02em;text-decoration:none;cursor:pointer;transition:background-color .2s}
@@ -89,7 +91,7 @@ dialog.sheet:not([open]){opacity:0}@starting-style{dialog.sheet[open]{opacity:0}
   .row .body img{display:none}
   .sticky{display:block;position:sticky;top:6rem;aspect-ratio:4/5;background:var(--ink2)}
   .sticky img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s var(--ease)}
-  .ladder:has(#l1[open]) .sticky [data-l="1"],.ladder:has(#l2[open]) .sticky [data-l="2"],.ladder:has(#l3[open]) .sticky [data-l="3"],.ladder:has(#l4[open]) .sticky [data-l="4"]{opacity:1}
+  .ladder:not([data-last]) .sticky [data-l="1"],.ladder[data-last="1"] .sticky [data-l="1"],.ladder[data-last="2"] .sticky [data-l="2"],.ladder[data-last="3"] .sticky [data-l="3"],.ladder[data-last="4"] .sticky [data-l="4"]{opacity:1}
 }
 .fine{margin-top:1.5rem;font-size:.9375rem;opacity:.85}
 
@@ -120,6 +122,7 @@ dialog.sheet:not([open]){opacity:0}@starting-style{dialog.sheet[open]{opacity:0}
 .house .l img{width:100%;aspect-ratio:11/6;object-fit:cover}
 .house .r{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 .house .r img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.house .txt{display:grid;gap:1.25rem}
 .house p+p{margin-top:1rem}
 @media(min-width:900px){.house{grid-template-columns:1.4fr 1fr;gap:4rem;align-items:start}.house .txt{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:4rem}}
 

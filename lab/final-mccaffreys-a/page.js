@@ -7,7 +7,8 @@
   if (/[?&]age=ok\b/.test(location.search)) ok = true;
   if (age && !ok && age.showModal) {
     age.addEventListener('cancel', function (e) { e.preventDefault(); });
-    age.addEventListener('close', function () { try { localStorage.setItem('mc-age', '1'); } catch (e) {} });
+    // Esc cannot be cancelled before the person has touched the page, so "remember" only on Yes; anything else asks again
+    age.addEventListener('close', function () { if (age.returnValue === 'yes') { try { localStorage.setItem('mc-age', '1'); } catch (e) {} } else { age.showModal(); } });
     age.showModal();
   }
   // menu sheet
@@ -15,7 +16,8 @@
     b.addEventListener('click', function () { var d = document.getElementById(b.getAttribute('data-open')); if (d && d.showModal) d.showModal(); });
   });
   var menu = document.getElementById('menu');
-  if (menu) menu.addEventListener('click', function (e) { if (e.target === menu) menu.close(); });
+  // close on a click outside the sheet (a click on its own padding is not outside)
+  if (menu) menu.addEventListener('click', function (e) { var r = menu.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) menu.close(); });
 
   // cellar-door "today", in the business's own time zone (Pokolbin NSW)
   var fmt = new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Sydney', year: 'numeric', month: '2-digit', day: '2-digit' });

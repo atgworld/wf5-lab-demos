@@ -197,3 +197,11 @@ dialog[open]{animation:b-in var(--fn-dur-2) var(--fn-ease)}
 .b-fine,.b-licence,.b-cottages dd{text-wrap:pretty}
 .b-licence{max-width:70ch}
 .b-h1{font-size:clamp(3.25rem,6.4vw,6.75rem)}
+
+/* finesse round 2 */
+html:has(dialog[open]){overflow:hidden}                       /* no scrolling the page behind an open sheet or the age check */
+.b-footer address a,.b-footer .fn-footer__col .fn-body a{display:inline-flex;align-items:center;min-height:44px}
+.b-footer address{line-height:1.2}
+.b-sliders label{row-gap:6px}
+.b-sliders input:focus-visible{outline-offset:0}               /* ring no longer sits on the percentage above */
+dialog:not([open]){display:none}                              /* a closed sheet must leave the page: its own display:flex was beating the browser default, leaving 9 invisible tab stops */

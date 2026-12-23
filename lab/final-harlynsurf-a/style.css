@@ -32,7 +32,8 @@ p{margin:0 0 1em}
 .btn--ink:hover{background:transparent;color:var(--ink)}
 .band--ink .btn:hover,.bar .btn:hover{background:transparent;color:var(--y);border-color:var(--y)}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.band--ink :focus-visible,.band--sea :focus-visible,.bar :focus-visible,.sheet :focus-visible{outline-color:var(--y)}
+.band--ink :focus-visible,.band--sea :focus-visible,.bar :focus-visible,.foot :focus-visible{outline-color:var(--y)}
+html:has(dialog[open]){overflow:hidden}
 
 /* menu sheet (native dialog) */
 .sheet{border:0;padding:0;margin:0;max-width:none;max-height:none;width:100%;height:100%;background:var(--y);color:var(--ink)}
@@ -172,7 +173,7 @@ p{margin:0 0 1em}
 .hours li{display:flex;justify-content:space-between;gap:16px;padding:4px 8px}
 .hours li[data-today]{background:var(--ink);color:var(--y);font-weight:600}
 .visit__contact{font:600 1.125rem/1.7 var(--body)}
-.visit__contact a{text-underline-offset:4px}
+.visit__contact a{text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px}
 @media (min-width:900px){
   .visit__grid{grid-template-columns:5fr 6fr;gap:clamp(40px,6vw,96px);align-items:start}
   .visit__fig{aspect-ratio:4/5;position:sticky;top:24px}
@@ -200,7 +201,7 @@ details p{max-width:64ch;padding-bottom:20px}
 .foot__logos li{background:#fff;padding:8px 12px;border-radius:4px;display:flex;align-items:center}
 .foot__logos img{height:56px;width:auto}
 .foot__l{margin:0;font-size:.9375rem;color:#bdbdbd}
-.foot a{color:#fff}
+.foot a{color:#fff;display:inline-flex;align-items:center;min-height:44px}
 
 /* reveal layer: one observer, one curve; nothing hidden without JS; frozen under the audit */
 .js-rv [data-rv]{opacity:0;translate:0 24px;transition:opacity .9s var(--ease),translate .9s var(--ease)}
